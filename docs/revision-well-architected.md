@@ -1,19 +1,26 @@
 # Revisión Well-Architected - LogiAndes (línea base, Tarea 1)
 
-- Herramienta: AWS Well-Architected Tool, lente "AWS Well-Architected Framework".
-- Carga de trabajo: LogiAndes-T1 (us-east-1, us-east-2), entorno de preproducción.
-- Hito guardado: "T1 - Línea base" (AAAA-MM-DD).
-- Criterio: una práctica se marca como aplicada solo si está implementada y verificada. Lo que solo está diseñado se registra como riesgo con su acción y la tarea en que se aborda.
-- Informe PDF de la herramienta: `docs/img/wa-tool-reporte-T1.pdf`
+- **Herramienta:** AWS Well-Architected Tool, lente "AWS Well-Architected Framework" (versión del 25 de febrero de 2025).
+- **Carga de trabajo:** LogiAndes-T1 (us-east-1, us-east-2), entorno de preproducción.
+- **Fecha de la revisión:** 2026-11-27.
+- **Hito guardado:** "T1 - Linea base".
+- **Preguntas respondidas:** 57/57.
+- **Criterio:** una práctica se marcó como aplicada solo si está implementada y verificada, o si es una práctica de definición que ha sido documentada la Tarea 1 (SLI/SLO, RTO/RPO, prioridades, selección de región). Aquello que ha sido diseñado pero que no se ha implementado se considera como riesgo en las notas de cada pregunta.
+- **Informe PDF de la herramienta:** `docs/img/LogiAndes-T1_wellarchitected.pdf`
 
 ## Resumen
-| Pilar | HRI | MRI |
-|---|---|---|
-| Excelencia operativa | (según herramienta) | |
-| Seguridad | | |
-| Fiabilidad | | |
-| Eficiencia del rendimiento | | |
-| Optimización de costos | | |
+| Pilar | Riesgo alto | Riesgo medio | Sin riesgo | No aplica |
+|---|---|---|---|---|
+| Excelencia operativa | 9 | 1 | 1 | 0 |
+| Seguridad | 11 | 0 | 0 | 0 |
+| Fiabilidad | 13 | 0 | 0 | 0 |
+| Eficiencia del rendimiento | 4 | 1 | 0 | 0 |
+| Optimización de costos | 10 | 1 | 0 | 0 |
+| Sostenibilidad | 0 | 0 | 1 | 5 |
+| **Total** | **47** | **3** | **2** | **5** |
+
+- **Riesgos medios:** OPS 9 (comprensión del estado de las operaciones), PERF 1 (selección de patrones y recursos), COST 11 (costo del esfuerzo).
+- **Sin riesgo:** OPS 1 (prioridades definidas en la Tarea 1) y SUS 1 (región elegida en ADR-0003).
 
 ## Registro de riesgos
-Ver la sección 5 del documento de arquitectura (R-01 a R-18). Cada fila indica la pregunta de la herramienta en la que se registró (por ejemplo, REL 13).
+Ver la sección 5 del documento de arquitectura (R-01 a R-20). Cada hallazgo indica la pregunta de la herramienta en la que se registró.

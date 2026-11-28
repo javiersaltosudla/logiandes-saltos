@@ -1,0 +1,759 @@
+{
+  "configuration" : { },
+  "description" : "Plataforma logística LogiAndes - línea base de arquitectura (Tarea 1)",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedDate" : "2026-11-27T01:10:36Z",
+  "model" : {
+    "people" : [ {
+      "description" : "Crea pedidos y consulta el estado de sus envíos.",
+      "id" : "1",
+      "name" : "Cliente corporativo",
+      "properties" : {
+        "structurizr.dsl.identifier" : "cliente"
+      },
+      "relationships" : [ {
+        "description" : "Crea pedidos y consulta estado",
+        "destinationId" : "10",
+        "id" : "24",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Crea pedidos y consulta estado",
+        "destinationId" : "9",
+        "id" : "25",
+        "linkedRelationshipId" : "24",
+        "sourceId" : "1",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Registra entregas, fotos y posición desde la app móvil.",
+      "id" : "2",
+      "name" : "Conductor",
+      "properties" : {
+        "structurizr.dsl.identifier" : "conductor"
+      },
+      "relationships" : [ {
+        "description" : "Registra entregas, fotos y posición",
+        "destinationId" : "11",
+        "id" : "28",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Registra entregas, fotos y posición",
+        "destinationId" : "9",
+        "id" : "29",
+        "linkedRelationshipId" : "28",
+        "sourceId" : "2"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Asigna rutas y supervisa la flota.",
+      "id" : "3",
+      "name" : "Operador de despacho",
+      "properties" : {
+        "structurizr.dsl.identifier" : "operador"
+      },
+      "relationships" : [ {
+        "description" : "Asigna rutas y supervisa la flota",
+        "destinationId" : "10",
+        "id" : "26",
+        "sourceId" : "3",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Asigna rutas y supervisa la flota",
+        "destinationId" : "9",
+        "id" : "27",
+        "linkedRelationshipId" : "26",
+        "sourceId" : "3",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "120 tiendas que integran pedidos y seguimiento por API.",
+      "documentation" : { },
+      "id" : "4",
+      "name" : "Plataformas e-commerce aliadas",
+      "properties" : {
+        "structurizr.dsl.identifier" : "ecommerce"
+      },
+      "relationships" : [ {
+        "description" : "Crea pedidos y consulta seguimiento",
+        "destinationId" : "12",
+        "id" : "30",
+        "sourceId" : "4",
+        "tags" : "Relationship",
+        "technology" : "HTTPS/JSON (API REST)"
+      }, {
+        "description" : "Crea pedidos y consulta seguimiento",
+        "destinationId" : "9",
+        "id" : "31",
+        "linkedRelationshipId" : "30",
+        "sourceId" : "4",
+        "technology" : "HTTPS/JSON (API REST)"
+      } ],
+      "tags" : "Element,Software System,Externo"
+    }, {
+      "description" : "Recepción y autorización de comprobantes electrónicos.",
+      "documentation" : { },
+      "id" : "5",
+      "name" : "SRI - Facturación electrónica",
+      "properties" : {
+        "structurizr.dsl.identifier" : "sri"
+      },
+      "tags" : "Element,Software System,Externo"
+    }, {
+      "description" : "Procesa cobros a clientes corporativos.",
+      "documentation" : { },
+      "id" : "6",
+      "name" : "Pasarela de pagos",
+      "properties" : {
+        "structurizr.dsl.identifier" : "pagos"
+      },
+      "tags" : "Element,Software System,Externo"
+    }, {
+      "description" : "Geocodifica direcciones y calcula rutas.",
+      "documentation" : { },
+      "id" : "7",
+      "name" : "Proveedor de mapas y geocodificación",
+      "properties" : {
+        "structurizr.dsl.identifier" : "mapas"
+      },
+      "tags" : "Element,Software System,Externo"
+    }, {
+      "description" : "Inventario de los 18 centros de distribución (centro de datos en Quito).",
+      "documentation" : { },
+      "id" : "8",
+      "name" : "WMS Oracle on-premise",
+      "properties" : {
+        "structurizr.dsl.identifier" : "wms"
+      },
+      "tags" : "Element,Software System,Externo,SPOF"
+    }, {
+      "containers" : [ {
+        "description" : "Portal de clientes y consola de despacho (SPA).",
+        "documentation" : { },
+        "id" : "10",
+        "name" : "Aplicación web",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.webapp"
+        },
+        "relationships" : [ {
+          "description" : "Invoca la API",
+          "destinationId" : "12",
+          "id" : "32",
+          "sourceId" : "10",
+          "tags" : "Relationship",
+          "technology" : "HTTPS/JSON"
+        } ],
+        "tags" : "Element,Container,Web,Redundante",
+        "technology" : "React; Amazon S3 + CloudFront"
+      }, {
+        "description" : "Registra entregas y posiciones; guarda eventos en cola local si no hay conexión.",
+        "documentation" : { },
+        "id" : "11",
+        "name" : "App de conductores",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.appmovil"
+        },
+        "relationships" : [ {
+          "description" : "Envía lotes de posiciones y eventos de entrega",
+          "destinationId" : "12",
+          "id" : "33",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "HTTPS/JSON"
+        }, {
+          "description" : "Sube fotos de entrega (URL prefirmada)",
+          "destinationId" : "23",
+          "id" : "34",
+          "sourceId" : "11",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        } ],
+        "tags" : "Element,Container,Mobile",
+        "technology" : "Flutter (Android)"
+      }, {
+        "description" : "Termina TLS, filtra con WAF, enruta y retira réplicas no saludables.",
+        "documentation" : { },
+        "id" : "12",
+        "name" : "Balanceador de aplicaciones",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.alb"
+        },
+        "relationships" : [ {
+          "description" : "Enruta /pedidos y /track",
+          "destinationId" : "13",
+          "id" : "35",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Enruta /telemetria",
+          "destinationId" : "14",
+          "id" : "36",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        } ],
+        "tags" : "Element,Container,Infra,Redundante",
+        "technology" : "AWS ALB + AWS WAF (2 AZ)"
+      }, {
+        "description" : "API REST de pedidos, estado y seguimiento; sin estado.",
+        "documentation" : { },
+        "id" : "13",
+        "name" : "Servicio de pedidos y seguimiento",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.apiPedidos"
+        },
+        "relationships" : [ {
+          "description" : "Lee y escribe pedidos; registra solicitud de comprobante (outbox)",
+          "destinationId" : "21",
+          "id" : "37",
+          "sourceId" : "13",
+          "tags" : "Relationship",
+          "technology" : "SQL/TLS"
+        }, {
+          "description" : "Lee última posición y estado",
+          "destinationId" : "20",
+          "id" : "38",
+          "sourceId" : "13",
+          "tags" : "Relationship",
+          "technology" : "RESP/TLS"
+        }, {
+          "description" : "Publica solicitud de comprobante",
+          "destinationId" : "17",
+          "id" : "39",
+          "sourceId" : "13",
+          "tags" : "Relationship",
+          "technology" : "HTTPS (API de SQS)"
+        }, {
+          "description" : "Geocodifica direcciones y calcula rutas",
+          "destinationId" : "7",
+          "id" : "40",
+          "sourceId" : "13",
+          "tags" : "Relationship",
+          "technology" : "HTTPS/JSON"
+        }, {
+          "description" : "Registra cobros",
+          "destinationId" : "6",
+          "id" : "42",
+          "sourceId" : "13",
+          "tags" : "Relationship",
+          "technology" : "HTTPS/JSON"
+        } ],
+        "tags" : "Element,Container,Redundante",
+        "technology" : "Python/FastAPI en Docker; EC2 Auto Scaling (2 AZ)"
+      }, {
+        "description" : "Recibe lotes de posiciones y eventos de entrega; responde 202 y publica en cola.",
+        "documentation" : { },
+        "id" : "14",
+        "name" : "Servicio de ingesta de telemetría",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.apiIngesta"
+        },
+        "relationships" : [ {
+          "description" : "Publica eventos de flota",
+          "destinationId" : "15",
+          "id" : "44",
+          "sourceId" : "14",
+          "tags" : "Relationship",
+          "technology" : "HTTPS (API de SQS)"
+        } ],
+        "tags" : "Element,Container,Redundante",
+        "technology" : "Python/FastAPI en Docker; EC2 Auto Scaling (2 AZ)"
+      }, {
+        "description" : "Absorbe ráfagas de reconexión (backpressure); cola de mensajes fallidos (DLQ).",
+        "documentation" : { },
+        "id" : "15",
+        "name" : "Cola de eventos de flota",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.colaEventos"
+        },
+        "tags" : "Element,Container,Queue,Redundante",
+        "technology" : "Amazon SQS + DLQ"
+      }, {
+        "description" : "Consume eventos, actualiza la última posición y escribe el historial.",
+        "documentation" : { },
+        "id" : "16",
+        "name" : "Procesador de rastreo",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.workerRastreo"
+        },
+        "relationships" : [ {
+          "description" : "Consume eventos",
+          "destinationId" : "15",
+          "id" : "45",
+          "sourceId" : "16",
+          "tags" : "Relationship",
+          "technology" : "HTTPS (API de SQS)"
+        }, {
+          "description" : "Escribe historial de posiciones",
+          "destinationId" : "22",
+          "id" : "46",
+          "sourceId" : "16",
+          "tags" : "Relationship",
+          "technology" : "SQL/TLS"
+        }, {
+          "description" : "Actualiza última posición",
+          "destinationId" : "20",
+          "id" : "47",
+          "sourceId" : "16",
+          "tags" : "Relationship",
+          "technology" : "RESP/TLS"
+        }, {
+          "description" : "Actualiza estado de entrega",
+          "destinationId" : "21",
+          "id" : "48",
+          "sourceId" : "16",
+          "tags" : "Relationship",
+          "technology" : "SQL/TLS"
+        } ],
+        "tags" : "Element,Container,Redundante",
+        "technology" : "Python en Docker; EC2 Auto Scaling (2 AZ)"
+      }, {
+        "description" : "Desacopla la emisión de comprobantes de la disponibilidad del SRI.",
+        "documentation" : { },
+        "id" : "17",
+        "name" : "Cola de comprobantes",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.colaFacturas"
+        },
+        "tags" : "Element,Container,Queue,Redundante",
+        "technology" : "Amazon SQS + DLQ"
+      }, {
+        "description" : "Genera, firma y envía comprobantes al SRI de forma asíncrona e idempotente.",
+        "documentation" : { },
+        "id" : "18",
+        "name" : "Servicio de facturación",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.facturacion"
+        },
+        "relationships" : [ {
+          "description" : "Consume solicitudes de comprobante",
+          "destinationId" : "17",
+          "id" : "49",
+          "sourceId" : "18",
+          "tags" : "Relationship",
+          "technology" : "HTTPS (API de SQS)"
+        }, {
+          "description" : "Envía comprobantes y consulta autorización",
+          "destinationId" : "5",
+          "id" : "50",
+          "sourceId" : "18",
+          "tags" : "Relationship",
+          "technology" : "HTTPS/SOAP"
+        }, {
+          "description" : "Registra estado del comprobante",
+          "destinationId" : "21",
+          "id" : "52",
+          "sourceId" : "18",
+          "tags" : "Relationship",
+          "technology" : "SQL/TLS"
+        }, {
+          "description" : "Archiva XML autorizado",
+          "destinationId" : "23",
+          "id" : "53",
+          "sourceId" : "18",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        } ],
+        "tags" : "Element,Container,Redundante",
+        "technology" : "Python en Docker; EC2 Auto Scaling (2 AZ)"
+      }, {
+        "description" : "Sincroniza inventario y estados con el WMS mediante reintentos.",
+        "documentation" : { },
+        "id" : "19",
+        "name" : "Conector WMS",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.conectorWms"
+        },
+        "relationships" : [ {
+          "description" : "Lee y actualiza estados de despacho",
+          "destinationId" : "21",
+          "id" : "54",
+          "sourceId" : "19",
+          "tags" : "Relationship",
+          "technology" : "SQL/TLS"
+        }, {
+          "description" : "Sincroniza inventario",
+          "destinationId" : "8",
+          "id" : "55",
+          "sourceId" : "19",
+          "tags" : "Relationship",
+          "technology" : "VPN IPsec site-to-site (2 túneles)"
+        } ],
+        "tags" : "Element,Container,SPOF",
+        "technology" : "Python en Docker; EC2 (1 instancia)"
+      }, {
+        "description" : "Última posición por vehículo y estado de pedidos; permite degradación elegante.",
+        "documentation" : { },
+        "id" : "20",
+        "name" : "Caché de última posición",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.cache"
+        },
+        "tags" : "Element,Container,Database,Redundante",
+        "technology" : "Amazon ElastiCache (Redis OSS), Multi-AZ"
+      }, {
+        "description" : "Pedidos, clientes y comprobantes (tabla outbox).",
+        "documentation" : { },
+        "id" : "21",
+        "name" : "Base transaccional",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.dbTx"
+        },
+        "tags" : "Element,Container,Database,Redundante",
+        "technology" : "Amazon RDS for PostgreSQL Multi-AZ + réplica en us-east-2"
+      }, {
+        "description" : "Historial de posiciones particionado por día.",
+        "documentation" : { },
+        "id" : "22",
+        "name" : "Base de rastreo",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.dbRastreo"
+        },
+        "tags" : "Element,Container,Database,SPOF",
+        "technology" : "Amazon RDS for PostgreSQL Single-AZ + réplica en us-east-2"
+      }, {
+        "description" : "Fotos de entrega, XML de comprobantes autorizados y respaldos.",
+        "documentation" : { },
+        "id" : "23",
+        "name" : "Almacén de objetos",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.objetos"
+        },
+        "tags" : "Element,Container,Bucket,Redundante",
+        "technology" : "Amazon S3 versionado + replicación a us-east-2"
+      } ],
+      "description" : "Pedidos, seguimiento, rastreo de flota y facturación.",
+      "documentation" : { },
+      "id" : "9",
+      "name" : "Plataforma logística LogiAndes",
+      "properties" : {
+        "structurizr.dsl.identifier" : "logiandes"
+      },
+      "relationships" : [ {
+        "description" : "Geocodifica direcciones y calcula rutas",
+        "destinationId" : "7",
+        "id" : "41",
+        "linkedRelationshipId" : "40",
+        "sourceId" : "9",
+        "technology" : "HTTPS/JSON"
+      }, {
+        "description" : "Registra cobros",
+        "destinationId" : "6",
+        "id" : "43",
+        "linkedRelationshipId" : "42",
+        "sourceId" : "9",
+        "technology" : "HTTPS/JSON"
+      }, {
+        "description" : "Envía comprobantes y consulta autorización",
+        "destinationId" : "5",
+        "id" : "51",
+        "linkedRelationshipId" : "50",
+        "sourceId" : "9",
+        "technology" : "HTTPS/SOAP"
+      }, {
+        "description" : "Sincroniza inventario",
+        "destinationId" : "8",
+        "id" : "56",
+        "linkedRelationshipId" : "55",
+        "sourceId" : "9",
+        "technology" : "VPN IPsec site-to-site (2 túneles)"
+      } ],
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "LogiAndes",
+  "properties" : {
+    "structurizr.inspection.error" : "5",
+    "structurizr.dsl" : "d29ya3NwYWNlICJMb2dpQW5kZXMiICJQbGF0YWZvcm1hIGxvZ8Otc3RpY2EgTG9naUFuZGVzIC0gbMOtbmVhIGJhc2UgZGUgYXJxdWl0ZWN0dXJhIChUYXJlYSAxKSIgewoKICAgICFpZGVudGlmaWVycyBoaWVyYXJjaGljYWwKCiAgICBtb2RlbCB7CiAgICAgICAgY2xpZW50ZSA9IHBlcnNvbiAiQ2xpZW50ZSBjb3Jwb3JhdGl2byIgIkNyZWEgcGVkaWRvcyB5IGNvbnN1bHRhIGVsIGVzdGFkbyBkZSBzdXMgZW52w61vcy4iCiAgICAgICAgY29uZHVjdG9yID0gcGVyc29uICJDb25kdWN0b3IiICJSZWdpc3RyYSBlbnRyZWdhcywgZm90b3MgeSBwb3NpY2nDs24gZGVzZGUgbGEgYXBwIG3Ds3ZpbC4iCiAgICAgICAgb3BlcmFkb3IgPSBwZXJzb24gIk9wZXJhZG9yIGRlIGRlc3BhY2hvIiAiQXNpZ25hIHJ1dGFzIHkgc3VwZXJ2aXNhIGxhIGZsb3RhLiIKCiAgICAgICAgZWNvbW1lcmNlID0gc29mdHdhcmVTeXN0ZW0gIlBsYXRhZm9ybWFzIGUtY29tbWVyY2UgYWxpYWRhcyIgIjEyMCB0aWVuZGFzIHF1ZSBpbnRlZ3JhbiBwZWRpZG9zIHkgc2VndWltaWVudG8gcG9yIEFQSS4iICJFeHRlcm5vIgogICAgICAgIHNyaSA9IHNvZnR3YXJlU3lzdGVtICJTUkkgLSBGYWN0dXJhY2nDs24gZWxlY3Ryw7NuaWNhIiAiUmVjZXBjacOzbiB5IGF1dG9yaXphY2nDs24gZGUgY29tcHJvYmFudGVzIGVsZWN0csOzbmljb3MuIiAiRXh0ZXJubyIKICAgICAgICBwYWdvcyA9IHNvZnR3YXJlU3lzdGVtICJQYXNhcmVsYSBkZSBwYWdvcyIgIlByb2Nlc2EgY29icm9zIGEgY2xpZW50ZXMgY29ycG9yYXRpdm9zLiIgIkV4dGVybm8iCiAgICAgICAgbWFwYXMgPSBzb2Z0d2FyZVN5c3RlbSAiUHJvdmVlZG9yIGRlIG1hcGFzIHkgZ2VvY29kaWZpY2FjacOzbiIgIkdlb2NvZGlmaWNhIGRpcmVjY2lvbmVzIHkgY2FsY3VsYSBydXRhcy4iICJFeHRlcm5vIgogICAgICAgIHdtcyA9IHNvZnR3YXJlU3lzdGVtICJXTVMgT3JhY2xlIG9uLXByZW1pc2UiICJJbnZlbnRhcmlvIGRlIGxvcyAxOCBjZW50cm9zIGRlIGRpc3RyaWJ1Y2nDs24gKGNlbnRybyBkZSBkYXRvcyBlbiBRdWl0bykuIiAiRXh0ZXJubyxTUE9GIgoKICAgICAgICBsb2dpYW5kZXMgPSBzb2Z0d2FyZVN5c3RlbSAiUGxhdGFmb3JtYSBsb2fDrXN0aWNhIExvZ2lBbmRlcyIgIlBlZGlkb3MsIHNlZ3VpbWllbnRvLCByYXN0cmVvIGRlIGZsb3RhIHkgZmFjdHVyYWNpw7NuLiIgewogICAgICAgICAgICB3ZWJhcHAgPSBjb250YWluZXIgIkFwbGljYWNpw7NuIHdlYiIgIlBvcnRhbCBkZSBjbGllbnRlcyB5IGNvbnNvbGEgZGUgZGVzcGFjaG8gKFNQQSkuIiAiUmVhY3Q7IEFtYXpvbiBTMyArIENsb3VkRnJvbnQiICJXZWIsUmVkdW5kYW50ZSIKICAgICAgICAgICAgYXBwbW92aWwgPSBjb250YWluZXIgIkFwcCBkZSBjb25kdWN0b3JlcyIgIlJlZ2lzdHJhIGVudHJlZ2FzIHkgcG9zaWNpb25lczsgZ3VhcmRhIGV2ZW50b3MgZW4gY29sYSBsb2NhbCBzaSBubyBoYXkgY29uZXhpw7NuLiIgIkZsdXR0ZXIgKEFuZHJvaWQpIiAiTW9iaWxlIgogICAgICAgICAgICBhbGIgPSBjb250YWluZXIgIkJhbGFuY2VhZG9yIGRlIGFwbGljYWNpb25lcyIgIlRlcm1pbmEgVExTLCBmaWx0cmEgY29uIFdBRiwgZW5ydXRhIHkgcmV0aXJhIHLDqXBsaWNhcyBubyBzYWx1ZGFibGVzLiIgIkFXUyBBTEIgKyBBV1MgV0FGICgyIEFaKSIgIkluZnJhLFJlZHVuZGFudGUiCiAgICAgICAgICAgIGFwaVBlZGlkb3MgPSBjb250YWluZXIgIlNlcnZpY2lvIGRlIHBlZGlkb3MgeSBzZWd1aW1pZW50byIgIkFQSSBSRVNUIGRlIHBlZGlkb3MsIGVzdGFkbyB5IHNlZ3VpbWllbnRvOyBzaW4gZXN0YWRvLiIgIlB5dGhvbi9GYXN0QVBJIGVuIERvY2tlcjsgRUMyIEF1dG8gU2NhbGluZyAoMiBBWikiICJSZWR1bmRhbnRlIgogICAgICAgICAgICBhcGlJbmdlc3RhID0gY29udGFpbmVyICJTZXJ2aWNpbyBkZSBpbmdlc3RhIGRlIHRlbGVtZXRyw61hIiAiUmVjaWJlIGxvdGVzIGRlIHBvc2ljaW9uZXMgeSBldmVudG9zIGRlIGVudHJlZ2E7IHJlc3BvbmRlIDIwMiB5IHB1YmxpY2EgZW4gY29sYS4iICJQeXRob24vRmFzdEFQSSBlbiBEb2NrZXI7IEVDMiBBdXRvIFNjYWxpbmcgKDIgQVopIiAiUmVkdW5kYW50ZSIKICAgICAgICAgICAgY29sYUV2ZW50b3MgPSBjb250YWluZXIgIkNvbGEgZGUgZXZlbnRvcyBkZSBmbG90YSIgIkFic29yYmUgcsOhZmFnYXMgZGUgcmVjb25leGnDs24gKGJhY2twcmVzc3VyZSk7IGNvbGEgZGUgbWVuc2FqZXMgZmFsbGlkb3MgKERMUSkuIiAiQW1hem9uIFNRUyArIERMUSIgIlF1ZXVlLFJlZHVuZGFudGUiCiAgICAgICAgICAgIHdvcmtlclJhc3RyZW8gPSBjb250YWluZXIgIlByb2Nlc2Fkb3IgZGUgcmFzdHJlbyIgIkNvbnN1bWUgZXZlbnRvcywgYWN0dWFsaXphIGxhIMO6bHRpbWEgcG9zaWNpw7NuIHkgZXNjcmliZSBlbCBoaXN0b3JpYWwuIiAiUHl0aG9uIGVuIERvY2tlcjsgRUMyIEF1dG8gU2NhbGluZyAoMiBBWikiICJSZWR1bmRhbnRlIgogICAgICAgICAgICBjb2xhRmFjdHVyYXMgPSBjb250YWluZXIgIkNvbGEgZGUgY29tcHJvYmFudGVzIiAiRGVzYWNvcGxhIGxhIGVtaXNpw7NuIGRlIGNvbXByb2JhbnRlcyBkZSBsYSBkaXNwb25pYmlsaWRhZCBkZWwgU1JJLiIgIkFtYXpvbiBTUVMgKyBETFEiICJRdWV1ZSxSZWR1bmRhbnRlIgogICAgICAgICAgICBmYWN0dXJhY2lvbiA9IGNvbnRhaW5lciAiU2VydmljaW8gZGUgZmFjdHVyYWNpw7NuIiAiR2VuZXJhLCBmaXJtYSB5IGVudsOtYSBjb21wcm9iYW50ZXMgYWwgU1JJIGRlIGZvcm1hIGFzw61uY3JvbmEgZSBpZGVtcG90ZW50ZS4iICJQeXRob24gZW4gRG9ja2VyOyBFQzIgQXV0byBTY2FsaW5nICgyIEFaKSIgIlJlZHVuZGFudGUiCiAgICAgICAgICAgIGNvbmVjdG9yV21zID0gY29udGFpbmVyICJDb25lY3RvciBXTVMiICJTaW5jcm9uaXphIGludmVudGFyaW8geSBlc3RhZG9zIGNvbiBlbCBXTVMgbWVkaWFudGUgcmVpbnRlbnRvcy4iICJQeXRob24gZW4gRG9ja2VyOyBFQzIgKDEgaW5zdGFuY2lhKSIgIlNQT0YiCiAgICAgICAgICAgIGNhY2hlID0gY29udGFpbmVyICJDYWNow6kgZGUgw7psdGltYSBwb3NpY2nDs24iICLDmmx0aW1hIHBvc2ljacOzbiBwb3IgdmVow61jdWxvIHkgZXN0YWRvIGRlIHBlZGlkb3M7IHBlcm1pdGUgZGVncmFkYWNpw7NuIGVsZWdhbnRlLiIgIkFtYXpvbiBFbGFzdGlDYWNoZSAoUmVkaXMgT1NTKSwgTXVsdGktQVoiICJEYXRhYmFzZSxSZWR1bmRhbnRlIgogICAgICAgICAgICBkYlR4ID0gY29udGFpbmVyICJCYXNlIHRyYW5zYWNjaW9uYWwiICJQZWRpZG9zLCBjbGllbnRlcyB5IGNvbXByb2JhbnRlcyAodGFibGEgb3V0Ym94KS4iICJBbWF6b24gUkRTIGZvciBQb3N0Z3JlU1FMIE11bHRpLUFaICsgcsOpcGxpY2EgZW4gdXMtZWFzdC0yIiAiRGF0YWJhc2UsUmVkdW5kYW50ZSIKICAgICAgICAgICAgZGJSYXN0cmVvID0gY29udGFpbmVyICJCYXNlIGRlIHJhc3RyZW8iICJIaXN0b3JpYWwgZGUgcG9zaWNpb25lcyBwYXJ0aWNpb25hZG8gcG9yIGTDrWEuIiAiQW1hem9uIFJEUyBmb3IgUG9zdGdyZVNRTCBTaW5nbGUtQVogKyByw6lwbGljYSBlbiB1cy1lYXN0LTIiICJEYXRhYmFzZSxTUE9GIgogICAgICAgICAgICBvYmpldG9zID0gY29udGFpbmVyICJBbG1hY8OpbiBkZSBvYmpldG9zIiAiRm90b3MgZGUgZW50cmVnYSwgWE1MIGRlIGNvbXByb2JhbnRlcyBhdXRvcml6YWRvcyB5IHJlc3BhbGRvcy4iICJBbWF6b24gUzMgdmVyc2lvbmFkbyArIHJlcGxpY2FjacOzbiBhIHVzLWVhc3QtMiIgIkJ1Y2tldCxSZWR1bmRhbnRlIgogICAgICAgIH0KCiAgICAgICAgIyBQZXJzb25hcyB5IHNpc3RlbWFzIGV4dGVybm9zCiAgICAgICAgY2xpZW50ZSAtPiBsb2dpYW5kZXMud2ViYXBwICJDcmVhIHBlZGlkb3MgeSBjb25zdWx0YSBlc3RhZG8iICJIVFRQUyIKICAgICAgICBvcGVyYWRvciAtPiBsb2dpYW5kZXMud2ViYXBwICJBc2lnbmEgcnV0YXMgeSBzdXBlcnZpc2EgbGEgZmxvdGEiICJIVFRQUyIKICAgICAgICBjb25kdWN0b3IgLT4gbG9naWFuZGVzLmFwcG1vdmlsICJSZWdpc3RyYSBlbnRyZWdhcywgZm90b3MgeSBwb3NpY2nDs24iCiAgICAgICAgZWNvbW1lcmNlIC0+IGxvZ2lhbmRlcy5hbGIgIkNyZWEgcGVkaWRvcyB5IGNvbnN1bHRhIHNlZ3VpbWllbnRvIiAiSFRUUFMvSlNPTiAoQVBJIFJFU1QpIgoKICAgICAgICAjIEJvcmRlCiAgICAgICAgbG9naWFuZGVzLndlYmFwcCAtPiBsb2dpYW5kZXMuYWxiICJJbnZvY2EgbGEgQVBJIiAiSFRUUFMvSlNPTiIKICAgICAgICBsb2dpYW5kZXMuYXBwbW92aWwgLT4gbG9naWFuZGVzLmFsYiAiRW52w61hIGxvdGVzIGRlIHBvc2ljaW9uZXMgeSBldmVudG9zIGRlIGVudHJlZ2EiICJIVFRQUy9KU09OIgogICAgICAgIGxvZ2lhbmRlcy5hcHBtb3ZpbCAtPiBsb2dpYW5kZXMub2JqZXRvcyAiU3ViZSBmb3RvcyBkZSBlbnRyZWdhIChVUkwgcHJlZmlybWFkYSkiICJIVFRQUyIKICAgICAgICBsb2dpYW5kZXMuYWxiIC0+IGxvZ2lhbmRlcy5hcGlQZWRpZG9zICJFbnJ1dGEgL3BlZGlkb3MgeSAvdHJhY2siICJIVFRQUyIKICAgICAgICBsb2dpYW5kZXMuYWxiIC0+IGxvZ2lhbmRlcy5hcGlJbmdlc3RhICJFbnJ1dGEgL3RlbGVtZXRyaWEiICJIVFRQUyIKCiAgICAgICAgIyBQZWRpZG9zIHkgc2VndWltaWVudG8KICAgICAgICBsb2dpYW5kZXMuYXBpUGVkaWRvcyAtPiBsb2dpYW5kZXMuZGJUeCAiTGVlIHkgZXNjcmliZSBwZWRpZG9zOyByZWdpc3RyYSBzb2xpY2l0dWQgZGUgY29tcHJvYmFudGUgKG91dGJveCkiICJTUUwvVExTIgogICAgICAgIGxvZ2lhbmRlcy5hcGlQZWRpZG9zIC0+IGxvZ2lhbmRlcy5jYWNoZSAiTGVlIMO6bHRpbWEgcG9zaWNpw7NuIHkgZXN0YWRvIiAiUkVTUC9UTFMiCiAgICAgICAgbG9naWFuZGVzLmFwaVBlZGlkb3MgLT4gbG9naWFuZGVzLmNvbGFGYWN0dXJhcyAiUHVibGljYSBzb2xpY2l0dWQgZGUgY29tcHJvYmFudGUiICJIVFRQUyAoQVBJIGRlIFNRUykiCiAgICAgICAgbG9naWFuZGVzLmFwaVBlZGlkb3MgLT4gbWFwYXMgIkdlb2NvZGlmaWNhIGRpcmVjY2lvbmVzIHkgY2FsY3VsYSBydXRhcyIgIkhUVFBTL0pTT04iCiAgICAgICAgbG9naWFuZGVzLmFwaVBlZGlkb3MgLT4gcGFnb3MgIlJlZ2lzdHJhIGNvYnJvcyIgIkhUVFBTL0pTT04iCgogICAgICAgICMgUmFzdHJlbwogICAgICAgIGxvZ2lhbmRlcy5hcGlJbmdlc3RhIC0+IGxvZ2lhbmRlcy5jb2xhRXZlbnRvcyAiUHVibGljYSBldmVudG9zIGRlIGZsb3RhIiAiSFRUUFMgKEFQSSBkZSBTUVMpIgogICAgICAgIGxvZ2lhbmRlcy53b3JrZXJSYXN0cmVvIC0+IGxvZ2lhbmRlcy5jb2xhRXZlbnRvcyAiQ29uc3VtZSBldmVudG9zIiAiSFRUUFMgKEFQSSBkZSBTUVMpIgogICAgICAgIGxvZ2lhbmRlcy53b3JrZXJSYXN0cmVvIC0+IGxvZ2lhbmRlcy5kYlJhc3RyZW8gIkVzY3JpYmUgaGlzdG9yaWFsIGRlIHBvc2ljaW9uZXMiICJTUUwvVExTIgogICAgICAgIGxvZ2lhbmRlcy53b3JrZXJSYXN0cmVvIC0+IGxvZ2lhbmRlcy5jYWNoZSAiQWN0dWFsaXphIMO6bHRpbWEgcG9zaWNpw7NuIiAiUkVTUC9UTFMiCiAgICAgICAgbG9naWFuZGVzLndvcmtlclJhc3RyZW8gLT4gbG9naWFuZGVzLmRiVHggIkFjdHVhbGl6YSBlc3RhZG8gZGUgZW50cmVnYSIgIlNRTC9UTFMiCgogICAgICAgICMgRmFjdHVyYWNpw7NuCiAgICAgICAgbG9naWFuZGVzLmZhY3R1cmFjaW9uIC0+IGxvZ2lhbmRlcy5jb2xhRmFjdHVyYXMgIkNvbnN1bWUgc29saWNpdHVkZXMgZGUgY29tcHJvYmFudGUiICJIVFRQUyAoQVBJIGRlIFNRUykiCiAgICAgICAgbG9naWFuZGVzLmZhY3R1cmFjaW9uIC0+IHNyaSAiRW52w61hIGNvbXByb2JhbnRlcyB5IGNvbnN1bHRhIGF1dG9yaXphY2nDs24iICJIVFRQUy9TT0FQIgogICAgICAgIGxvZ2lhbmRlcy5mYWN0dXJhY2lvbiAtPiBsb2dpYW5kZXMuZGJUeCAiUmVnaXN0cmEgZXN0YWRvIGRlbCBjb21wcm9iYW50ZSIgIlNRTC9UTFMiCiAgICAgICAgbG9naWFuZGVzLmZhY3R1cmFjaW9uIC0+IGxvZ2lhbmRlcy5vYmpldG9zICJBcmNoaXZhIFhNTCBhdXRvcml6YWRvIiAiSFRUUFMiCgogICAgICAgICMgSW50ZWdyYWNpw7NuIGjDrWJyaWRhCiAgICAgICAgbG9naWFuZGVzLmNvbmVjdG9yV21zIC0+IGxvZ2lhbmRlcy5kYlR4ICJMZWUgeSBhY3R1YWxpemEgZXN0YWRvcyBkZSBkZXNwYWNobyIgIlNRTC9UTFMiCiAgICAgICAgbG9naWFuZGVzLmNvbmVjdG9yV21zIC0+IHdtcyAiU2luY3Jvbml6YSBpbnZlbnRhcmlvIiAiVlBOIElQc2VjIHNpdGUtdG8tc2l0ZSAoMiB0w7puZWxlcykiCiAgICB9CgogICAgdmlld3MgewogICAgICAgIHN5c3RlbUNvbnRleHQgbG9naWFuZGVzICJDb250ZXh0byIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b0xheW91dCB0YgogICAgICAgICAgICB0aXRsZSAiTG9naUFuZGVzIC0gRGlhZ3JhbWEgZGUgY29udGV4dG8gKEM0IG5pdmVsIDEpIgogICAgICAgICAgICBkZXNjcmlwdGlvbiAiVXN1YXJpb3MgeSBzaXN0ZW1hcyBleHRlcm5vcyBkZSBsYSBwbGF0YWZvcm1hIGxvZ8Otc3RpY2EgTG9naUFuZGVzLiIKICAgICAgICB9CgogICAgICAgIGNvbnRhaW5lciBsb2dpYW5kZXMgIkNvbnRlbmVkb3JlcyIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b0xheW91dCBscgogICAgICAgICAgICB0aXRsZSAiTG9naUFuZGVzIC0gRGlhZ3JhbWEgZGUgY29udGVuZWRvcmVzIChDNCBuaXZlbCAyKSIKICAgICAgICAgICAgZGVzY3JpcHRpb24gIkJvcmRlIHZlcmRlIGNvbnRpbnVvOiBjb21wb25lbnRlIHJlZHVuZGFudGUuIEJvcmRlIHJvam8gZGlzY29udGludW86IHB1bnRvIMO6bmljbyBkZSBmYWxsYSBxdWUgcGVybWFuZWNlLiIKICAgICAgICB9CgogICAgICAgIHN0eWxlcyB7CiAgICAgICAgICAgIGVsZW1lbnQgIkVsZW1lbnQiIHsKICAgICAgICAgICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJQZXJzb24iIHsKICAgICAgICAgICAgICAgIHNoYXBlIFBlcnNvbgogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMDg0MjdiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiU29mdHdhcmUgU3lzdGVtIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMxMTY4YmQKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJFeHRlcm5vIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM4YThhOGEKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJDb250YWluZXIiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzQzOGRkNQogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIldlYiIgewogICAgICAgICAgICAgICAgc2hhcGUgV2ViQnJvd3NlcgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIk1vYmlsZSIgewogICAgICAgICAgICAgICAgc2hhcGUgTW9iaWxlRGV2aWNlUG9ydHJhaXQKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJEYXRhYmFzZSIgewogICAgICAgICAgICAgICAgc2hhcGUgQ3lsaW5kZXIKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJRdWV1ZSIgewogICAgICAgICAgICAgICAgc2hhcGUgUGlwZQogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkJ1Y2tldCIgewogICAgICAgICAgICAgICAgc2hhcGUgQnVja2V0CiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiUmVkdW5kYW50ZSIgewogICAgICAgICAgICAgICAgc3Ryb2tlICMyZTdkMzIKICAgICAgICAgICAgICAgIHN0cm9rZVdpZHRoIDYKICAgICAgICAgICAgICAgIGJvcmRlciBzb2xpZAogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIlNQT0YiIHsKICAgICAgICAgICAgICAgIHN0cm9rZSAjYzYyODI4CiAgICAgICAgICAgICAgICBzdHJva2VXaWR0aCA2CiAgICAgICAgICAgICAgICBib3JkZXIgZGFzaGVkCiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJSZWxhdGlvbnNoaXAiIHsKICAgICAgICAgICAgICAgIGNvbG9yICM1NTU1NTUKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KfQ==",
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.warning" : "0"
+  },
+  "views" : {
+    "configuration" : {
+      "styles" : {
+        "elements" : [ {
+          "shape" : "Bucket",
+          "tag" : "Bucket"
+        }, {
+          "background" : "#438dd5",
+          "tag" : "Container"
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "color" : "#ffffff",
+          "tag" : "Element"
+        }, {
+          "background" : "#8a8a8a",
+          "tag" : "Externo"
+        }, {
+          "shape" : "MobileDevicePortrait",
+          "tag" : "Mobile"
+        }, {
+          "background" : "#08427b",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "shape" : "Pipe",
+          "tag" : "Queue"
+        }, {
+          "border" : "Solid",
+          "stroke" : "#2e7d32",
+          "strokeWidth" : 6,
+          "tag" : "Redundante"
+        }, {
+          "border" : "Dashed",
+          "stroke" : "#c62828",
+          "strokeWidth" : 6,
+          "tag" : "SPOF"
+        }, {
+          "background" : "#1168bd",
+          "tag" : "Software System"
+        }, {
+          "shape" : "WebBrowser",
+          "tag" : "Web"
+        } ],
+        "relationships" : [ {
+          "color" : "#555555",
+          "tag" : "Relationship"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Borde verde continuo: componente redundante. Borde rojo discontinuo: punto único de falla que permanece.",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "13",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "14",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "15",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "16",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "17",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "18",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "19",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "20",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "21",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "22",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Contenedores",
+      "name" : "Container View: Plataforma logística LogiAndes",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "24"
+      }, {
+        "id" : "26"
+      }, {
+        "id" : "28"
+      }, {
+        "id" : "30"
+      }, {
+        "id" : "32"
+      }, {
+        "id" : "33"
+      }, {
+        "id" : "34"
+      }, {
+        "id" : "35"
+      }, {
+        "id" : "36"
+      }, {
+        "id" : "37"
+      }, {
+        "id" : "38"
+      }, {
+        "id" : "39"
+      }, {
+        "id" : "40"
+      }, {
+        "id" : "42"
+      }, {
+        "id" : "44"
+      }, {
+        "id" : "45"
+      }, {
+        "id" : "46"
+      }, {
+        "id" : "47"
+      }, {
+        "id" : "48"
+      }, {
+        "id" : "49"
+      }, {
+        "id" : "50"
+      }, {
+        "id" : "52"
+      }, {
+        "id" : "53"
+      }, {
+        "id" : "54"
+      }, {
+        "id" : "55"
+      } ],
+      "softwareSystemId" : "9",
+      "title" : "LogiAndes - Diagrama de contenedores (C4 nivel 2)"
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Usuarios y sistemas externos de la plataforma logística LogiAndes.",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "Contexto",
+      "name" : "System Context View: Plataforma logística LogiAndes",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "25"
+      }, {
+        "id" : "27"
+      }, {
+        "id" : "29"
+      }, {
+        "id" : "31"
+      }, {
+        "id" : "41"
+      }, {
+        "id" : "43"
+      }, {
+        "id" : "51"
+      }, {
+        "id" : "56"
+      } ],
+      "softwareSystemId" : "9",
+      "title" : "LogiAndes - Diagrama de contexto (C4 nivel 1)"
+    } ]
+  }
+}

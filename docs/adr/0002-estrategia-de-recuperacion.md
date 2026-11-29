@@ -1,18 +1,18 @@
 # ADR-0002: Aplicar una estrategia de recuperación ante desastres diferenciada por servicio
 
 Estado: Aceptado
-Fecha: AAAA-MM-DD
+Fecha: 2026-11-27
 
 ## Contexto
-La plataforma actual no tiene DR y el respaldo es nocturno en la misma región. La pérdida estimada es de US$4.000/h en el portal y la API de seguimiento y de US$1.500/h en la ingesta GPS; no se puede perder ningún comprobante electrónico. El presupuesto de DR es de US$3.000/mes como máximo, dentro de un gasto total de US$8.000/mes. Objetivos de la Tabla 2: base transaccional RTO <= 15 min y RPO <= 1 min; base de rastreo RTO <= 1 h y RPO <= 5 min; facturación RTO <= 4 h y RPO <= 5 min (negociado); objetos RTO <= 8 h y RPO <= 1 h.
+La plataforma actual no tiene Disaster Recovery y el respaldo es nocturno en la misma región. La pérdida estimada es de US$4000/h en el portal y la API de seguimiento y de US$1500/h en la ingesta GPS. El presupuesto de Disaster Recovery es de US$3000/mes como máximo.
 
 ## Alternativas consideradas
 1. Backup y restauración para todos los servicios - (+) el costo más bajo; (-) RTO de horas: incumple los 15 min de pedidos y seguimiento.
-2. Multisitio activo-activo para todo - (+) RTO y RPO cercanos a cero; (-) aproximadamente 2× el costo o más y consistencia de datos entre regiones; excede el presupuesto de DR.
+2. Multisitio activo-activo para todo - (+) RTO y RPO cercanos a cero; (-) aproximadamente 2× el costo o más y consistencia de datos entre regiones.
 3. Estrategia diferenciada por servicio - (+) cada servicio recibe la estrategia más barata que cumple su RTO/RPO; (-) más procedimientos que documentar y probar.
 
 ## Decisión
-Adoptaremos la alternativa 3, con us-east-2 como región de recuperación (ver ADR-0003):
+Toda la estrategia se implementará en us-east-2 y con respaldos con historia, porque la réplica también copia los errores:
 
 | Servicio / almacén | Estrategia | RTO / RPO |
 |---|---|---|
@@ -26,10 +26,9 @@ Adoptaremos la alternativa 3, con us-east-2 como región de recuperación (ver A
 Todas las estrategias se apoyan en respaldos con historia (restauración a un punto en el tiempo), porque la replicación también copia los borrados y la corrupción.
 
 ## Consecuencias
-(+) Cumple los RTO/RPO de cada servicio con un costo de referencia cercano a US$2.778/mes (Cárdenas, 2026a, diapositiva 26), dentro del límite de US$3.000; debe validarse con AWS Pricing Calculator.
-(+) La infraestructura de DR se recrea con el mismo código OpenTofu que producción.
-(-) La conmutación de pedidos y la promoción de réplicas son manuales al inicio, por lo que el RTO depende de un runbook ensayado.
-(-) El retorno a la región primaria (failback) requiere resincronizar los datos generados durante el desastre.
+(+) Cumple los RTO/RPO con un costo de referencia aproximadamente de US$2778/mes.
+(-) La conmutación de pedidos y la promoción de réplicas son manuales al inicio.
+(-) El failback requiere resincronizar los datos generados durante el desastre.
 
 ## Cumplimiento
 - Alarma si el retraso de la réplica entre regiones supera 60 s (base transaccional) o 300 s (base de rastreo).

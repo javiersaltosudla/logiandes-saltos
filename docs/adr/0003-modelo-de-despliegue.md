@@ -23,7 +23,7 @@ Mediciones propias desde Quito (27-11-2026, 19:15 aprox.): 10 solicitudes HTTPS 
 Se adoptará la alternativa de implementación en us-east-1, con 2 zonas de disponibilidad en la región primaria y una VPN con dos túneles hacia el WMS Oracle que permanece en Quito.
 
 ## Consecuencias
-(+) Elasticidad para los picos y eliminació.
+(+) Elasticidad para los picos y eliminación.
 (+) La región de Disaster Recovery es independiente de la primaria.
 (-) Los datos personales se almacenan fuera de Ecuador: se requiere la evaluación de transferencia internacional según la LOPDP.
 (-) El WMS y la VPN siguen siendo un punto único de falla.

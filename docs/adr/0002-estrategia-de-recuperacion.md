@@ -12,7 +12,7 @@ La plataforma actual no tiene Disaster Recovery y el respaldo es nocturno en la 
 3. Estrategia diferenciada por servicio - (+) cada servicio recibe la estrategia más barata que cumple su RTO/RPO; (-) más procedimientos que documentar y probar.
 
 ## Decisión
-Toda la estrategia se implementará en us-east-2 y con respaldos con historia, porque la réplica también copia los errores:
+La región de recuperación será us-east-2 y todas las estrategias se apoyan en respaldos con historia, porque la réplica también copia los errores.:
 
 | Servicio / almacén | Estrategia | RTO / RPO |
 |---|---|---|

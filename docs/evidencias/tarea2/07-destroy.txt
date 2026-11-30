@@ -1,0 +1,1580 @@
+module.compute.data.aws_ami.ubuntu: Reading...
+module.network.aws_vpc.this: Refreshing state... [id=vpc-05c81725ce8320c21]
+module.compute.data.aws_ami.ubuntu: Read complete after 0s [id=ami-0b9493369813fed42]
+module.network.aws_route_table.private: Refreshing state... [id=rtb-05ff966553554358f]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-00dd8637e658b39ee]
+module.network.aws_default_security_group.default: Refreshing state... [id=sg-0fd7c75c4ebf4e0c1]
+module.network.aws_subnet.public["us-east-1a"]: Refreshing state... [id=subnet-03df51a68b5a852ac]
+module.network.aws_subnet.data["us-east-1a"]: Refreshing state... [id=subnet-03e0a9df65913a910]
+module.network.aws_subnet.public["us-east-1b"]: Refreshing state... [id=subnet-08c714cc3dbf2de72]
+module.network.aws_security_group.app: Refreshing state... [id=sg-0da20e473fbf49c9a]
+module.network.aws_security_group.lb: Refreshing state... [id=sg-0540617bee5438850]
+module.network.aws_security_group.data: Refreshing state... [id=sg-04798f0a95492a0b5]
+module.network.aws_subnet.app["us-east-1b"]: Refreshing state... [id=subnet-0d119cc31b2c6abad]
+module.network.aws_subnet.app["us-east-1a"]: Refreshing state... [id=subnet-0db5a9291e6b3a70d]
+module.compute.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33]
+module.network.aws_security_group.bastion: Refreshing state... [id=sg-00096d59a1c5d8af6]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-0c2be759aaa13d1d4]
+module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1b"]: Refreshing state... [id=sgr-0d15fb62f8a574198]
+module.network.aws_vpc_security_group_ingress_rule.lb_http: Refreshing state... [id=sgr-05ac6efadce0d25af]
+module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1a"]: Refreshing state... [id=sgr-0797f8834819eede8]
+module.network.aws_vpc_security_group_ingress_rule.app_from_lb: Refreshing state... [id=sgr-069eef1397699c909]
+module.network.aws_vpc_security_group_egress_rule.lb_to_app: Refreshing state... [id=sgr-0849a45f373c05b4d]
+module.network.aws_vpc_security_group_egress_rule.app_to_data["us-east-1a"]: Refreshing state... [id=sgr-0425386c425f5eca2]
+module.network.aws_route_table_association.data["us-east-1a"]: Refreshing state... [id=rtbassoc-08953183dc508f2f7]
+module.network.aws_vpc_security_group_ingress_rule.bastion_ssh: Refreshing state... [id=sgr-07d820fd9bb20b436]
+module.network.aws_vpc_security_group_ingress_rule.app_from_bastion: Refreshing state... [id=sgr-02e765a00b7d7e2ce]
+module.network.aws_vpc_security_group_egress_rule.bastion_to_app: Refreshing state... [id=sgr-065249aaac707a3a8]
+module.network.aws_route_table_association.public["us-east-1a"]: Refreshing state... [id=rtbassoc-0e067ef41ae6f9b71]
+module.network.aws_route_table_association.public["us-east-1b"]: Refreshing state... [id=rtbassoc-0a5fa97f656550ea6]
+module.network.aws_route_table_association.app["us-east-1a"]: Refreshing state... [id=rtbassoc-09addd3cd5343f7fb]
+module.network.aws_route_table_association.app["us-east-1b"]: Refreshing state... [id=rtbassoc-0d7fe1a79ac376bbb]
+module.compute.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:loadbalancer/app/logiandes-dev-alb/9491476aa0382ab0]
+module.compute.aws_instance.bastion: Refreshing state... [id=i-0281d83689620a22e]
+module.compute.aws_instance.app["app-2"]: Refreshing state... [id=i-0d01426a1dcfc5d7d]
+module.compute.aws_instance.app["app-1"]: Refreshing state... [id=i-0f151e23b6692508c]
+module.compute.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:listener/app/logiandes-dev-alb/9491476aa0382ab0/b2b98ebf5d246846]
+module.compute.aws_lb_target_group_attachment.app["app-1"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33,i-0f151e23b6692508c,8080]
+module.compute.aws_lb_target_group_attachment.app["app-2"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33,i-0d01426a1dcfc5d7d,8080]
+
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+OpenTofu will perform the following actions:
+
+  # module.compute.aws_instance.app["app-1"] will be destroyed
+  - resource "aws_instance" "app" {
+      - ami                                  = "ami-0b9493369813fed42" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:412086044927:instance/i-0f151e23b6692508c" -> null
+      - associate_public_ip_address          = false -> null
+      - availability_zone                    = "us-east-1a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-0f151e23b6692508c" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-060d8c81e193b1692" -> null
+      - private_dns                          = "ip-10-0-11-189.ec2.internal" -> null
+      - private_ip                           = "10.0.11.189" -> null
+      - region                               = "us-east-1" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0db5a9291e6b3a70d" -> null
+      - tags                                 = {
+          - "Name" = "logiandes-dev-app-1"
+          - "Role" = "app"
+          - "Zone" = "us-east-1a"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-app-1"
+          - "Project"     = "LogiAndes"
+          - "Role"        = "app"
+          - "Zone"        = "us-east-1a"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = <<-EOT
+            #cloud-config
+            # Plantilla procesada con templatefile() desde el modulo compute.
+            # Variables: is_app, node_name, app_port, ssh_public_key.
+            
+            # Unico usuario con acceso: deploy, solo con llave publica.
+            users:
+              - name: deploy
+                shell: /bin/bash
+                groups: [sudo]
+                sudo: "ALL=(ALL) NOPASSWD:ALL"
+                lock_passwd: true
+                ssh_authorized_keys:
+                  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKUX0Qih/kx9FxyPSrJx4tbRXMakC15y8ZkWbmh4+n5g javier-logiandes
+            
+            disable_root: true
+            ssh_pwauth: false
+            package_update: false
+            package_upgrade: false
+            
+            write_files:
+              # Endurecimiento de SSH. El nombre 00- hace que se lea primero:
+              # en sshd vale el primer valor que se encuentra para cada opcion.
+              - path: /etc/ssh/sshd_config.d/00-logiandes.conf
+                permissions: "0644"
+                content: |
+                  PasswordAuthentication no
+                  KbdInteractiveAuthentication no
+                  PermitRootLogin no
+                  PubkeyAuthentication yes
+                  AllowUsers deploy
+              # Servicio HTTP de prueba: /healthz para el balanceador y / identifica al nodo.
+              - path: /opt/logiandes/server.py
+                permissions: "0755"
+                content: |
+                  from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+            
+                  NODE = "nodo-app-1-us-east-1a"
+                  PORT = 8080
+            
+            
+                  class Handler(BaseHTTPRequestHandler):
+                      def do_GET(self):
+                          if self.path == "/healthz":
+                              body = b"ok\n"
+                          else:
+                              body = ("LogiAndes - atendido por %s\n" % NODE).encode()
+                          self.send_response(200)
+                          self.send_header("Content-Type", "text/plain; charset=utf-8")
+                          self.send_header("X-Node", NODE)
+                          self.send_header("Content-Length", str(len(body)))
+                          self.end_headers()
+                          self.wfile.write(body)
+            
+                      def log_message(self, fmt, *args):
+                          pass
+            
+            
+                  ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
+              - path: /etc/systemd/system/logiandes-app.service
+                permissions: "0644"
+                content: |
+                  [Unit]
+                  Description=LogiAndes - servicio HTTP de prueba
+                  After=network-online.target
+                  Wants=network-online.target
+            
+                  [Service]
+                  ExecStart=/usr/bin/python3 /opt/logiandes/server.py
+                  Restart=always
+                  DynamicUser=yes
+            
+                  [Install]
+                  WantedBy=multi-user.target
+            
+            runcmd:
+              - systemctl restart ssh
+              - systemctl daemon-reload
+              - systemctl enable --now logiandes-app.service
+        EOT -> null
+      - user_data_replace_on_change          = true -> null
+      - vpc_security_group_ids               = [
+          - "sg-0da20e473fbf49c9a",
+        ] -> null
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-060d8c81e193b1692" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:412086044927:key/20df4382-1580-4849-bbf5-adcf4f4553c7" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "Environment" = "dev"
+              - "ManagedBy"   = "OpenTofu"
+              - "Project"     = "LogiAndes"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-019464bd26d25af4f" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # module.compute.aws_instance.app["app-2"] will be destroyed
+  - resource "aws_instance" "app" {
+      - ami                                  = "ami-0b9493369813fed42" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:412086044927:instance/i-0d01426a1dcfc5d7d" -> null
+      - associate_public_ip_address          = false -> null
+      - availability_zone                    = "us-east-1b" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-0d01426a1dcfc5d7d" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-00a7d642962501b18" -> null
+      - private_dns                          = "ip-10-0-12-44.ec2.internal" -> null
+      - private_ip                           = "10.0.12.44" -> null
+      - region                               = "us-east-1" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0d119cc31b2c6abad" -> null
+      - tags                                 = {
+          - "Name" = "logiandes-dev-app-2"
+          - "Role" = "app"
+          - "Zone" = "us-east-1b"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-app-2"
+          - "Project"     = "LogiAndes"
+          - "Role"        = "app"
+          - "Zone"        = "us-east-1b"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = <<-EOT
+            #cloud-config
+            # Plantilla procesada con templatefile() desde el modulo compute.
+            # Variables: is_app, node_name, app_port, ssh_public_key.
+            
+            # Unico usuario con acceso: deploy, solo con llave publica.
+            users:
+              - name: deploy
+                shell: /bin/bash
+                groups: [sudo]
+                sudo: "ALL=(ALL) NOPASSWD:ALL"
+                lock_passwd: true
+                ssh_authorized_keys:
+                  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKUX0Qih/kx9FxyPSrJx4tbRXMakC15y8ZkWbmh4+n5g javier-logiandes
+            
+            disable_root: true
+            ssh_pwauth: false
+            package_update: false
+            package_upgrade: false
+            
+            write_files:
+              # Endurecimiento de SSH. El nombre 00- hace que se lea primero:
+              # en sshd vale el primer valor que se encuentra para cada opcion.
+              - path: /etc/ssh/sshd_config.d/00-logiandes.conf
+                permissions: "0644"
+                content: |
+                  PasswordAuthentication no
+                  KbdInteractiveAuthentication no
+                  PermitRootLogin no
+                  PubkeyAuthentication yes
+                  AllowUsers deploy
+              # Servicio HTTP de prueba: /healthz para el balanceador y / identifica al nodo.
+              - path: /opt/logiandes/server.py
+                permissions: "0755"
+                content: |
+                  from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+            
+                  NODE = "nodo-app-2-us-east-1b"
+                  PORT = 8080
+            
+            
+                  class Handler(BaseHTTPRequestHandler):
+                      def do_GET(self):
+                          if self.path == "/healthz":
+                              body = b"ok\n"
+                          else:
+                              body = ("LogiAndes - atendido por %s\n" % NODE).encode()
+                          self.send_response(200)
+                          self.send_header("Content-Type", "text/plain; charset=utf-8")
+                          self.send_header("X-Node", NODE)
+                          self.send_header("Content-Length", str(len(body)))
+                          self.end_headers()
+                          self.wfile.write(body)
+            
+                      def log_message(self, fmt, *args):
+                          pass
+            
+            
+                  ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
+              - path: /etc/systemd/system/logiandes-app.service
+                permissions: "0644"
+                content: |
+                  [Unit]
+                  Description=LogiAndes - servicio HTTP de prueba
+                  After=network-online.target
+                  Wants=network-online.target
+            
+                  [Service]
+                  ExecStart=/usr/bin/python3 /opt/logiandes/server.py
+                  Restart=always
+                  DynamicUser=yes
+            
+                  [Install]
+                  WantedBy=multi-user.target
+            
+            runcmd:
+              - systemctl restart ssh
+              - systemctl daemon-reload
+              - systemctl enable --now logiandes-app.service
+        EOT -> null
+      - user_data_replace_on_change          = true -> null
+      - vpc_security_group_ids               = [
+          - "sg-0da20e473fbf49c9a",
+        ] -> null
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-00a7d642962501b18" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:412086044927:key/20df4382-1580-4849-bbf5-adcf4f4553c7" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "Environment" = "dev"
+              - "ManagedBy"   = "OpenTofu"
+              - "Project"     = "LogiAndes"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-04a346ccf6cf1ff85" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # module.compute.aws_instance.bastion will be destroyed
+  - resource "aws_instance" "bastion" {
+      - ami                                  = "ami-0b9493369813fed42" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:412086044927:instance/i-0281d83689620a22e" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-0281d83689620a22e" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-02eea3ffae770c18d" -> null
+      - private_dns                          = "ip-10-0-1-32.ec2.internal" -> null
+      - private_ip                           = "10.0.1.32" -> null
+      - public_dns                           = "ec2-44-211-185-83.compute-1.amazonaws.com" -> null
+      - public_ip                            = "44.211.185.83" -> null
+      - region                               = "us-east-1" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-03df51a68b5a852ac" -> null
+      - tags                                 = {
+          - "Name" = "logiandes-dev-bastion"
+          - "Role" = "bastion"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-bastion"
+          - "Project"     = "LogiAndes"
+          - "Role"        = "bastion"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = <<-EOT
+            #cloud-config
+            # Plantilla procesada con templatefile() desde el modulo compute.
+            # Variables: is_app, node_name, app_port, ssh_public_key.
+            
+            # Unico usuario con acceso: deploy, solo con llave publica.
+            users:
+              - name: deploy
+                shell: /bin/bash
+                groups: [sudo]
+                sudo: "ALL=(ALL) NOPASSWD:ALL"
+                lock_passwd: true
+                ssh_authorized_keys:
+                  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKUX0Qih/kx9FxyPSrJx4tbRXMakC15y8ZkWbmh4+n5g javier-logiandes
+            
+            disable_root: true
+            ssh_pwauth: false
+            package_update: false
+            package_upgrade: false
+            
+            write_files:
+              # Endurecimiento de SSH. El nombre 00- hace que se lea primero:
+              # en sshd vale el primer valor que se encuentra para cada opcion.
+              - path: /etc/ssh/sshd_config.d/00-logiandes.conf
+                permissions: "0644"
+                content: |
+                  PasswordAuthentication no
+                  KbdInteractiveAuthentication no
+                  PermitRootLogin no
+                  PubkeyAuthentication yes
+                  AllowUsers deploy
+            
+            runcmd:
+              - systemctl restart ssh
+        EOT -> null
+      - user_data_replace_on_change          = true -> null
+      - vpc_security_group_ids               = [
+          - "sg-00096d59a1c5d8af6",
+        ] -> null
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-02eea3ffae770c18d" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:412086044927:key/20df4382-1580-4849-bbf5-adcf4f4553c7" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "Environment" = "dev"
+              - "ManagedBy"   = "OpenTofu"
+              - "Project"     = "LogiAndes"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-00ad49d2474716f10" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # module.compute.aws_lb.this will be destroyed
+  - resource "aws_lb" "this" {
+      - arn                                         = "arn:aws:elasticloadbalancing:us-east-1:412086044927:loadbalancer/app/logiandes-dev-alb/9491476aa0382ab0" -> null
+      - arn_suffix                                  = "app/logiandes-dev-alb/9491476aa0382ab0" -> null
+      - client_keep_alive                           = 3600 -> null
+      - desync_mitigation_mode                      = "defensive" -> null
+      - dns_name                                    = "logiandes-dev-alb-520521344.us-east-1.elb.amazonaws.com" -> null
+      - drop_invalid_header_fields                  = true -> null
+      - enable_cross_zone_load_balancing            = true -> null
+      - enable_deletion_protection                  = false -> null
+      - enable_http2                                = true -> null
+      - enable_prefix_for_ipv6_source_nat           = "off" -> null
+      - enable_tls_version_and_cipher_suite_headers = false -> null
+      - enable_waf_fail_open                        = false -> null
+      - enable_xff_client_port                      = false -> null
+      - enable_zonal_shift                          = false -> null
+      - id                                          = "arn:aws:elasticloadbalancing:us-east-1:412086044927:loadbalancer/app/logiandes-dev-alb/9491476aa0382ab0" -> null
+      - idle_timeout                                = 60 -> null
+      - internal                                    = false -> null
+      - ip_address_type                             = "ipv4" -> null
+      - load_balancer_type                          = "application" -> null
+      - name                                        = "logiandes-dev-alb" -> null
+      - preserve_host_header                        = false -> null
+      - region                                      = "us-east-1" -> null
+      - security_groups                             = [
+          - "sg-0540617bee5438850",
+        ] -> null
+      - subnets                                     = [
+          - "subnet-03df51a68b5a852ac",
+          - "subnet-08c714cc3dbf2de72",
+        ] -> null
+      - tags                                        = {
+          - "Name" = "logiandes-dev-alb"
+        } -> null
+      - tags_all                                    = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-alb"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - vpc_id                                      = "vpc-05c81725ce8320c21" -> null
+      - xff_header_processing_mode                  = "append" -> null
+      - zone_id                                     = "Z35SXDOTRQ7X7K" -> null
+
+      - access_logs {
+          - enabled = false -> null
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+        }
+
+      - health_check_logs {
+          - enabled = false -> null
+        }
+
+      - subnet_mapping {
+          - subnet_id = "subnet-03df51a68b5a852ac" -> null
+        }
+      - subnet_mapping {
+          - subnet_id = "subnet-08c714cc3dbf2de72" -> null
+        }
+    }
+
+  # module.compute.aws_lb_listener.http will be destroyed
+  - resource "aws_lb_listener" "http" {
+      - arn                                  = "arn:aws:elasticloadbalancing:us-east-1:412086044927:listener/app/logiandes-dev-alb/9491476aa0382ab0/b2b98ebf5d246846" -> null
+      - id                                   = "arn:aws:elasticloadbalancing:us-east-1:412086044927:listener/app/logiandes-dev-alb/9491476aa0382ab0/b2b98ebf5d246846" -> null
+      - load_balancer_arn                    = "arn:aws:elasticloadbalancing:us-east-1:412086044927:loadbalancer/app/logiandes-dev-alb/9491476aa0382ab0" -> null
+      - port                                 = 80 -> null
+      - protocol                             = "HTTP" -> null
+      - region                               = "us-east-1" -> null
+      - routing_http_response_server_enabled = true -> null
+      - tags                                 = {} -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Project"     = "LogiAndes"
+        } -> null
+
+      - default_action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33" -> null
+          - type             = "forward" -> null
+        }
+    }
+
+  # module.compute.aws_lb_target_group.app will be destroyed
+  - resource "aws_lb_target_group" "app" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33" -> null
+      - arn_suffix                         = "targetgroup/logiandes-dev-tg/d7b9fe230bf03f33" -> null
+      - deregistration_delay               = "10" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:412086044927:loadbalancer/app/logiandes-dev-alb/9491476aa0382ab0",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "logiandes-dev-tg" -> null
+      - port                               = 8080 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - region                             = "us-east-1" -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {
+          - "Name" = "logiandes-dev-tg"
+        } -> null
+      - tags_all                           = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-tg"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - target_control_port                = 0 -> null
+      - target_type                        = "instance" -> null
+      - vpc_id                             = "vpc-05c81725ce8320c21" -> null
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 5 -> null
+          - matcher             = "200" -> null
+          - path                = "/healthz" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 2 -> null
+          - unhealthy_threshold = 2 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # module.compute.aws_lb_target_group_attachment.app["app-1"] will be destroyed
+  - resource "aws_lb_target_group_attachment" "app" {
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33,i-0f151e23b6692508c,8080" -> null
+      - port             = 8080 -> null
+      - region           = "us-east-1" -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33" -> null
+      - target_id        = "i-0f151e23b6692508c" -> null
+    }
+
+  # module.compute.aws_lb_target_group_attachment.app["app-2"] will be destroyed
+  - resource "aws_lb_target_group_attachment" "app" {
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33,i-0d01426a1dcfc5d7d,8080" -> null
+      - port             = 8080 -> null
+      - region           = "us-east-1" -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33" -> null
+      - target_id        = "i-0d01426a1dcfc5d7d" -> null
+    }
+
+  # module.network.aws_default_security_group.default will be destroyed
+  - resource "aws_default_security_group" "default" {
+      - arn                    = "arn:aws:ec2:us-east-1:412086044927:security-group/sg-0fd7c75c4ebf4e0c1" -> null
+      - description            = "default VPC security group" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-0fd7c75c4ebf4e0c1" -> null
+      - ingress                = [] -> null
+      - name                   = "default" -> null
+      - owner_id               = "412086044927" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "logiandes-dev-default-sg-sin-reglas"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-default-sg-sin-reglas"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - vpc_id                 = "vpc-05c81725ce8320c21" -> null
+    }
+
+  # module.network.aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:us-east-1:412086044927:internet-gateway/igw-00dd8637e658b39ee" -> null
+      - id       = "igw-00dd8637e658b39ee" -> null
+      - owner_id = "412086044927" -> null
+      - region   = "us-east-1" -> null
+      - tags     = {
+          - "Name" = "logiandes-dev-igw"
+        } -> null
+      - tags_all = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-igw"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - vpc_id   = "vpc-05c81725ce8320c21" -> null
+    }
+
+  # module.network.aws_route_table.private will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:us-east-1:412086044927:route-table/rtb-05ff966553554358f" -> null
+      - id               = "rtb-05ff966553554358f" -> null
+      - owner_id         = "412086044927" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [] -> null
+      - tags             = {
+          - "Name" = "logiandes-dev-rt-private"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-rt-private"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - vpc_id           = "vpc-05c81725ce8320c21" -> null
+    }
+
+  # module.network.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:412086044927:route-table/rtb-0c2be759aaa13d1d4" -> null
+      - id               = "rtb-0c2be759aaa13d1d4" -> null
+      - owner_id         = "412086044927" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - carrier_gateway_id         = ""
+              - cidr_block                 = "0.0.0.0/0"
+              - core_network_arn           = ""
+              - destination_prefix_list_id = ""
+              - egress_only_gateway_id     = ""
+              - gateway_id                 = "igw-00dd8637e658b39ee"
+              - ipv6_cidr_block            = ""
+              - local_gateway_id           = ""
+              - nat_gateway_id             = ""
+              - network_interface_id       = ""
+              - odb_network_arn            = ""
+              - transit_gateway_id         = ""
+              - vpc_endpoint_id            = ""
+              - vpc_peering_connection_id  = ""
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "logiandes-dev-rt-public"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-rt-public"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - vpc_id           = "vpc-05c81725ce8320c21" -> null
+    }
+
+  # module.network.aws_route_table_association.app["us-east-1a"] will be destroyed
+  - resource "aws_route_table_association" "app" {
+      - id             = "rtbassoc-09addd3cd5343f7fb" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-05ff966553554358f" -> null
+      - subnet_id      = "subnet-0db5a9291e6b3a70d" -> null
+    }
+
+  # module.network.aws_route_table_association.app["us-east-1b"] will be destroyed
+  - resource "aws_route_table_association" "app" {
+      - id             = "rtbassoc-0d7fe1a79ac376bbb" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-05ff966553554358f" -> null
+      - subnet_id      = "subnet-0d119cc31b2c6abad" -> null
+    }
+
+  # module.network.aws_route_table_association.data["us-east-1a"] will be destroyed
+  - resource "aws_route_table_association" "data" {
+      - id             = "rtbassoc-08953183dc508f2f7" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-05ff966553554358f" -> null
+      - subnet_id      = "subnet-03e0a9df65913a910" -> null
+    }
+
+  # module.network.aws_route_table_association.public["us-east-1a"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0e067ef41ae6f9b71" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0c2be759aaa13d1d4" -> null
+      - subnet_id      = "subnet-03df51a68b5a852ac" -> null
+    }
+
+  # module.network.aws_route_table_association.public["us-east-1b"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0a5fa97f656550ea6" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0c2be759aaa13d1d4" -> null
+      - subnet_id      = "subnet-08c714cc3dbf2de72" -> null
+    }
+
+  # module.network.aws_security_group.app will be destroyed
+  - resource "aws_security_group" "app" {
+      - arn                    = "arn:aws:ec2:us-east-1:412086044927:security-group/sg-0da20e473fbf49c9a" -> null
+      - description            = "Nodos de aplicacion - trafico desde el balanceador y SSH desde el bastion" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "10.0.21.0/24",
+                ]
+              - description      = "PostgreSQL hacia la subred de datos (Tarea 3)"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 5432
+            },
+        ] -> null
+      - id                     = "sg-0da20e473fbf49c9a" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "SSH desde el bastion"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-00096d59a1c5d8af6",
+                ]
+              - self             = false
+              - to_port          = 22
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "Trafico y health checks desde el balanceador"
+              - from_port        = 8080
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0540617bee5438850",
+                ]
+              - self             = false
+              - to_port          = 8080
+            },
+        ] -> null
+      - name                   = "logiandes-dev-app-sg" -> null
+      - owner_id               = "412086044927" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "logiandes-dev-app-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-app-sg"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - vpc_id                 = "vpc-05c81725ce8320c21" -> null
+    }
+
+  # module.network.aws_security_group.bastion will be destroyed
+  - resource "aws_security_group" "bastion" {
+      - arn                    = "arn:aws:ec2:us-east-1:412086044927:security-group/sg-00096d59a1c5d8af6" -> null
+      - description            = "Bastion - SSH solo desde la IP del administrador" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = []
+              - description      = "SSH hacia los nodos de aplicacion"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0da20e473fbf49c9a",
+                ]
+              - self             = false
+              - to_port          = 22
+            },
+        ] -> null
+      - id                     = "sg-00096d59a1c5d8af6" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "149.50.204.227/32",
+                ]
+              - description      = "SSH desde la IP del administrador"
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 22
+            },
+        ] -> null
+      - name                   = "logiandes-dev-bastion-sg" -> null
+      - owner_id               = "412086044927" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "logiandes-dev-bastion-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-bastion-sg"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - vpc_id                 = "vpc-05c81725ce8320c21" -> null
+    }
+
+  # module.network.aws_security_group.data will be destroyed
+  - resource "aws_security_group" "data" {
+      - arn                    = "arn:aws:ec2:us-east-1:412086044927:security-group/sg-04798f0a95492a0b5" -> null
+      - description            = "Subred de datos - PostgreSQL desde la capa de aplicacion (Tarea 3)" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-04798f0a95492a0b5" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "10.0.11.0/24",
+                ]
+              - description      = "PostgreSQL desde la subred de aplicacion us-east-1a"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 5432
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.0.12.0/24",
+                ]
+              - description      = "PostgreSQL desde la subred de aplicacion us-east-1b"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 5432
+            },
+        ] -> null
+      - name                   = "logiandes-dev-data-sg" -> null
+      - owner_id               = "412086044927" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "logiandes-dev-data-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-data-sg"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - vpc_id                 = "vpc-05c81725ce8320c21" -> null
+    }
+
+  # module.network.aws_security_group.lb will be destroyed
+  - resource "aws_security_group" "lb" {
+      - arn                    = "arn:aws:ec2:us-east-1:412086044927:security-group/sg-0540617bee5438850" -> null
+      - description            = "Balanceador - HTTP desde Internet" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Hacia los nodos de aplicacion"
+              - from_port        = 8080
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0da20e473fbf49c9a",
+                ]
+              - self             = false
+              - to_port          = 8080
+            },
+        ] -> null
+      - id                     = "sg-0540617bee5438850" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTP desde Internet"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "logiandes-dev-lb-sg" -> null
+      - owner_id               = "412086044927" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "logiandes-dev-lb-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-lb-sg"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - vpc_id                 = "vpc-05c81725ce8320c21" -> null
+    }
+
+  # module.network.aws_subnet.app["us-east-1a"] will be destroyed
+  - resource "aws_subnet" "app" {
+      - arn                                            = "arn:aws:ec2:us-east-1:412086044927:subnet/subnet-0db5a9291e6b3a70d" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.0.11.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0db5a9291e6b3a70d" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "412086044927" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "logiandes-dev-app-us-east-1a"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-app-us-east-1a"
+          - "Project"     = "LogiAndes"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id                                         = "vpc-05c81725ce8320c21" -> null
+    }
+
+  # module.network.aws_subnet.app["us-east-1b"] will be destroyed
+  - resource "aws_subnet" "app" {
+      - arn                                            = "arn:aws:ec2:us-east-1:412086044927:subnet/subnet-0d119cc31b2c6abad" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.0.12.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0d119cc31b2c6abad" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "412086044927" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "logiandes-dev-app-us-east-1b"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-app-us-east-1b"
+          - "Project"     = "LogiAndes"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id                                         = "vpc-05c81725ce8320c21" -> null
+    }
+
+  # module.network.aws_subnet.data["us-east-1a"] will be destroyed
+  - resource "aws_subnet" "data" {
+      - arn                                            = "arn:aws:ec2:us-east-1:412086044927:subnet/subnet-03e0a9df65913a910" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.0.21.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-03e0a9df65913a910" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "412086044927" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "logiandes-dev-data-us-east-1a"
+          - "Tier" = "data"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-data-us-east-1a"
+          - "Project"     = "LogiAndes"
+          - "Tier"        = "data"
+        } -> null
+      - vpc_id                                         = "vpc-05c81725ce8320c21" -> null
+    }
+
+  # module.network.aws_subnet.public["us-east-1a"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:412086044927:subnet/subnet-03df51a68b5a852ac" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.0.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-03df51a68b5a852ac" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "412086044927" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "logiandes-dev-public-us-east-1a"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-public-us-east-1a"
+          - "Project"     = "LogiAndes"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-05c81725ce8320c21" -> null
+    }
+
+  # module.network.aws_subnet.public["us-east-1b"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:412086044927:subnet/subnet-08c714cc3dbf2de72" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.0.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-08c714cc3dbf2de72" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "412086044927" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "logiandes-dev-public-us-east-1b"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-public-us-east-1b"
+          - "Project"     = "LogiAndes"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-05c81725ce8320c21" -> null
+    }
+
+  # module.network.aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:412086044927:vpc/vpc-05c81725ce8320c21" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.0.0.0/16" -> null
+      - default_network_acl_id               = "acl-0270dcc1fd5bad0d0" -> null
+      - default_route_table_id               = "rtb-0e03437bfe43137c6" -> null
+      - default_security_group_id            = "sg-0fd7c75c4ebf4e0c1" -> null
+      - dhcp_options_id                      = "dopt-0b926a0840bc0feb6" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-05c81725ce8320c21" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0e03437bfe43137c6" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "412086044927" -> null
+      - region                               = "us-east-1" -> null
+      - tags                                 = {
+          - "Name" = "logiandes-dev-vpc"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Name"        = "logiandes-dev-vpc"
+          - "Project"     = "LogiAndes"
+        } -> null
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.app_to_data["us-east-1a"] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_to_data" {
+      - arn                    = "arn:aws:ec2:us-east-1:412086044927:security-group-rule/sgr-0425386c425f5eca2" -> null
+      - cidr_ipv4              = "10.0.21.0/24" -> null
+      - description            = "PostgreSQL hacia la subred de datos (Tarea 3)" -> null
+      - from_port              = 5432 -> null
+      - id                     = "sgr-0425386c425f5eca2" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-0da20e473fbf49c9a" -> null
+      - security_group_rule_id = "sgr-0425386c425f5eca2" -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - to_port                = 5432 -> null
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.bastion_to_app will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "bastion_to_app" {
+      - arn                          = "arn:aws:ec2:us-east-1:412086044927:security-group-rule/sgr-065249aaac707a3a8" -> null
+      - description                  = "SSH hacia los nodos de aplicacion" -> null
+      - from_port                    = 22 -> null
+      - id                           = "sgr-065249aaac707a3a8" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0da20e473fbf49c9a" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-00096d59a1c5d8af6" -> null
+      - security_group_rule_id       = "sgr-065249aaac707a3a8" -> null
+      - tags_all                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - to_port                      = 22 -> null
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.lb_to_app will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "lb_to_app" {
+      - arn                          = "arn:aws:ec2:us-east-1:412086044927:security-group-rule/sgr-0849a45f373c05b4d" -> null
+      - description                  = "Hacia los nodos de aplicacion" -> null
+      - from_port                    = 8080 -> null
+      - id                           = "sgr-0849a45f373c05b4d" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0da20e473fbf49c9a" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-0540617bee5438850" -> null
+      - security_group_rule_id       = "sgr-0849a45f373c05b4d" -> null
+      - tags_all                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - to_port                      = 8080 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.app_from_bastion will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "app_from_bastion" {
+      - arn                          = "arn:aws:ec2:us-east-1:412086044927:security-group-rule/sgr-02e765a00b7d7e2ce" -> null
+      - description                  = "SSH desde el bastion" -> null
+      - from_port                    = 22 -> null
+      - id                           = "sgr-02e765a00b7d7e2ce" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-00096d59a1c5d8af6" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-0da20e473fbf49c9a" -> null
+      - security_group_rule_id       = "sgr-02e765a00b7d7e2ce" -> null
+      - tags_all                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - to_port                      = 22 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.app_from_lb will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "app_from_lb" {
+      - arn                          = "arn:aws:ec2:us-east-1:412086044927:security-group-rule/sgr-069eef1397699c909" -> null
+      - description                  = "Trafico y health checks desde el balanceador" -> null
+      - from_port                    = 8080 -> null
+      - id                           = "sgr-069eef1397699c909" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0540617bee5438850" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-0da20e473fbf49c9a" -> null
+      - security_group_rule_id       = "sgr-069eef1397699c909" -> null
+      - tags_all                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - to_port                      = 8080 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.bastion_ssh will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "bastion_ssh" {
+      - arn                    = "arn:aws:ec2:us-east-1:412086044927:security-group-rule/sgr-07d820fd9bb20b436" -> null
+      - cidr_ipv4              = "149.50.204.227/32" -> null
+      - description            = "SSH desde la IP del administrador" -> null
+      - from_port              = 22 -> null
+      - id                     = "sgr-07d820fd9bb20b436" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-00096d59a1c5d8af6" -> null
+      - security_group_rule_id = "sgr-07d820fd9bb20b436" -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - to_port                = 22 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1a"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "data_from_app" {
+      - arn                    = "arn:aws:ec2:us-east-1:412086044927:security-group-rule/sgr-0797f8834819eede8" -> null
+      - cidr_ipv4              = "10.0.11.0/24" -> null
+      - description            = "PostgreSQL desde la subred de aplicacion us-east-1a" -> null
+      - from_port              = 5432 -> null
+      - id                     = "sgr-0797f8834819eede8" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-04798f0a95492a0b5" -> null
+      - security_group_rule_id = "sgr-0797f8834819eede8" -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - to_port                = 5432 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1b"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "data_from_app" {
+      - arn                    = "arn:aws:ec2:us-east-1:412086044927:security-group-rule/sgr-0d15fb62f8a574198" -> null
+      - cidr_ipv4              = "10.0.12.0/24" -> null
+      - description            = "PostgreSQL desde la subred de aplicacion us-east-1b" -> null
+      - from_port              = 5432 -> null
+      - id                     = "sgr-0d15fb62f8a574198" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-04798f0a95492a0b5" -> null
+      - security_group_rule_id = "sgr-0d15fb62f8a574198" -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - to_port                = 5432 -> null
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.lb_http will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "lb_http" {
+      - arn                    = "arn:aws:ec2:us-east-1:412086044927:security-group-rule/sgr-05ac6efadce0d25af" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTP desde Internet" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-05ac6efadce0d25af" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-0540617bee5438850" -> null
+      - security_group_rule_id = "sgr-05ac6efadce0d25af" -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "OpenTofu"
+          - "Project"     = "LogiAndes"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+Plan: 0 to add, 0 to change, 36 to destroy.
+
+Changes to Outputs:
+  - app_instance_ids  = {
+      - app-1 = "i-0f151e23b6692508c"
+      - app-2 = "i-0d01426a1dcfc5d7d"
+    } -> null
+  - app_private_ips   = {
+      - app-1 = "10.0.11.189"
+      - app-2 = "10.0.12.44"
+    } -> null
+  - app_zones         = {
+      - app-1 = "us-east-1a"
+      - app-2 = "us-east-1b"
+    } -> null
+  - bastion_public_ip = "44.211.185.83" -> null
+  - lb_dns_name       = "logiandes-dev-alb-520521344.us-east-1.elb.amazonaws.com" -> null
+  - lb_url            = "http://logiandes-dev-alb-520521344.us-east-1.elb.amazonaws.com" -> null
+  - ssh_config        = <<-EOT
+        Host logiandes-bastion
+          HostName 44.211.185.83
+          User deploy
+          IdentityFile ~/.ssh/logiandes_ed25519
+          IdentitiesOnly yes
+          StrictHostKeyChecking accept-new
+            Host logiandes-app-1
+          HostName 10.0.11.189
+          User deploy
+          IdentityFile ~/.ssh/logiandes_ed25519
+          IdentitiesOnly yes
+          StrictHostKeyChecking accept-new
+          ProxyJump logiandes-bastion
+            Host logiandes-app-2
+          HostName 10.0.12.44
+          User deploy
+          IdentityFile ~/.ssh/logiandes_ed25519
+          IdentitiesOnly yes
+          StrictHostKeyChecking accept-new
+          ProxyJump logiandes-bastion
+    EOT -> null
+  - target_group_arn  = "arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33" -> null
+
+Do you really want to destroy all resources?
+  OpenTofu will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  Enter a value: 
+module.network.aws_route_table_association.app["us-east-1a"]: Destroying... [id=rtbassoc-09addd3cd5343f7fb]
+module.network.aws_route_table_association.app["us-east-1b"]: Destroying... [id=rtbassoc-0d7fe1a79ac376bbb]
+module.network.aws_vpc_security_group_egress_rule.app_to_data["us-east-1a"]: Destroying... [id=sgr-0425386c425f5eca2]
+module.network.aws_route_table_association.public["us-east-1a"]: Destroying... [id=rtbassoc-0e067ef41ae6f9b71]
+module.network.aws_route_table_association.data["us-east-1a"]: Destroying... [id=rtbassoc-08953183dc508f2f7]
+module.network.aws_vpc_security_group_egress_rule.lb_to_app: Destroying... [id=sgr-0849a45f373c05b4d]
+module.network.aws_vpc_security_group_egress_rule.bastion_to_app: Destroying... [id=sgr-065249aaac707a3a8]
+module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1a"]: Destroying... [id=sgr-0797f8834819eede8]
+module.network.aws_default_security_group.default: Destroying... [id=sg-0fd7c75c4ebf4e0c1]
+module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1b"]: Destroying... [id=sgr-0d15fb62f8a574198]
+module.network.aws_default_security_group.default: Destruction complete after 0s
+module.compute.aws_instance.bastion: Destroying... [id=i-0281d83689620a22e]
+module.network.aws_vpc_security_group_egress_rule.app_to_data["us-east-1a"]: Destruction complete after 1s
+module.network.aws_vpc_security_group_ingress_rule.bastion_ssh: Destroying... [id=sgr-07d820fd9bb20b436]
+module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1a"]: Destruction complete after 1s
+module.network.aws_route_table_association.public["us-east-1b"]: Destroying... [id=rtbassoc-0a5fa97f656550ea6]
+module.network.aws_vpc_security_group_egress_rule.bastion_to_app: Destruction complete after 1s
+module.network.aws_route_table_association.data["us-east-1a"]: Destruction complete after 1s
+module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1b"]: Destruction complete after 1s
+module.network.aws_vpc_security_group_egress_rule.lb_to_app: Destruction complete after 1s
+module.compute.aws_lb_target_group_attachment.app["app-1"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33,i-0f151e23b6692508c,8080]
+module.network.aws_vpc_security_group_ingress_rule.lb_http: Destroying... [id=sgr-05ac6efadce0d25af]
+module.network.aws_vpc_security_group_ingress_rule.app_from_lb: Destroying... [id=sgr-069eef1397699c909]
+module.compute.aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:listener/app/logiandes-dev-alb/9491476aa0382ab0/b2b98ebf5d246846]
+module.network.aws_route_table_association.public["us-east-1a"]: Destruction complete after 1s
+module.network.aws_route_table_association.app["us-east-1a"]: Destruction complete after 1s
+module.compute.aws_lb_target_group_attachment.app["app-2"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33,i-0d01426a1dcfc5d7d,8080]
+module.network.aws_vpc_security_group_ingress_rule.app_from_bastion: Destroying... [id=sgr-02e765a00b7d7e2ce]
+module.network.aws_route_table_association.app["us-east-1b"]: Destruction complete after 1s
+module.network.aws_security_group.data: Destroying... [id=sg-04798f0a95492a0b5]
+module.network.aws_vpc_security_group_ingress_rule.bastion_ssh: Destruction complete after 0s
+module.network.aws_subnet.data["us-east-1a"]: Destroying... [id=subnet-03e0a9df65913a910]
+module.network.aws_route_table_association.public["us-east-1b"]: Destruction complete after 0s
+module.network.aws_vpc_security_group_ingress_rule.lb_http: Destruction complete after 0s
+module.network.aws_vpc_security_group_ingress_rule.app_from_lb: Destruction complete after 0s
+module.network.aws_route_table.private: Destroying... [id=rtb-05ff966553554358f]
+module.network.aws_route_table.public: Destroying... [id=rtb-0c2be759aaa13d1d4]
+module.network.aws_vpc_security_group_ingress_rule.app_from_bastion: Destruction complete after 0s
+module.compute.aws_lb_target_group_attachment.app["app-2"]: Destruction complete after 0s
+module.compute.aws_lb_target_group_attachment.app["app-1"]: Destruction complete after 0s
+module.compute.aws_lb_listener.http: Destruction complete after 0s
+module.compute.aws_lb_target_group.app: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/d7b9fe230bf03f33]
+module.compute.aws_lb.this: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:loadbalancer/app/logiandes-dev-alb/9491476aa0382ab0]
+module.compute.aws_instance.app["app-2"]: Destroying... [id=i-0d01426a1dcfc5d7d]
+module.compute.aws_instance.app["app-1"]: Destroying... [id=i-0f151e23b6692508c]
+module.compute.aws_lb_target_group.app: Destruction complete after 0s
+module.network.aws_subnet.data["us-east-1a"]: Destruction complete after 1s
+module.network.aws_security_group.data: Destruction complete after 1s
+module.network.aws_route_table.public: Destruction complete after 1s
+module.network.aws_route_table.private: Destruction complete after 1s
+module.network.aws_internet_gateway.this: Destroying... [id=igw-00dd8637e658b39ee]
+module.compute.aws_instance.bastion: Still destroying... [id=i-0281d83689620a22e, 10s elapsed]
+module.compute.aws_lb.this: Still destroying... [id=arn:aws:elasticloadbalancing:us-east-1:...app/logiandes-dev-alb/9491476aa0382ab0, 10s elapsed]
+module.compute.aws_instance.app["app-2"]: Still destroying... [id=i-0d01426a1dcfc5d7d, 10s elapsed]
+module.compute.aws_instance.app["app-1"]: Still destroying... [id=i-0f151e23b6692508c, 10s elapsed]
+module.network.aws_internet_gateway.this: Still destroying... [id=igw-00dd8637e658b39ee, 10s elapsed]
+module.compute.aws_lb.this: Destruction complete after 18s
+module.network.aws_security_group.lb: Destroying... [id=sg-0540617bee5438850]
+module.compute.aws_instance.bastion: Still destroying... [id=i-0281d83689620a22e, 21s elapsed]
+module.compute.aws_instance.app["app-2"]: Still destroying... [id=i-0d01426a1dcfc5d7d, 21s elapsed]
+module.compute.aws_instance.app["app-1"]: Still destroying... [id=i-0f151e23b6692508c, 21s elapsed]
+module.compute.aws_instance.app["app-2"]: Destruction complete after 21s
+module.network.aws_internet_gateway.this: Still destroying... [id=igw-00dd8637e658b39ee, 21s elapsed]
+module.network.aws_security_group.lb: Destruction complete after 6s
+module.network.aws_internet_gateway.this: Destruction complete after 29s
+module.compute.aws_instance.bastion: Still destroying... [id=i-0281d83689620a22e, 31s elapsed]
+module.compute.aws_instance.app["app-1"]: Still destroying... [id=i-0f151e23b6692508c, 31s elapsed]
+module.compute.aws_instance.bastion: Still destroying... [id=i-0281d83689620a22e, 41s elapsed]
+module.compute.aws_instance.app["app-1"]: Still destroying... [id=i-0f151e23b6692508c, 41s elapsed]
+module.compute.aws_instance.bastion: Destruction complete after 42s
+module.network.aws_subnet.public["us-east-1b"]: Destroying... [id=subnet-08c714cc3dbf2de72]
+module.network.aws_subnet.public["us-east-1a"]: Destroying... [id=subnet-03df51a68b5a852ac]
+module.network.aws_security_group.bastion: Destroying... [id=sg-00096d59a1c5d8af6]
+module.compute.aws_instance.app["app-1"]: Destruction complete after 42s
+module.network.aws_subnet.public["us-east-1b"]: Destruction complete after 1s
+module.network.aws_subnet.public["us-east-1a"]: Destruction complete after 1s
+module.network.aws_subnet.app["us-east-1b"]: Destroying... [id=subnet-0d119cc31b2c6abad]
+module.network.aws_subnet.app["us-east-1a"]: Destroying... [id=subnet-0db5a9291e6b3a70d]
+module.network.aws_security_group.app: Destroying... [id=sg-0da20e473fbf49c9a]
+module.network.aws_security_group.bastion: Destruction complete after 1s
+module.network.aws_subnet.app["us-east-1a"]: Destruction complete after 1s
+module.network.aws_subnet.app["us-east-1b"]: Destruction complete after 1s
+module.network.aws_security_group.app: Destruction complete after 1s
+module.network.aws_vpc.this: Destroying... [id=vpc-05c81725ce8320c21]
+module.network.aws_vpc.this: Destruction complete after 1s
+
+Destroy complete! Resources: 36 destroyed.

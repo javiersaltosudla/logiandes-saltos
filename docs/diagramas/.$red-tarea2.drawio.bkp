@@ -1,0 +1,108 @@
+<mxfile host="Electron">
+  <diagram id="red-t2" name="Red desplegada Tarea 2">
+    <mxGraphModel dx="1588" dy="955" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;arcSize=3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=2;fontSize=14;" value="Región AWS us-east-1" vertex="1">
+          <mxGeometry height="700" width="1060" x="20" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;arcSize=3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fillColor=#FAFAFA;strokeColor=#555555;strokeWidth=2;fontSize=13;" value="VPC 10.0.0.0/16 (módulo network)" vertex="1">
+          <mxGeometry height="640" width="1020" x="40" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;arcSize=3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fillColor=none;dashed=1;strokeColor=#888888;fontSize=12;fontStyle=2;" value="Zona us-east-1a" vertex="1">
+          <mxGeometry height="580" width="480" x="60" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;arcSize=3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fillColor=none;dashed=1;strokeColor=#888888;fontSize=12;fontStyle=2;" value="Zona us-east-1b" vertex="1">
+          <mxGeometry height="580" width="480" x="560" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;arcSize=3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fillColor=#F8E1E4;strokeColor=#8E1B2E;dashed=1;fontColor=#8E1B2E;fontSize=12;" value="Subred pública 10.0.1.0/24" vertex="1">
+          <mxGeometry height="170" width="440" x="80" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;arcSize=3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fillColor=#F8E1E4;strokeColor=#8E1B2E;dashed=1;fontColor=#8E1B2E;fontSize=12;" value="Subred pública 10.0.2.0/24" vertex="1">
+          <mxGeometry height="170" width="440" x="580" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;arcSize=3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fillColor=#E1EEF4;strokeColor=#1F6E8C;dashed=1;fontColor=#1F6E8C;fontSize=12;" value="Subred privada de aplicación 10.0.11.0/24" vertex="1">
+          <mxGeometry height="150" width="440" x="80" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;arcSize=3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fillColor=#E1EEF4;strokeColor=#1F6E8C;dashed=1;fontColor=#1F6E8C;fontSize=12;" value="Subred privada de aplicación 10.0.12.0/24" vertex="1">
+          <mxGeometry height="150" width="440" x="580" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;arcSize=3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fillColor=#FBEFD9;strokeColor=#C98A1A;dashed=1;fontColor=#9A6A10;fontSize=12;" value="Subred de datos 10.0.21.0/24 (sin ruta a Internet)" vertex="1">
+          <mxGeometry height="150" width="440" x="80" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;fillColor=none;strokeColor=none;fontColor=#777777;fontStyle=2;fontSize=11;" value="Sin subred de datos en esta zona&lt;br&gt;(se agregará si la Tarea 3 lo requiere)" vertex="1">
+          <mxGeometry height="60" width="400" x="600" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;fillColor=#FFFFFF;fontSize=12;fillColor=#EEEEEE;strokeColor=#333333;" value="Internet Gateway" vertex="1">
+          <mxGeometry height="40" width="160" x="470" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;fillColor=#FFFFFF;fontSize=12;fillColor=#EEEEEE;strokeColor=#333333;" value="&lt;b&gt;Internet&lt;/b&gt;&lt;br&gt;usuarios" vertex="1">
+          <mxGeometry height="60" width="160" x="470" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;fillColor=#FFFFFF;fontSize=12;strokeColor=#8E1B2E;" value="&lt;b&gt;Administrador&lt;/b&gt;&lt;br&gt;WSL + OpenTofu&lt;br&gt;IP pública /32" vertex="1">
+          <mxGeometry height="80" width="190" x="80" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;fillColor=#FFFFFF;fontSize=12;strokeColor=#2E7D32;fillColor=#E8F5E9;" value="&lt;b&gt;Bucket S3 del estado&lt;/b&gt;&lt;br&gt;dev/infra.tfstate&lt;br&gt;versionado · .tflock · cifrado AES-GCM" vertex="1">
+          <mxGeometry height="80" width="260" x="800" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;fillColor=#FFFFFF;fontSize=12;strokeColor=#8E1B2E;" value="&lt;b&gt;Bastión&lt;/b&gt; (t3.micro)&lt;br&gt;22/TCP solo desde IP admin /32&lt;br&gt;solo llaves · sin root" vertex="1">
+          <mxGeometry height="90" width="220" x="110" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;fillColor=#FFFFFF;fontSize=12;strokeColor=#1F6E8C;" value="&lt;b&gt;app-1&lt;/b&gt; (t3.micro, sin IP pública)&lt;br&gt;8080 solo desde ALB · 22 solo desde bastión&lt;br&gt;nodo-app-1-us-east-1a" vertex="1">
+          <mxGeometry height="90" width="340" x="130" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;fillColor=#FFFFFF;fontSize=12;strokeColor=#1F6E8C;" value="&lt;b&gt;app-2&lt;/b&gt; (t3.micro, sin IP pública)&lt;br&gt;8080 solo desde ALB · 22 solo desde bastión&lt;br&gt;nodo-app-2-us-east-1b" vertex="1">
+          <mxGeometry height="90" width="340" x="630" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;fillColor=#FFFFFF;fontSize=12;dashed=1;strokeColor=#C98A1A;" value="Reservada: PostgreSQL (Tarea 3)&lt;br&gt;5432 solo desde subredes de aplicación" vertex="1">
+          <mxGeometry height="70" width="340" x="130" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;align=left;spacingLeft=8;fillColor=#FFFFFF;strokeColor=#999999;fontSize=11;" value="&lt;b&gt;Notas&lt;/b&gt;&lt;br&gt;• Todo flujo no listado está denegado (security groups).&lt;br&gt;• Subredes de aplicación y de datos sin NAT ni ruta a Internet.&lt;br&gt;• Security group por defecto sin reglas." vertex="1">
+          <mxGeometry height="80" width="520" x="20" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" source="c14" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=2;" target="c13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" edge="1" parent="1" source="c13" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=2;" target="c18" value="80/TCP">
+          <mxGeometry relative="1" x="-0.0131" y="-17" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" source="c15" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#8E1B2E;dashed=1;edgeStyle=orthogonalEdgeStyle;" target="c17" value="22/TCP (SSH, solo /32)">
+          <mxGeometry relative="1" x="-0.8367" y="65" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c26" edge="1" parent="1" source="c18" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#2E7D32;strokeWidth=2;" target="c19" value="8080 + /healthz">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" source="c18" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#2E7D32;strokeWidth=2;" target="c20" value="8080 + /healthz">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" edge="1" parent="1" source="c17" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#8E1B2E;dashed=1;" target="c19" value="22 (ProxyJump)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" edge="1" parent="1" source="c19" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#C98A1A;dashed=1;" target="c21" value="5432 (reservado)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" edge="1" parent="1" source="c20" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#C98A1A;dashed=1;edgeStyle=orthogonalEdgeStyle;" target="c21" value="5432 (reservado)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" edge="1" parent="1" source="c15" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#2E7D32;dashed=1;" target="c16" value="tofu init / plan / apply (estado remoto)">
+          <mxGeometry relative="1" x="-0.6226" y="10" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" parent="1" style="whiteSpace=wrap;html=1;fontFamily=Helvetica;rounded=1;fillColor=#FFFFFF;fontSize=12;strokeColor=#2E7D32;strokeWidth=2;" value="&lt;b&gt;Application Load Balancer&lt;/b&gt; (nodos en 1a y 1b)&lt;br&gt;80/TCP · health check /healthz cada 5 s · 2 fallos = no saludable" vertex="1">
+          <mxGeometry height="80" width="460" x="380" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" edge="1" parent="1" source="c17" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#8E1B2E;dashed=1;edgeStyle=orthogonalEdgeStyle;" target="c20" value="22 (ProxyJump)">
+          <mxGeometry relative="1" x="0.8374" y="10" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

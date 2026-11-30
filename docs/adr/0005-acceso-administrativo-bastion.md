@@ -1,7 +1,7 @@
 # ADR-0005: Administrar los nodos mediante un bastión con llaves SSH
 
 Estado: Aceptado
-Fecha: 2026-11-29
+Fecha: 2026-11-30
 
 ## Contexto
 En la revisión Well-Architected de la Tarea 1 se registraron credenciales compartidas (R-09) y acceso SSH abierto (R-11). Los nodos de aplicación de la Tarea 2 están en subredes privadas, sin IP pública y sin salida a Internet. El equipo de TI es de 6 personas y el laboratorio debe mantenerse con costo mínimo. El enunciado de la Tarea 2 exige que exista un único punto de acceso administrativo.

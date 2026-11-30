@@ -3,7 +3,7 @@
 # El cifrado del estado en el cliente esta en encryption.tofu.
 terraform {
   backend "s3" {
-    bucket       = "logiandes-tfstate-CAMBIAR"
+    bucket       = "logiandes-tfstate-412086044927"
     key          = "dev/infra.tfstate"
     region       = "us-east-1"
     encrypt      = true

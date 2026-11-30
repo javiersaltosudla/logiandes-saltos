@@ -1,0 +1,15 @@
+-----------------------------------------------------------------------------------------------------------------------------
+|                                                DescribeSecurityGroupRules                                                 |
++------------------------------------------------------+-----------------------+-----------------------+---------+----------+
+|                      Descripcion                     |         Grupo         |   Origen_o_destino    | Puerto  | Salida   |
++------------------------------------------------------+-----------------------+-----------------------+---------+----------+
+|  PostgreSQL hacia la subred de datos (Tarea 3)       |  sg-0da20e473fbf49c9a |  10.0.21.0/24         |  5432   |  True    |
+|  PostgreSQL desde la subred de aplicacion us-east-1b |  sg-04798f0a95492a0b5 |  10.0.12.0/24         |  5432   |  False   |
+|  Hacia los nodos de aplicacion                       |  sg-0540617bee5438850 |  sg-0da20e473fbf49c9a |  8080   |  True    |
+|  SSH desde la IP del administrador                   |  sg-00096d59a1c5d8af6 |  149.50.204.227/32    |  22     |  False   |
+|  PostgreSQL desde la subred de aplicacion us-east-1a |  sg-04798f0a95492a0b5 |  10.0.11.0/24         |  5432   |  False   |
+|  HTTP desde Internet                                 |  sg-0540617bee5438850 |  0.0.0.0/0            |  80     |  False   |
+|  SSH hacia los nodos de aplicacion                   |  sg-00096d59a1c5d8af6 |  sg-0da20e473fbf49c9a |  22     |  True    |
+|  Trafico y health checks desde el balanceador        |  sg-0da20e473fbf49c9a |  sg-0540617bee5438850 |  8080   |  False   |
+|  SSH desde el bastion                                |  sg-0da20e473fbf49c9a |  sg-00096d59a1c5d8af6 |  22     |  False   |
++------------------------------------------------------+-----------------------+-----------------------+---------+----------+

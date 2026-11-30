@@ -1,0 +1,8 @@
+Solicitudes totales:  454
+Solicitudes fallidas: 4
+Primera falla: 00:00:29
+Ultima falla:  00:00:36
+Respuestas por nodo:
+  nodo-app-1-us-east-1a: 356
+  nodo-app-2-us-east-1b: 94
+  sin-respuesta: 4

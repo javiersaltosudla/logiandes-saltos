@@ -1,7 +1,7 @@
 # ADR-0003: Desplegar en AWS us-east-1 con recuperación en us-east-2 y mantener el WMS en Quito (modelo híbrido)
 
 Estado: Aceptado
-Fecha: 2026-11-27
+Fecha: 2026-11-29
 
 ## Contexto
 Ecuador no tiene regiones propias de los grandes proveedores de nube pública. El sitio único en Quito estuvo 4 h fuera de servicio en el último Black Friday y está expuesto a sismos y a racionamientos eléctricos. Los datos están sujetos a la LOPDP, que regula la transferencia internacional de datos personales (arts. 55 a 61). El SLO de seguimiento exige p95 < 300 ms, de modo que la latencia de red desde Ecuador, Perú y Colombia cuenta.
@@ -32,3 +32,11 @@ Se adoptará la alternativa de implementación en us-east-1, con 2 zonas de disp
 - Política de la organización que solo permite crear recursos en us-east-1 y us-east-2.
 - Medición mensual de la latencia p95 desde Quito, Lima y Bogotá.
 - Revisión legal anual de la base de la transferencia internacional.
+
+## Notas de implementación (Tarea 2, AAAA-MM-DD)
+- La decisión se materializó con OpenTofu (carpeta `infra/`) en us-east-1, en las zonas us-east-1a y us-east-1b: un nodo de aplicación por zona detrás de un Application Load Balancer con health checks.
+- El balanceador gestionado exige subredes públicas en al menos dos zonas; por eso la red tiene dos subredes públicas (10.0.1.0/24 y 10.0.2.0/24) en lugar de una.
+- Las subredes de aplicación y de datos no tienen ruta a Internet (sin NAT Gateway): el servicio de prueba no necesita descargar paquetes y se evita el costo del NAT.
+- Solo se publica HTTP (80/TCP). No existe dominio ni certificado; HTTPS (443) se habilitará con un certificado de AWS Certificate Manager cuando el proyecto tenga dominio.
+- El acceso administrativo se resolvió con un bastión (ver ADR-0005).
+- El estado de OpenTofu se guarda en un bucket S3 versionado, con bloqueo nativo (`use_lockfile`) y cifrado en el cliente.

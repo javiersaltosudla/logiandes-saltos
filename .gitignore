@@ -1,0 +1,22 @@
+# --- OpenTofu / Terraform ---
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan
+crash.log
+crash.*.log
+
+# --- Claves y secretos ---
+*.pem
+*.key
+*_ed25519
+*_rsa
+.env
+*.env
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

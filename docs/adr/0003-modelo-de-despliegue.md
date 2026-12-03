@@ -33,7 +33,7 @@ Se adoptará la alternativa de implementación en us-east-1, con 2 zonas de disp
 - Medición mensual de la latencia p95 desde Quito, Lima y Bogotá.
 - Revisión legal anual de la base de la transferencia internacional.
 
-## Notas de implementación (Tarea 2, AAAA-MM-DD)
+## Notas de implementación (Tarea 2, 2026-11-30)
 - La decisión se materializó con OpenTofu (carpeta `infra/`) en us-east-1, en las zonas us-east-1a y us-east-1b: un nodo de aplicación por zona detrás de un Application Load Balancer con health checks.
 - El balanceador gestionado exige subredes públicas en al menos dos zonas; por eso la red tiene dos subredes públicas (10.0.1.0/24 y 10.0.2.0/24) en lugar de una.
 - Las subredes de aplicación y de datos no tienen ruta a Internet (sin NAT Gateway): el servicio de prueba no necesita descargar paquetes y se evita el costo del NAT.

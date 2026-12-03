@@ -17,7 +17,8 @@ Documento vivo de arquitectura de la plataforma logística **LogiAndes** (caso d
 | `docs/revision-well-architected.md` | Resultado de la revisión con AWS Well-Architected Tool |
 | `docs/img/` | Diagramas exportados y evidencias |
 | `docs/evidencias/tarea2/` | Salidas de validación, plan/apply y prueba de falla (Tarea 2) |
-| `infra/` | Infraestructura como código con OpenTofu: módulos `network` y `compute`, entorno `dev` y `bootstrap` del estado remoto |
+| `infra/` | Infraestructura como código con OpenTofu: módulos `network`, `compute` y `database`, entorno `dev` y `bootstrap` (estado remoto y bucket de respaldos) |
+| `data/` | Capa de datos (Tarea 3): configuración de Patroni, etcd, HAProxy y pgBackRest, scripts de prueba y evidencias |
 
 ## Cómo ver los diagramas
 Requiere Docker.
@@ -36,6 +37,7 @@ Abrir http://localhost:8080. (Si se utiliza PowerShell, reemplazar `$PWD` por `$
 - ADR-0003 Modelo de despliegue: AWS us-east-1 + us-east-2, WMS on-premise (híbrido)
 - ADR-0004 Mensajería asíncrona con Amazon SQS
 - ADR-0005 Acceso administrativo mediante bastión con llaves SSH
+- ADR-0006 Modo de replicación de la base transaccional
 
 ## Infraestructura (Tarea 2)
 Requisitos: OpenTofu >= 1.10, AWS CLI v2 con credenciales configuradas y una clave `~/.ssh/logiandes_ed25519`.
@@ -56,3 +58,14 @@ tofu destroy
 ```
 
 La frase de paso del estado, `terraform.tfvars` y las claves privadas nunca se versionan.
+
+## Capa de datos (Tarea 3)
+Ruta A: PostgreSQL 16 con Patroni y etcd en tres VM de las subredes de datos, HAProxy (5432 lectura-escritura, 5433 solo lectura) y pgBackRest hacia S3 con cifrado. Detalle en `data/README.md`.
+
+```bash
+# Desde la raíz del repositorio
+(cd infra/bootstrap && tofu apply)          # 1. bucket de respaldos: salida pgbackrest_bucket
+./data/scripts/generar-tls.sh               # 2. certificados TLS de laboratorio (data/tls, fuera de Git)
+source ~/.logiandes-secretos.env            # 3. secretos como variables de entorno (fuera de Git)
+(cd infra/envs/dev && tofu apply)           # 4. entorno dev con la capa de datos
+```

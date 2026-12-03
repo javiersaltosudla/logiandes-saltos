@@ -34,6 +34,26 @@ output "app_sg_id" {
 }
 
 output "data_sg_id" {
-  description = "Security group reservado para la capa de datos (Tarea 3)."
+  description = "Security group de la subred de datos; en la Tarea 3 lo usa el HAProxy."
   value       = aws_security_group.data.id
+}
+
+output "app_subnet_cidrs" {
+  description = "Mapa zona => CIDR de la subred de aplicacion."
+  value       = { for az, s in aws_subnet.app : az => s.cidr_block }
+}
+
+output "data_subnet_cidrs" {
+  description = "Mapa zona => CIDR de la subred de datos."
+  value       = { for az, s in aws_subnet.data : az => s.cidr_block }
+}
+
+output "nat_gateway_id" {
+  description = "ID del NAT Gateway (vacio si esta desactivado)."
+  value       = try(aws_nat_gateway.this[0].id, "")
+}
+
+output "s3_endpoint_id" {
+  description = "ID del endpoint de S3 de las subredes privadas."
+  value       = aws_vpc_endpoint.s3.id
 }

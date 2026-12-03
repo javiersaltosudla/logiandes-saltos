@@ -73,12 +73,53 @@ resource "aws_route_table_association" "public" {
   route_table_id = aws_route_table.public.id
 }
 
-# Las subredes de aplicacion y de datos solo tienen la ruta local de la VPC:
-# no hay ruta a Internet (sin NAT Gateway).
+# Las subredes de aplicacion y de datos solo tienen la ruta local de la VPC.
+# Desde la Tarea 3 se puede activar un NAT Gateway (enable_nat_gateway) para instalar
+# paquetes, y siempre existe un endpoint de S3 para los respaldos de pgBackRest.
 resource "aws_route_table" "private" {
   vpc_id = aws_vpc.this.id
 
   tags = { Name = "${var.name}-rt-private" }
+}
+
+# Endpoint de tipo Gateway para S3: el trafico hacia S3 no sale a Internet ni pasa por el NAT.
+# No tiene costo por hora ni por GB.
+resource "aws_vpc_endpoint" "s3" {
+  vpc_id            = aws_vpc.this.id
+  service_name      = "com.amazonaws.${var.region}.s3"
+  vpc_endpoint_type = "Gateway"
+  route_table_ids   = [aws_route_table.private.id]
+
+  tags = { Name = "${var.name}-s3-endpoint" }
+}
+
+# NAT Gateway opcional (Tarea 3): salida a Internet de las subredes privadas solo para
+# instalar paquetes. Cuesta por hora; desactivelo cuando no lo necesite.
+resource "aws_eip" "nat" {
+  count = var.enable_nat_gateway ? 1 : 0
+
+  domain = "vpc"
+
+  tags = { Name = "${var.name}-nat-eip" }
+}
+
+resource "aws_nat_gateway" "this" {
+  count = var.enable_nat_gateway ? 1 : 0
+
+  allocation_id = aws_eip.nat[0].id
+  subnet_id     = aws_subnet.public[var.azs[0]].id
+
+  tags = { Name = "${var.name}-nat" }
+
+  depends_on = [aws_internet_gateway.this]
+}
+
+resource "aws_route" "private_nat" {
+  count = var.enable_nat_gateway ? 1 : 0
+
+  route_table_id         = aws_route_table.private.id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.this[0].id
 }
 
 resource "aws_route_table_association" "app" {
@@ -195,12 +236,13 @@ resource "aws_vpc_security_group_ingress_rule" "app_from_bastion" {
   to_port                      = 22
 }
 
-# Flujo 5: subredes de aplicacion -> subred de datos (5432/TCP, reservado)
+# Flujo 5: subredes de aplicacion -> subred de datos (5432/TCP). En la Tarea 3 el destino
+# es el HAProxy de la capa de datos (punto de acceso de lectura-escritura).
 resource "aws_vpc_security_group_egress_rule" "app_to_data" {
   for_each = local.data_subnets
 
   security_group_id = aws_security_group.app.id
-  description       = "PostgreSQL hacia la subred de datos (Tarea 3)"
+  description       = "PostgreSQL hacia la subred de datos ${each.key}"
   cidr_ipv4         = each.value
   ip_protocol       = "tcp"
   from_port         = var.db_port

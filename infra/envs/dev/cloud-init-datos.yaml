@@ -1,0 +1,41 @@
+#cloud-config
+# Plantilla de la capa de datos (Tarea 3), procesada con templatefile() desde el modulo database.
+# Variables: hostname, ssh_public_key, files (lista de {path, mode, b64}).
+# Los archivos se escriben en base64 para no depender de la sangria de YAML; el script
+# /usr/local/sbin/logiandes-bootstrap.sh instala y configura el nodo segun su rol.
+
+hostname: ${hostname}
+
+users:
+  - name: deploy
+    shell: /bin/bash
+    groups: [sudo]
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+disable_root: true
+ssh_pwauth: false
+package_update: false
+package_upgrade: false
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/00-logiandes.conf
+    permissions: "0644"
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      AllowUsers deploy
+%{~ for f in files }
+  - path: ${f.path}
+    permissions: "${f.mode}"
+    encoding: b64
+    content: ${f.b64}
+%{~ endfor }
+
+runcmd:
+  - systemctl restart ssh
+  - [bash, /usr/local/sbin/logiandes-bootstrap.sh]

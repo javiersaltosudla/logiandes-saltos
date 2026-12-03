@@ -1,0 +1,143 @@
+<mxfile host="Electron">
+  <diagram id="datos-tarea3" name="Capa de datos Tarea 3">
+    <mxGraphModel dx="1119" dy="675" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fillColor=none;strokeColor=#666666;" value="Región AWS us-east-1" vertex="1">
+          <mxGeometry height="820" width="1160" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fillColor=#F8F9FA;strokeColor=#232F3E;" value="VPC 10.0.0.0/16 (módulo network)" vertex="1">
+          <mxGeometry height="700" width="1120" x="40" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fillColor=none;strokeColor=#147EBA;" value="Zona us-east-1a" vertex="1">
+          <mxGeometry height="650" width="520" x="60" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fillColor=none;strokeColor=#147EBA;" value="Zona us-east-1b" vertex="1">
+          <mxGeometry height="650" width="520" x="620" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fillColor=#E8F5E9;strokeColor=#2E7D32;" value="Subred pública 10.0.1.0/24" vertex="1">
+          <mxGeometry height="95" width="490" x="75" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fillColor=#E8F5E9;strokeColor=#2E7D32;" value="Subred pública 10.0.2.0/24" vertex="1">
+          <mxGeometry height="95" width="490" x="635" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="Bastión&lt;br&gt;(SSH solo desde IP /32)" vertex="1">
+          <mxGeometry height="50" width="140" x="95" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;dashed=1;" value="NAT Gateway (opcional)&lt;br&gt;solo para apt" vertex="1">
+          <mxGeometry height="50" width="150" x="250" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="Application Load Balancer (Tarea 2)" vertex="1">
+          <mxGeometry height="50" width="620" x="420" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fillColor=#E3F2FD;strokeColor=#1565C0;" value="Subred de aplicación 10.0.11.0/24" vertex="1">
+          <mxGeometry height="90" width="490" x="75" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fillColor=#E3F2FD;strokeColor=#1565C0;" value="Subred de aplicación 10.0.12.0/24" vertex="1">
+          <mxGeometry height="90" width="490" x="635" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="app-1&lt;br&gt;generador.py + analizar.py" vertex="1">
+          <mxGeometry height="48" width="200" x="150" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="app-2" vertex="1">
+          <mxGeometry height="48" width="200" x="790" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fillColor=#FDF2E9;strokeColor=#B9770E;" value="Subred de datos 10.0.21.0/24" vertex="1">
+          <mxGeometry height="390" width="490" x="75" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fillColor=#FDF2E9;strokeColor=#B9770E;" value="Subred de datos 10.0.22.0/24" vertex="1">
+          <mxGeometry height="390" width="490" x="635" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FADBD8;strokeColor=#922B21;fontStyle=1;" value="pgproxy 10.0.21.10 · HAProxy&lt;br&gt;5432 → primario (/primary) · 5433 → réplicas (/replica)" vertex="1">
+          <mxGeometry height="55" width="450" x="95" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEDEC;strokeColor=#922B21;" value="pg1 10.0.21.11&lt;br&gt;PostgreSQL 16 + Patroni + etcd&lt;br&gt;(primario inicial)" vertex="1">
+          <mxGeometry height="70" width="210" x="95" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;dashed=1;" value="pgrestore 10.0.22.20&lt;br&gt;PITR aislada (solo en el Paso 4)&lt;br&gt;sin Patroni ni HAProxy" vertex="1">
+          <mxGeometry height="70" width="250" x="700" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F3F4;" value="etcd ×3: consenso y bloqueo de líder (2379-2380)" vertex="1">
+          <mxGeometry height="40" width="450" x="95" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="Endpoint S3 (Gateway)" vertex="1">
+          <mxGeometry height="45" width="150" x="960" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF5E7;strokeColor=#B9770E;fontStyle=1;" value="Bucket S3 logiandes-pgbackrest-‹cuenta›&lt;br&gt;repositorio pgBackRest (aes-256-cbc)&lt;br&gt;base + WAL · retención 2 completos" vertex="1">
+          <mxGeometry height="62" width="300" x="860" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;" value="Administrador&lt;br&gt;(WSL)" vertex="1">
+          <mxGeometry height="40" width="120" x="60" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" edge="1" parent="1" source="c14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#1565C0;strokeWidth=2;" target="c18" value="5432 / 5433 TLS">
+          <mxGeometry relative="1" x="-0.0758" y="9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c29" edge="1" parent="1" source="c15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#1565C0;strokeWidth=2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" value="5432 / 5433 TLS">
+          <mxGeometry relative="1" x="-0.1278" as="geometry">
+            <mxPoint x="853" y="324" as="sourcePoint" />
+            <mxPoint x="383" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c30" edge="1" parent="1" source="c18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#922B21;strokeWidth=2;" target="c19" value="5432 + health 8008">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" edge="1" parent="1" source="c18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#922B21;dashed=1;" target="c20" value="8008">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" edge="1" parent="1" source="c18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#922B21;dashed=1;" target="c21" value="8008">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" edge="1" parent="1" source="c19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#666666;endArrow=none;" target="c23" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" edge="1" parent="1" source="c21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#666666;endArrow=none;" target="c23" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" edge="1" parent="1" source="c24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#B9770E;strokeWidth=2;" target="c25" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" edge="1" parent="1" source="c22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#B9770E;dashed=1;" target="c24" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" edge="1" parent="1" source="c26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#2E7D32;" target="c9" value="">
+          <mxGeometry relative="1" x="0.2432" y="238" as="geometry">
+            <mxPoint x="-3" y="-40" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c41" edge="1" parent="1" source="c9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#2E7D32;dashed=1;" target="c18" value="">
+          <mxGeometry relative="1" x="-0.5692" y="-35" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF5FB;strokeColor=#1F618D;" value="pg2 10.0.22.12&lt;br&gt;PostgreSQL 16 + Patroni + etcd&lt;br&gt;(réplica)" vertex="1">
+          <mxGeometry height="70" width="210" x="700" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF5FB;strokeColor=#1F618D;" value="pg3 10.0.21.13&lt;br&gt;PostgreSQL 16 + Patroni + etcd&lt;br&gt;(réplica)" vertex="1">
+          <mxGeometry height="70" width="210" x="335" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" edge="1" parent="1" source="c19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#1F618D;" target="c20" value="">
+          <mxGeometry relative="1" x="1" y="35" as="geometry">
+            <mxPoint x="5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c34" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#1F618D;" value="">
+          <mxGeometry relative="1" x="0.5949" y="-43" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="305" y="527" as="sourcePoint" />
+            <mxPoint x="700" y="527" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c37" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=10;strokeColor=#B9770E;strokeWidth=2;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="c24" value="">
+          <mxGeometry relative="1" x="0.2839" y="-9" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="305" y="581" as="sourcePoint" />
+            <mxPoint x="1035" y="726" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

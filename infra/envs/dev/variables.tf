@@ -42,3 +42,54 @@ variable "tags" {
     ManagedBy   = "OpenTofu"
   }
 }
+
+# ---------------------------------------------------------------------------
+# Tarea 3: capa de datos
+# ---------------------------------------------------------------------------
+variable "enable_nat_gateway" {
+  description = "Activa el NAT Gateway para instalar paquetes en las subredes privadas (tiene costo por hora)."
+  type        = bool
+  default     = false
+}
+
+variable "enable_restore_node" {
+  description = "Crea el nodo aislado para la restauracion PITR (Paso 4)."
+  type        = bool
+  default     = false
+}
+
+variable "pgbackrest_bucket" {
+  description = "Bucket del repositorio de pgBackRest (salida pgbackrest_bucket de bootstrap)."
+  type        = string
+}
+
+variable "pgbackrest_repo_path" {
+  description = "Ruta del repositorio de pgBackRest dentro del bucket. Cambiela si recrea el cluster desde cero."
+  type        = string
+  default     = "/logiandes/dev"
+}
+
+# Secretos: se entregan como variables de entorno TF_VAR_* desde un archivo fuera del repositorio.
+variable "pg_postgres_password" {
+  description = "Contrasena del superusuario postgres."
+  type        = string
+  sensitive   = true
+}
+
+variable "pg_replication_password" {
+  description = "Contrasena del usuario de replicacion."
+  type        = string
+  sensitive   = true
+}
+
+variable "pg_restapi_password" {
+  description = "Contrasena de la API REST de Patroni."
+  type        = string
+  sensitive   = true
+}
+
+variable "pgbackrest_cipher_pass" {
+  description = "Clave de cifrado del repositorio de pgBackRest."
+  type        = string
+  sensitive   = true
+}

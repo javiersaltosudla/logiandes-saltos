@@ -1,0 +1,46 @@
+# HAProxy de la capa de datos de LogiAndes (Tarea 3). Plantilla procesada por OpenTofu.
+# 5432: lectura-escritura, siempre hacia el lider de Patroni (GET /primary = 200).
+# 5433: solo lectura, reparte entre las replicas (GET /replica = 200).
+# HAProxy no termina TLS: el cifrado es de extremo a extremo entre el cliente y PostgreSQL.
+global
+    log /dev/log local0
+    user haproxy
+    group haproxy
+    maxconn 300
+    stats socket /run/haproxy/admin.sock mode 660 level admin
+
+defaults
+    log global
+    mode tcp
+    retries 2
+    timeout connect 4s
+    timeout client 30m
+    timeout server 30m
+    timeout check 2s
+
+listen estadisticas
+    mode http
+    bind 127.0.0.1:7000
+    stats enable
+    stats uri /
+
+listen postgres_rw
+    bind *:5432
+    option httpchk
+    http-check send meth OPTIONS uri /primary
+    http-check expect status 200
+    default-server inter 1s fall 2 rise 2 on-marked-down shutdown-sessions
+%{~ for n, v in nodes }
+    server ${n} ${v.ip}:5432 maxconn 100 check port 8008
+%{~ endfor }
+
+listen postgres_ro
+    bind *:5433
+    balance roundrobin
+    option httpchk
+    http-check send meth OPTIONS uri /replica
+    http-check expect status 200
+    default-server inter 1s fall 2 rise 2 on-marked-down shutdown-sessions
+%{~ for n, v in nodes }
+    server ${n} ${v.ip}:5432 maxconn 100 check port 8008
+%{~ endfor }

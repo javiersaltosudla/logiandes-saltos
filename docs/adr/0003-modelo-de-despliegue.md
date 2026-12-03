@@ -33,10 +33,16 @@ Se adoptará la alternativa de implementación en us-east-1, con 2 zonas de disp
 - Medición mensual de la latencia p95 desde Quito, Lima y Bogotá.
 - Revisión legal anual de la base de la transferencia internacional.
 
-## Notas de implementación (Tarea 2, 2026-11-30)
+## Notas de implementación (Tarea 2, AAAA-MM-DD)
 - La decisión se materializó con OpenTofu (carpeta `infra/`) en us-east-1, en las zonas us-east-1a y us-east-1b: un nodo de aplicación por zona detrás de un Application Load Balancer con health checks.
 - El balanceador gestionado exige subredes públicas en al menos dos zonas; por eso la red tiene dos subredes públicas (10.0.1.0/24 y 10.0.2.0/24) en lugar de una.
 - Las subredes de aplicación y de datos no tienen ruta a Internet (sin NAT Gateway): el servicio de prueba no necesita descargar paquetes y se evita el costo del NAT.
 - Solo se publica HTTP (80/TCP). No existe dominio ni certificado; HTTPS (443) se habilitará con un certificado de AWS Certificate Manager cuando el proyecto tenga dominio.
 - El acceso administrativo se resolvió con un bastión (ver ADR-0005).
 - El estado de OpenTofu se guarda en un bucket S3 versionado, con bloqueo nativo (`use_lockfile`) y cifrado en el cliente.
+
+## Notas de implementación (Tarea 3, AAAA-MM-DD)
+- La capa de datos ocupa dos subredes de datos (10.0.21.0/24 en us-east-1a y 10.0.22.0/24 en us-east-1b) con tres nodos PostgreSQL + Patroni + etcd y un HAProxy como punto de acceso (`data/` y módulo `infra/modules/database`).
+- Se agregó un NAT Gateway opcional (`enable_nat_gateway`) solo para instalar paquetes en las subredes privadas; se desactiva cuando no se usa para no pagar el costo por hora.
+- Los respaldos de pgBackRest viajan a S3 por un endpoint de tipo Gateway, sin pasar por Internet ni por el NAT.
+- El bucket de respaldos vive en `infra/bootstrap`, fuera del ciclo de vida del entorno `dev`, para conservar el repositorio hasta su migración en la Tarea 4.

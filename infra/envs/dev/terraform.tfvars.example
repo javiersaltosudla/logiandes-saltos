@@ -6,3 +6,15 @@ admin_cidr = "203.0.113.10/32"
 # ssh_public_key_path = "~/.ssh/logiandes_ed25519.pub"
 # azs                 = ["us-east-1a", "us-east-1b"]
 # nodes_per_zone      = 1
+
+# --- Tarea 3: capa de datos ---
+# Bucket de pgBackRest: salida "pgbackrest_bucket" de infra/bootstrap.
+pgbackrest_bucket = "logiandes-pgbackrest-123456789012"
+
+# NAT Gateway para instalar paquetes en las subredes privadas (tiene costo por hora).
+enable_nat_gateway = true
+
+# Nodo aislado para la restauracion PITR: activelo solo en el Paso 4.
+enable_restore_node = false
+
+# Los secretos NO van aqui: se cargan como variables de entorno TF_VAR_* (ver data/README.md).

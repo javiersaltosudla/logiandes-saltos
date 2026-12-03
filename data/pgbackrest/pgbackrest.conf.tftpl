@@ -1,0 +1,25 @@
+# Configuracion de pgBackRest para LogiAndes (Tarea 3). Sin secretos:
+# - las credenciales de S3 son temporales y las entrega el rol IAM de la instancia (key-type=auto);
+# - la clave de cifrado del repositorio esta en /etc/pgbackrest/conf.d/cifrado.conf (fuera de Git).
+[global]
+repo1-type=s3
+repo1-s3-bucket=${bucket}
+repo1-s3-region=${region}
+repo1-s3-endpoint=s3.${region}.amazonaws.com
+repo1-s3-key-type=auto
+repo1-path=${repo_path}
+repo1-cipher-type=aes-256-cbc
+repo1-retention-full-type=count
+repo1-retention-full=2
+repo1-retention-diff=6
+start-fast=y
+process-max=2
+archive-async=y
+spool-path=/var/spool/pgbackrest
+log-path=/var/log/pgbackrest
+log-level-console=info
+log-level-file=detail
+
+[logiandes]
+pg1-path=${pg_path}
+pg1-socket-path=/var/run/postgresql

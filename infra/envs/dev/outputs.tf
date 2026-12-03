@@ -53,3 +53,46 @@ output "ssh_config" {
     %{endfor~}
   EOT
 }
+
+# ---------------------------------------------------------------------------
+# Tarea 3: capa de datos
+# ---------------------------------------------------------------------------
+output "pg_private_ips" {
+  description = "IP privada de cada nodo de PostgreSQL."
+  value       = module.database.pg_private_ips
+}
+
+output "pg_zones" {
+  description = "Zona de cada nodo de PostgreSQL."
+  value       = module.database.pg_zones
+}
+
+output "pg_instance_ids" {
+  description = "ID de instancia de cada nodo de PostgreSQL."
+  value       = module.database.pg_instance_ids
+}
+
+output "pg_endpoint_rw" {
+  description = "Punto de acceso de lectura-escritura (siempre el primario)."
+  value       = "${module.database.proxy_ip}:5432"
+}
+
+output "pg_endpoint_ro" {
+  description = "Punto de acceso de solo lectura (replicas)."
+  value       = "${module.database.proxy_ip}:5433"
+}
+
+output "ssh_config_datos" {
+  description = "Bloque para ~/.ssh/config con los nodos de la capa de datos (ProxyJump por el bastion)."
+  value       = <<-EOT
+    %{for k, ip in merge(module.database.pg_private_ips, { for nombre, ip_nodo in { pgproxy = module.database.proxy_ip, pgrestore = module.database.restore_ip } : nombre => ip_nodo if ip_nodo != "" })~}
+    Host logiandes-${k}
+      HostName ${ip}
+      User deploy
+      IdentityFile ${trimsuffix(var.ssh_public_key_path, ".pub")}
+      IdentitiesOnly yes
+      StrictHostKeyChecking accept-new
+      ProxyJump logiandes-bastion
+    %{endfor~}
+  EOT
+}

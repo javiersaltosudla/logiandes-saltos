@@ -1,0 +1,100 @@
+# Configuracion de Patroni para LogiAndes (Tarea 3). Plantilla procesada por OpenTofu.
+# Los valores $${...} los completa el modulo database; las contrasenas llegan por variables
+# de entorno TF_VAR_* y no se guardan en Git.
+scope: logiandes-pg
+namespace: /logiandes/
+name: ${node_name}
+
+log:
+  level: INFO
+
+restapi:
+  listen: 0.0.0.0:8008
+  connect_address: ${node_ip}:8008
+  authentication:
+    username: patroni
+    password: "${restapi_password}"
+
+etcd3:
+  hosts: ${etcd_hosts}
+
+bootstrap:
+  # Configuracion dinamica: se guarda en etcd al crear el cluster y luego se cambia con
+  # "patronictl edit-config" (por ejemplo, para activar la replicacion sincrona).
+  dcs:
+    ttl: 30
+    loop_wait: 10
+    retry_timeout: 10
+    maximum_lag_on_failover: 1048576
+    postgresql:
+      use_pg_rewind: true
+      use_slots: true
+      parameters:
+        wal_level: replica
+        hot_standby: "on"
+        wal_log_hints: "on"
+        max_connections: 100
+        max_wal_senders: 10
+        max_replication_slots: 10
+        wal_keep_size: 512MB
+        password_encryption: scram-sha-256
+        ssl: "on"
+        ssl_cert_file: /etc/postgresql-tls/server.crt
+        ssl_key_file: /etc/postgresql-tls/server.key
+        ssl_ca_file: /etc/postgresql-tls/ca.crt
+        ssl_min_protocol_version: TLSv1.2
+        archive_mode: "on"
+        archive_timeout: 60s
+        archive_command: pgbackrest --stanza=logiandes archive-push %p
+        log_min_duration_statement: 1000
+  initdb:
+    - encoding: UTF8
+    - locale: C.UTF-8
+    - data-checksums
+
+postgresql:
+  listen: 0.0.0.0:5432
+  connect_address: ${node_ip}:5432
+  use_unix_socket: true
+  data_dir: ${pg_path}
+  bin_dir: /usr/lib/postgresql/16/bin
+  pgpass: /var/lib/postgresql/.pgpass_patroni
+  authentication:
+    superuser:
+      username: postgres
+      password: "${postgres_password}"
+      sslmode: verify-ca
+      sslrootcert: /etc/postgresql-tls/ca.crt
+    replication:
+      username: replicator
+      password: "${replication_password}"
+      sslmode: verify-ca
+      sslrootcert: /etc/postgresql-tls/ca.crt
+  parameters:
+    unix_socket_directories: /var/run/postgresql
+  # Las replicas que se atrasan pueden recuperar WAL desde el repositorio de pgBackRest.
+  recovery_conf:
+    restore_command: pgbackrest --stanza=logiandes archive-get %f "%p"
+  # Control de acceso: TLS obligatorio y SCRAM. La replicacion y el superusuario solo desde
+  # los nodos del cluster; la aplicacion entra unicamente a traves del HAProxy.
+  pg_hba:
+    - local all all peer
+    - hostnossl all all 0.0.0.0/0 reject
+%{~ for ip in pg_ips }
+    - hostssl replication replicator ${ip}/32 scram-sha-256
+    - hostssl all postgres ${ip}/32 scram-sha-256
+%{~ endfor }
+    - hostssl logiandes logiandes_app ${proxy_ip}/32 scram-sha-256
+    - host all all 0.0.0.0/0 reject
+  create_replica_methods:
+    - basebackup
+  basebackup:
+    - checkpoint: fast
+  remove_data_directory_on_rewind_failure: true
+  remove_data_directory_on_diverged_timelines: true
+
+tags:
+  nofailover: false
+  noloadbalance: false
+  clonefrom: false
+  nosync: false

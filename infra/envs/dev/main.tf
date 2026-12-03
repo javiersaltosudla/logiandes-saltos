@@ -1,5 +1,8 @@
 locals {
   name = "logiandes-dev"
+
+  # Carpeta data/ del repositorio: configuracion del cluster, plantillas, scripts y evidencias (Tarea 3).
+  data_dir = "${path.module}/../../../data"
 }
 
 module "network" {
@@ -10,9 +13,11 @@ module "network" {
   azs                 = var.azs
   public_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24"]
   app_subnet_cidrs    = ["10.0.11.0/24", "10.0.12.0/24"]
-  data_subnet_cidrs   = ["10.0.21.0/24"]
+  data_subnet_cidrs   = ["10.0.21.0/24", "10.0.22.0/24"]
   admin_cidr          = var.admin_cidr
   app_port            = 8080
+  region              = var.region
+  enable_nat_gateway  = var.enable_nat_gateway
 }
 
 module "compute" {
@@ -38,4 +43,52 @@ module "compute" {
     healthy_threshold   = 2
     unhealthy_threshold = 2
   }
+}
+
+# ---------------------------------------------------------------------------
+# Tarea 3: capa de datos transaccional (Ruta A: Patroni + etcd en tres VM).
+# ---------------------------------------------------------------------------
+module "database" {
+  source = "../../modules/database"
+
+  name             = local.name
+  region           = var.region
+  vpc_id           = module.network.vpc_id
+  data_subnet_ids  = module.network.data_subnet_ids
+  app_subnet_cidrs = values(module.network.app_subnet_cidrs)
+  app_sg_id        = module.network.app_sg_id
+  bastion_sg_id    = module.network.bastion_sg_id
+  data_sg_id       = module.network.data_sg_id
+  ssh_public_key   = trimspace(file(pathexpand(var.ssh_public_key_path)))
+
+  # Tres nodos en dos zonas: si cae una zona, queda al menos un nodo de base de datos.
+  pg_nodes = {
+    pg1 = { az = var.azs[0], ip = "10.0.21.11" }
+    pg2 = { az = var.azs[1], ip = "10.0.22.12" }
+    pg3 = { az = var.azs[0], ip = "10.0.21.13" }
+  }
+  proxy               = { az = var.azs[0], ip = "10.0.21.10" }
+  restore_node        = { az = var.azs[1], ip = "10.0.22.20" }
+  enable_restore_node = var.enable_restore_node
+
+  pgbackrest_bucket    = var.pgbackrest_bucket
+  pgbackrest_repo_path = var.pgbackrest_repo_path
+  config_dir           = local.data_dir
+  cloud_init_template  = "${path.module}/cloud-init-datos.yaml"
+
+  tls = {
+    ca_cert     = file("${local.data_dir}/tls/ca.crt")
+    server_cert = file("${local.data_dir}/tls/server.crt")
+    server_key  = file("${local.data_dir}/tls/server.key")
+  }
+
+  secrets = {
+    postgres_password    = var.pg_postgres_password
+    replication_password = var.pg_replication_password
+    restapi_password     = var.pg_restapi_password
+    pgbackrest_cipher    = var.pgbackrest_cipher_pass
+  }
+
+  # Las instancias se crean despues del NAT Gateway y su ruta, para que puedan instalar paquetes.
+  depends_on = [module.network]
 }

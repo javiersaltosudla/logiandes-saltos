@@ -75,3 +75,15 @@ variable "db_port" {
   type        = number
   default     = 5432
 }
+
+variable "enable_nat_gateway" {
+  description = "Crea un NAT Gateway para que las subredes privadas instalen paquetes (Tarea 3). Tiene costo por hora."
+  type        = bool
+  default     = false
+}
+
+variable "region" {
+  description = "Region de la VPC; se usa para el nombre del servicio del endpoint de S3."
+  type        = string
+  default     = "us-east-1"
+}

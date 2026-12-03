@@ -1,0 +1,25 @@
+[Unit]
+Description=etcd - almacen de consenso de Patroni (LogiAndes)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=etcd
+ExecStart=/usr/bin/etcd \
+  --name ${node_name} \
+  --data-dir /var/lib/etcd/logiandes \
+  --listen-peer-urls http://${node_ip}:2380 \
+  --listen-client-urls http://${node_ip}:2379,http://127.0.0.1:2379 \
+  --initial-advertise-peer-urls http://${node_ip}:2380 \
+  --advertise-client-urls http://${node_ip}:2379 \
+  --initial-cluster ${initial_cluster} \
+  --initial-cluster-token logiandes-etcd \
+  --initial-cluster-state new
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=0
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

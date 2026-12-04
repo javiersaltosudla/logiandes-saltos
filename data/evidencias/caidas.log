@@ -1,0 +1,6 @@
+experimento=async-1 nodo=pg1 t0_epoch=1796346460.226439216 t0_utc=2026-12-04T01:07:40.226+00:00
+experimento=async-2 nodo=pg3 t0_epoch=1796347814.698462048 t0_utc=2026-12-04T01:30:14.698+00:00
+experimento=async-3 nodo=pg2 t0_epoch=1796348384.856683119 t0_utc=2026-12-04T01:39:44.856+00:00
+experimento=sync-1 nodo=pg1 t0_epoch=1796349705.821551056 t0_utc=2026-12-04T02:01:45.821+00:00
+experimento=sync-2 nodo=pg3 t0_epoch=1796350330.017278307 t0_utc=2026-12-04T02:12:10.017+00:00
+experimento=sync-3 nodo=pg1 t0_epoch=1796350777.198115378 t0_utc=2026-12-04T02:19:37.198+00:00

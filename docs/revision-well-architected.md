@@ -30,9 +30,9 @@ Mediciones de la capa de datos (detalle en `data/evidencias/` y en el informe de
 
 | Riesgo | Pregunta | Estado tras la Tarea 3 | Evidencia |
 |---|---|---|---|
-| R-01 Base transaccional en instancia única | REL 11 | «[completar: Mitigado en dev]»: primario y dos réplicas en dos zonas con Patroni; conmutación automática medida en «[completar] s» | `data/evidencias/resultados.csv` |
-| R-02 Respaldo nocturno nunca restaurado | REL 9 y 12 | «[completar: Mitigado en dev]»: WAL archivado de forma continua y cifrado; PITR probada en «[completar] s» | `data/evidencias/pitr.log` |
+| R-01 Base transaccional en instancia única | REL 11 | Mitigado en dev: primario y dos réplicas en dos zonas con Patroni; conmutación automática medida en 25,9 s - 27,5 s (medianas síncrono/asíncrono) | `data/evidencias/resultados.csv` |
+| R-02 Respaldo nocturno nunca restaurado | REL 9 y 12 | Mitigado en dev: WAL archivado de forma continua y cifrado; PITR probada en 28,7 s | `data/evidencias/pitr.log` |
 | R-03 Sin plan de DR ni pruebas | REL 12 y 13 | Parcial: procedimientos de conmutación y PITR documentados y probados en la región primaria; la réplica en us-east-2 queda para el Proyecto Final | ADR-0006 |
-| R-20 Costo de la replicación entre regiones no estimado | COST 8 | «[completar: Parcial]»: volumen de WAL medido de «[completar] MB/h» | Informe, sección 6 |
+| R-20 Costo de la replicación entre regiones no estimado | COST 8 | Parcial: volumen de WAL medido de 911 MB/h | Informe, sección 6 |
 
 Hito sugerido en AWS Well-Architected Tool: «T3 - Capa de datos».

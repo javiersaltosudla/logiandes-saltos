@@ -1,0 +1,14 @@
+ line_number |   type    |   database    |    user_name    |  address   |     netmask     |  auth_method  
+-------------+-----------+---------------+-----------------+------------+-----------------+---------------
+           3 | local     | {all}         | {all}           |            |                 | peer
+           4 | hostnossl | {all}         | {all}           | 0.0.0.0    | 0.0.0.0         | reject
+           5 | hostssl   | {replication} | {replicator}    | 10.0.21.11 | 255.255.255.255 | scram-sha-256
+           6 | hostssl   | {all}         | {postgres}      | 10.0.21.11 | 255.255.255.255 | scram-sha-256
+           7 | hostssl   | {replication} | {replicator}    | 10.0.22.12 | 255.255.255.255 | scram-sha-256
+           8 | hostssl   | {all}         | {postgres}      | 10.0.22.12 | 255.255.255.255 | scram-sha-256
+           9 | hostssl   | {replication} | {replicator}    | 10.0.21.13 | 255.255.255.255 | scram-sha-256
+          10 | hostssl   | {all}         | {postgres}      | 10.0.21.13 | 255.255.255.255 | scram-sha-256
+          11 | hostssl   | {logiandes}   | {logiandes_app} | 10.0.21.10 | 255.255.255.255 | scram-sha-256
+          12 | host      | {all}         | {all}           | 0.0.0.0    | 0.0.0.0         | reject
+(10 rows)
+

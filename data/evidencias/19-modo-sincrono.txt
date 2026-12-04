@@ -1,0 +1,16 @@
+ANY 1 (pg1,pg3)
+ application_name |   state   | sync_state | write_lag | flush_lag | replay_lag 
+------------------+-----------+------------+-----------+-----------+------------
+ pg3              | streaming | quorum     |           |           | 
+ pg1              | streaming | quorum     |           |           | 
+(2 rows)
+
+synchronous_mode: quorum
+synchronous_node_count: 1
++ Cluster: logiandes-pg (7715235022679427610) -----+----+-------------+-----+------------+-----+
+| Member | Host       | Role           | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------------+----------------+-----------+----+-------------+-----+------------+-----+
+| pg1    | 10.0.21.11 | Quorum Standby | streaming |  7 |  0/2E000000 |   0 | 0/2E000000 |   0 |
+| pg2    | 10.0.22.12 | Leader         | running   |  7 |             |     |            |     |
+| pg3    | 10.0.21.13 | Quorum Standby | streaming |  7 |  0/2E000000 |   0 | 0/2E000000 |   0 |
++--------+------------+----------------+-----------+----+-------------+-----+------------+-----+

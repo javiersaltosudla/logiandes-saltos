@@ -1,0 +1,540 @@
+Dec 04 01:15:31 pg1 patroni[8921]:   wal_level setting: replica
+Dec 04 01:15:31 pg1 patroni[8921]:   wal_level setting: replica
+Dec 04 01:15:31 pg1 patroni[8921]: 2026-12-04 01:15:31,738 INFO: running pg_rewind from pg3
+Dec 04 01:15:32 pg1 patroni[8921]: 2026-12-04 01:15:32,400 INFO: running pg_rewind from dbname=postgres user=postgres host=10.0.21.13 port=5432 sslmode=verify-ca sslrootcert=/etc/postgresql-tls/ca.crt target_session_attrs=read-write
+Dec 04 01:15:35 pg1 patroni[8921]: 2026-12-04 01:15:35,213 INFO: pg_rewind exit code=0
+Dec 04 01:15:35 pg1 patroni[8921]: 2026-12-04 01:15:35,213 INFO:  stderr=pg_rewind: servers diverged at WAL location 0/10016EC8 on timeline 1
+Dec 04 01:15:35 pg1 patroni[8921]: pg_rewind: rewinding from last common checkpoint at 0/E000098 on timeline 1
+Dec 04 01:15:35 pg1 patroni[8921]: pg_rewind: Done!
+Dec 04 01:15:35 pg1 patroni[8921]:   wal_level setting: replica
+Dec 04 01:16:39 pg1 patroni[8921]: 2026-12-04 01:16:39,992 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:16:50 pg1 patroni[8921]: 2026-12-04 01:16:50,451 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:17:00 pg1 patroni[8921]: 2026-12-04 01:17:00,155 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:17:10 pg1 patroni[8921]: 2026-12-04 01:17:10,271 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:17:19 pg1 patroni[8921]: 2026-12-04 01:17:19,941 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:17:30 pg1 patroni[8921]: 2026-12-04 01:17:30,000 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:17:40 pg1 patroni[8921]: 2026-12-04 01:17:40,461 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:17:50 pg1 patroni[8921]: 2026-12-04 01:17:50,180 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:17:59 pg1 patroni[8921]: 2026-12-04 01:17:59,712 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:18:09 pg1 patroni[8921]: 2026-12-04 01:18:09,701 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:18:19 pg1 patroni[8921]: 2026-12-04 01:18:19,990 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:18:30 pg1 patroni[8921]: 2026-12-04 01:18:30,101 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:18:39 pg1 patroni[8921]: 2026-12-04 01:18:39,791 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:18:50 pg1 patroni[8921]: 2026-12-04 01:18:50,022 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:19:00 pg1 patroni[8921]: 2026-12-04 01:19:00,220 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:19:10 pg1 patroni[8921]: 2026-12-04 01:19:10,353 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:19:20 pg1 patroni[8921]: 2026-12-04 01:19:20,100 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:19:30 pg1 patroni[8921]: 2026-12-04 01:19:30,229 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:19:40 pg1 patroni[8921]: 2026-12-04 01:19:40,360 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:19:50 pg1 patroni[8921]: 2026-12-04 01:19:50,191 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:19:59 pg1 patroni[8921]: 2026-12-04 01:19:59,830 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:20:10 pg1 patroni[8921]: 2026-12-04 01:20:10,440 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:20:19 pg1 patroni[8921]: 2026-12-04 01:20:19,750 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:20:29 pg1 patroni[8921]: 2026-12-04 01:20:29,980 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:20:39 pg1 patroni[8921]: 2026-12-04 01:20:39,772 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:20:49 pg1 patroni[8921]: 2026-12-04 01:20:49,832 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:21:00 pg1 patroni[8921]: 2026-12-04 01:21:00,260 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:21:09 pg1 patroni[8921]: 2026-12-04 01:21:09,751 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:21:19 pg1 patroni[8921]: 2026-12-04 01:21:19,701 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:21:29 pg1 patroni[8921]: 2026-12-04 01:21:29,850 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:21:39 pg1 patroni[8921]: 2026-12-04 01:21:39,720 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:21:50 pg1 patroni[8921]: 2026-12-04 01:21:50,061 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:21:59 pg1 patroni[8921]: 2026-12-04 01:21:59,840 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:22:09 pg1 patroni[8921]: 2026-12-04 01:22:09,800 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:22:20 pg1 patroni[8921]: 2026-12-04 01:22:20,411 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:22:30 pg1 patroni[8921]: 2026-12-04 01:22:30,350 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:22:40 pg1 patroni[8921]: 2026-12-04 01:22:40,320 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:22:49 pg1 patroni[8921]: 2026-12-04 01:22:49,803 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:22:59 pg1 patroni[8921]: 2026-12-04 01:22:59,701 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:23:09 pg1 patroni[8921]: 2026-12-04 01:23:09,770 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:23:19 pg1 patroni[8921]: 2026-12-04 01:23:19,959 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:23:29 pg1 patroni[8921]: 2026-12-04 01:23:29,860 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:23:40 pg1 patroni[8921]: 2026-12-04 01:23:40,500 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:23:50 pg1 patroni[8921]: 2026-12-04 01:23:50,319 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:23:59 pg1 patroni[8921]: 2026-12-04 01:23:59,880 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:24:10 pg1 patroni[8921]: 2026-12-04 01:24:10,030 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:24:14 pg1 patroni[10828]: 2026-12-04 01:24:14.429 UTC [10828] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:14 pg1 patroni[8921]: 2026-12-04 01:24:14,430 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:14 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:14 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:14 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:14 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:14 pg1 patroni[10829]: 2026-12-04 01:24:14.976 UTC [10829] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:14 pg1 patroni[8921]: 2026-12-04 01:24:14,977 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:14 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:14 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:14 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:14 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:15 pg1 patroni[10830]: 2026-12-04 01:24:15.441 UTC [10830] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:15 pg1 patroni[8921]: 2026-12-04 01:24:15,442 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:15 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:15 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:15 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:15 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:15 pg1 patroni[10831]: 2026-12-04 01:24:15.987 UTC [10831] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:15 pg1 patroni[8921]: 2026-12-04 01:24:15,988 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:15 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:15 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:15 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:15 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:16 pg1 patroni[10832]: 2026-12-04 01:24:16.452 UTC [10832] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:16 pg1 patroni[8921]: 2026-12-04 01:24:16,454 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:16 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:16 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:16 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:16 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:16 pg1 patroni[10833]: 2026-12-04 01:24:16.998 UTC [10833] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:17 pg1 patroni[8921]: 2026-12-04 01:24:16,998 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:17 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:17 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:17 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:17 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:17 pg1 patroni[10834]: 2026-12-04 01:24:17.463 UTC [10834] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:17 pg1 patroni[8921]: 2026-12-04 01:24:17,464 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:17 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:17 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:17 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:17 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:18 pg1 patroni[10835]: 2026-12-04 01:24:18.009 UTC [10835] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:18 pg1 patroni[8921]: 2026-12-04 01:24:18,010 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:18 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:18 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:18 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:18 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:18 pg1 patroni[10836]: 2026-12-04 01:24:18.474 UTC [10836] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:18 pg1 patroni[8921]: 2026-12-04 01:24:18,474 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:18 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:18 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:18 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:18 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:19 pg1 patroni[10837]: 2026-12-04 01:24:19.021 UTC [10837] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:19 pg1 patroni[8921]: 2026-12-04 01:24:19,021 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:19 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:19 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:19 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:19 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:19 pg1 patroni[8921]: 2026-12-04 01:24:19,226 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:24:19 pg1 patroni[10840]: 2026-12-04 01:24:19.485 UTC [10840] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:19 pg1 patroni[8921]: 2026-12-04 01:24:19,485 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:19 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:19 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:19 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:19 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:20 pg1 patroni[10841]: 2026-12-04 01:24:20.031 UTC [10841] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:20 pg1 patroni[8921]: 2026-12-04 01:24:20,032 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:20 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:20 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:20 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:20 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:20 pg1 patroni[10842]: 2026-12-04 01:24:20.495 UTC [10842] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:20 pg1 patroni[8921]: 2026-12-04 01:24:20,496 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:20 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:20 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:20 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:20 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:21 pg1 patroni[10843]: 2026-12-04 01:24:21.042 UTC [10843] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:21 pg1 patroni[8921]: 2026-12-04 01:24:21,043 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:21 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:21 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:21 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:21 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:21 pg1 patroni[10844]: 2026-12-04 01:24:21.505 UTC [10844] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:21 pg1 patroni[8921]: 2026-12-04 01:24:21,506 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:21 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:21 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:21 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:21 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:22 pg1 patroni[10845]: 2026-12-04 01:24:22.053 UTC [10845] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:22 pg1 patroni[8921]: 2026-12-04 01:24:22,054 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:22 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:22 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:22 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:22 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:22 pg1 patroni[10846]: 2026-12-04 01:24:22.515 UTC [10846] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:22 pg1 patroni[8921]: 2026-12-04 01:24:22,516 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:22 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:22 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:22 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:22 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:23 pg1 patroni[10847]: 2026-12-04 01:24:23.063 UTC [10847] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:23 pg1 patroni[8921]: 2026-12-04 01:24:23,064 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:23 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:23 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:23 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:23 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:23 pg1 patroni[10848]: 2026-12-04 01:24:23.525 UTC [10848] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:23 pg1 patroni[8921]: 2026-12-04 01:24:23,526 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:23 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:23 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:23 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:23 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:24 pg1 patroni[10849]: 2026-12-04 01:24:24.074 UTC [10849] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:24 pg1 patroni[8921]: 2026-12-04 01:24:24,075 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:24 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:24 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:24 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:24 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:24 pg1 patroni[10850]: 2026-12-04 01:24:24.537 UTC [10850] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:24 pg1 patroni[8921]: 2026-12-04 01:24:24,537 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:24 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:24 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:24 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:24 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:25 pg1 patroni[10851]: 2026-12-04 01:24:25.085 UTC [10851] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:25 pg1 patroni[8921]: 2026-12-04 01:24:25,085 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:25 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:25 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:25 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:25 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:25 pg1 patroni[10852]: 2026-12-04 01:24:25.548 UTC [10852] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:25 pg1 patroni[8921]: 2026-12-04 01:24:25,549 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:25 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:25 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:25 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:25 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:26 pg1 patroni[10853]: 2026-12-04 01:24:26.095 UTC [10853] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:26 pg1 patroni[8921]: 2026-12-04 01:24:26,096 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:26 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:26 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:26 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:26 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:26 pg1 patroni[10854]: 2026-12-04 01:24:26.559 UTC [10854] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:26 pg1 patroni[8921]: 2026-12-04 01:24:26,560 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:26 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:26 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:26 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:26 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:27 pg1 patroni[10855]: 2026-12-04 01:24:27.105 UTC [10855] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:27 pg1 patroni[8921]: 2026-12-04 01:24:27,107 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:27 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:27 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:27 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:27 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:27 pg1 patroni[10856]: 2026-12-04 01:24:27.570 UTC [10856] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:27 pg1 patroni[8921]: 2026-12-04 01:24:27,572 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:27 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:27 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:27 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:27 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:28 pg1 patroni[10857]: 2026-12-04 01:24:28.117 UTC [10857] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:28 pg1 patroni[8921]: 2026-12-04 01:24:28,118 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:28 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:28 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:28 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:28 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:28 pg1 patroni[10858]: 2026-12-04 01:24:28.582 UTC [10858] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:28 pg1 patroni[8921]: 2026-12-04 01:24:28,583 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:28 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:28 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:28 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:28 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:29 pg1 patroni[10859]: 2026-12-04 01:24:29.127 UTC [10859] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:29 pg1 patroni[8921]: 2026-12-04 01:24:29,128 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:29 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:29 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:29 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:29 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:29 pg1 patroni[8921]: 2026-12-04 01:24:29,135 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:24:29 pg1 patroni[10860]: 2026-12-04 01:24:29.593 UTC [10860] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:29 pg1 patroni[8921]: 2026-12-04 01:24:29,594 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:29 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:29 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:29 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:29 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:30 pg1 patroni[10861]: 2026-12-04 01:24:30.138 UTC [10861] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:30 pg1 patroni[8921]: 2026-12-04 01:24:30,139 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:30 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:30 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:30 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:30 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:30 pg1 patroni[10862]: 2026-12-04 01:24:30.604 UTC [10862] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:30 pg1 patroni[8921]: 2026-12-04 01:24:30,605 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:30 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:30 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:30 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:30 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:31 pg1 patroni[10863]: 2026-12-04 01:24:31.150 UTC [10863] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:31 pg1 patroni[8921]: 2026-12-04 01:24:31,151 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:31 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:31 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:31 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:31 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:31 pg1 patroni[10865]: 2026-12-04 01:24:31.615 UTC [10865] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:31 pg1 patroni[8921]: 2026-12-04 01:24:31,616 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:31 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:31 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:31 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:31 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:32 pg1 patroni[10866]: 2026-12-04 01:24:32.161 UTC [10866] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:32 pg1 patroni[8921]: 2026-12-04 01:24:32,161 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:32 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:32 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:32 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:32 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:32 pg1 patroni[10867]: 2026-12-04 01:24:32.626 UTC [10867] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:32 pg1 patroni[8921]: 2026-12-04 01:24:32,627 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:32 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:32 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:32 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:32 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:33 pg1 patroni[10868]: 2026-12-04 01:24:33.173 UTC [10868] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:33 pg1 patroni[8921]: 2026-12-04 01:24:33,174 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:33 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:33 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:33 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:33 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:33 pg1 patroni[10869]: 2026-12-04 01:24:33.637 UTC [10869] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:33 pg1 patroni[8921]: 2026-12-04 01:24:33,638 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:33 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:33 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:33 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:33 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:34 pg1 patroni[10870]: 2026-12-04 01:24:34.184 UTC [10870] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:34 pg1 patroni[8921]: 2026-12-04 01:24:34,186 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:34 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:34 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:34 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:34 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:34 pg1 patroni[10871]: 2026-12-04 01:24:34.648 UTC [10871] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:34 pg1 patroni[8921]: 2026-12-04 01:24:34,649 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:34 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:34 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:34 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:34 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:35 pg1 patroni[10872]: 2026-12-04 01:24:35.195 UTC [10872] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:35 pg1 patroni[8921]: 2026-12-04 01:24:35,196 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:35 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:35 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:35 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:35 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:35 pg1 patroni[10873]: 2026-12-04 01:24:35.659 UTC [10873] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:35 pg1 patroni[8921]: 2026-12-04 01:24:35,660 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:35 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:35 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:35 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:35 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:36 pg1 patroni[10874]: 2026-12-04 01:24:36.207 UTC [10874] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:36 pg1 patroni[8921]: 2026-12-04 01:24:36,207 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:36 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:36 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:36 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:36 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:36 pg1 patroni[10875]: 2026-12-04 01:24:36.670 UTC [10875] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:36 pg1 patroni[8921]: 2026-12-04 01:24:36,671 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:36 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:36 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:36 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:36 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:37 pg1 patroni[10876]: 2026-12-04 01:24:37.217 UTC [10876] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:37 pg1 patroni[8921]: 2026-12-04 01:24:37,218 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:37 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:37 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:37 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:37 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:37 pg1 patroni[10877]: 2026-12-04 01:24:37.681 UTC [10877] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:37 pg1 patroni[8921]: 2026-12-04 01:24:37,682 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:37 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:37 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:37 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:37 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:38 pg1 patroni[10878]: 2026-12-04 01:24:38.228 UTC [10878] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:38 pg1 patroni[8921]: 2026-12-04 01:24:38,229 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:38 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:38 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:38 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:38 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:38 pg1 patroni[10879]: 2026-12-04 01:24:38.692 UTC [10879] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:38 pg1 patroni[8921]: 2026-12-04 01:24:38,692 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:38 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:38 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:38 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:38 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:39 pg1 patroni[10880]: 2026-12-04 01:24:39.239 UTC [10880] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:39 pg1 patroni[8921]: 2026-12-04 01:24:39,241 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:39 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:39 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:39 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:39 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:39 pg1 patroni[8921]: 2026-12-04 01:24:39,590 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:24:39 pg1 patroni[10881]: 2026-12-04 01:24:39.703 UTC [10881] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:39 pg1 patroni[8921]: 2026-12-04 01:24:39,704 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:39 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:39 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:39 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:39 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:40 pg1 patroni[10882]: 2026-12-04 01:24:40.251 UTC [10882] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:40 pg1 patroni[8921]: 2026-12-04 01:24:40,251 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:40 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:40 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:40 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:40 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:40 pg1 patroni[10883]: 2026-12-04 01:24:40.714 UTC [10883] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:40 pg1 patroni[8921]: 2026-12-04 01:24:40,715 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:40 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:40 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:40 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:40 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:41 pg1 patroni[10884]: 2026-12-04 01:24:41.262 UTC [10884] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:41 pg1 patroni[8921]: 2026-12-04 01:24:41,262 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:41 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:41 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:41 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:41 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:41 pg1 patroni[10885]: 2026-12-04 01:24:41.726 UTC [10885] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:41 pg1 patroni[8921]: 2026-12-04 01:24:41,727 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:41 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:41 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:41 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:41 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:42 pg1 patroni[10886]: 2026-12-04 01:24:42.273 UTC [10886] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:42 pg1 patroni[8921]: 2026-12-04 01:24:42,274 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:42 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:42 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:42 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:42 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:42 pg1 patroni[10887]: 2026-12-04 01:24:42.738 UTC [10887] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:42 pg1 patroni[8921]: 2026-12-04 01:24:42,739 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:42 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:42 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:42 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:42 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:43 pg1 patroni[10888]: 2026-12-04 01:24:43.284 UTC [10888] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:43 pg1 patroni[8921]: 2026-12-04 01:24:43,285 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:43 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:43 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:43 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:43 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:43 pg1 patroni[10889]: 2026-12-04 01:24:43.749 UTC [10889] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:43 pg1 patroni[8921]: 2026-12-04 01:24:43,750 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:43 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:43 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:43 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:43 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:44 pg1 patroni[10890]: 2026-12-04 01:24:44.294 UTC [10890] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:44 pg1 patroni[8921]: 2026-12-04 01:24:44,295 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:44 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:44 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:44 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:44 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:44 pg1 patroni[10891]: 2026-12-04 01:24:44.761 UTC [10891] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:44 pg1 patroni[8921]: 2026-12-04 01:24:44,762 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:44 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:44 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:44 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:44 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:45 pg1 patroni[10892]: 2026-12-04 01:24:45.305 UTC [10892] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:45 pg1 patroni[8921]: 2026-12-04 01:24:45,305 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:45 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:45 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:45 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:45 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:45 pg1 patroni[10893]: 2026-12-04 01:24:45.773 UTC [10893] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:45 pg1 patroni[8921]: 2026-12-04 01:24:45,774 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:45 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:45 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:45 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:45 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:46 pg1 patroni[10894]: 2026-12-04 01:24:46.315 UTC [10894] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:46 pg1 patroni[8921]: 2026-12-04 01:24:46,316 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:46 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:46 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:46 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:46 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:46 pg1 patroni[10895]: 2026-12-04 01:24:46.784 UTC [10895] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:46 pg1 patroni[8921]: 2026-12-04 01:24:46,785 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:46 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:46 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:46 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:46 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:47 pg1 patroni[10896]: 2026-12-04 01:24:47.326 UTC [10896] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:47 pg1 patroni[8921]: 2026-12-04 01:24:47,328 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:47 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:47 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:47 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:47 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:47 pg1 patroni[10897]: 2026-12-04 01:24:47.795 UTC [10897] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:47 pg1 patroni[8921]: 2026-12-04 01:24:47,796 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:47 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:47 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:47 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:47 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:48 pg1 patroni[10898]: 2026-12-04 01:24:48.338 UTC [10898] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:48 pg1 patroni[8921]: 2026-12-04 01:24:48,338 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:48 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:48 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:48 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:48 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:48 pg1 patroni[10899]: 2026-12-04 01:24:48.806 UTC [10899] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:48 pg1 patroni[8921]: 2026-12-04 01:24:48,807 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:48 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:48 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:48 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:48 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:49 pg1 patroni[10900]: 2026-12-04 01:24:49.348 UTC [10900] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:49 pg1 patroni[8921]: 2026-12-04 01:24:49,349 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:49 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:49 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:49 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:49 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:49 pg1 patroni[8921]: 2026-12-04 01:24:49,590 INFO: no action. I am (pg1), a secondary, and following a leader (pg3)
+Dec 04 01:24:49 pg1 patroni[10901]: 2026-12-04 01:24:49.817 UTC [10901] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:49 pg1 patroni[8921]: 2026-12-04 01:24:49,817 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:49 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:49 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:49 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:49 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:50 pg1 patroni[10902]: 2026-12-04 01:24:50.360 UTC [10902] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:50 pg1 patroni[8921]: 2026-12-04 01:24:50,360 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:50 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:50 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:50 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:50 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:50 pg1 patroni[10903]: 2026-12-04 01:24:50.826 UTC [10903] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:50 pg1 patroni[8921]: 2026-12-04 01:24:50,827 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:50 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:50 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:50 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:50 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:51 pg1 patroni[10904]: 2026-12-04 01:24:51.370 UTC [10904] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:51 pg1 patroni[8921]: 2026-12-04 01:24:51,371 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:51 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:51 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:51 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:51 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:51 pg1 patroni[10905]: 2026-12-04 01:24:51.837 UTC [10905] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:51 pg1 patroni[8921]: 2026-12-04 01:24:51,838 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:51 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:51 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:51 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:51 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:52 pg1 patroni[10907]: 2026-12-04 01:24:52.382 UTC [10907] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:52 pg1 patroni[8921]: 2026-12-04 01:24:52,382 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:52 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:52 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:52 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:52 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:52 pg1 patroni[10909]: 2026-12-04 01:24:52.849 UTC [10909] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:52 pg1 patroni[8921]: 2026-12-04 01:24:52,851 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:52 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:52 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:52 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:52 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:53 pg1 patroni[10942]: 2026-12-04 01:24:53.394 UTC [10942] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:53 pg1 patroni[8921]: 2026-12-04 01:24:53,395 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:53 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:53 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:53 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:53 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:53 pg1 patroni[10982]: 2026-12-04 01:24:53.861 UTC [10982] FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
+Dec 04 01:24:53 pg1 patroni[8921]: 2026-12-04 01:24:53,862 ERROR: Can not fetch local timeline and lsn from replication connection
+Dec 04 01:24:53 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1119, in get_replica_timeline
+Dec 04 01:24:53 pg1 patroni[8921]:     with self.get_replication_connection_cursor(**self.config.local_replication_address) as cur:
+Dec 04 01:24:53 pg1 patroni[8921]:   File "/usr/lib/python3/dist-packages/patroni/postgresql/__init__.py", line 1114, in get_replication_connection_cursor
+Dec 04 01:24:53 pg1 patroni[8921]: psycopg2.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  no pg_hba.conf entry for replication connection from host "127.0.0.1", user "replicator", SSL encryption
++ Cluster: logiandes-pg (7715235022679427610) ---+-------------+-----+------------+-----+
+| Member | Host       | Role    | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------------+---------+-----------+----+-------------+-----+------------+-----+
+| pg1    | 10.0.21.11 | Replica | streaming |  2 |  0/13000110 |   0 | 0/13000110 |   0 |
+| pg2    | 10.0.22.12 | Replica | streaming |  2 |  0/13000110 |   0 | 0/13000110 |   0 |
+| pg3    | 10.0.21.13 | Leader  | running   |  2 |             |     |            |     |
++--------+------------+---------+-----------+----+-------------+-----+------------+-----+

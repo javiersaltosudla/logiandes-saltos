@@ -1,0 +1,19 @@
+stanza: logiandes
+    status: ok
+    cipher: aes-256-cbc
+
+    db (current)
+        wal archive min/max (16): 000000010000000000000001/00000001000000000000000D
+
+        full backup: 20261204-003838F
+            timestamp start/stop: 2026-12-04 00:38:38+00 / 2026-12-04 00:38:57+00
+            wal start/stop: 00000001000000000000000B / 00000001000000000000000B
+            database size: 31.7MB, database backup size: 31.7MB
+            repo1: backup set size: 4.4MB, backup size: 4.4MB
+
+        diff backup: 20261204-003838F_20261204-004017D
+            timestamp start/stop: 2026-12-04 00:40:17+00 / 2026-12-04 00:40:19+00
+            wal start/stop: 00000001000000000000000D / 00000001000000000000000D
+            database size: 31.7MB, database backup size: 8.3KB
+            repo1: backup set size: 4.4MB, backup size: 464B
+            backup reference total: 1 full

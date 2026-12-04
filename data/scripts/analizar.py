@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Calcula RTO, RPO y latencias de un experimento de conmutacion (Tarea 3).
 
-- RTO medido: tiempo entre la caida (T0) y la primera escritura confirmada despues de T0,
+- RTO medido: tiempo entre la caida (T0) y la primera escritura iniciada y confirmada despues de T0,
   que necesariamente la acepto el nuevo primario.
 - RPO medido: identificadores confirmados al cliente (ACK) que NO existen en el nuevo primario.
   Tambien se expresa en segundos: T0 menos la hora del ACK perdido mas antiguo.
@@ -51,7 +51,7 @@ def main():
             errores = [float(r["epoch"]) for r in csv.DictReader(f)]
 
     antes = [x for x in acks if x[0] < a.t0]
-    despues = [x for x in acks if x[0] >= a.t0]
+    despues = [x for x in acks if x[0] - x[2] / 1000.0 >= a.t0]
     if not despues:
         raise SystemExit("No hay escrituras confirmadas despues de T0: el nuevo primario aun no acepta escrituras.")
 

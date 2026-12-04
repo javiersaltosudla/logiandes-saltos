@@ -1,0 +1,10 @@
+2026-12-04 00:40:51.989 P00   INFO: verify command begin 2.60.1: --exec-id=8184-cc0b6b1e --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --process-max=2 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/logiandes/dev --repo1-s3-bucket=logiandes-pgbackrest-412086044927 --repo1-s3-endpoint=s3.us-east-1.amazonaws.com --repo1-s3-key-type=auto --repo1-s3-region=us-east-1 --repo1-type=s3 --stanza=logiandes --verbose
+2026-12-04 00:41:10.438 P00   INFO: stanza: logiandes
+                                    status: ok
+                                      archiveId: 16-1, total WAL checked: 13, total valid WAL: 13
+                                        missing: 0, checksum invalid: 0, size invalid: 0, other: 0
+                                      backup: 20261204-003838F, status: valid, total files checked: 1280, total valid files: 1280
+                                        missing: 0, checksum invalid: 0, size invalid: 0, other: 0
+                                      backup: 20261204-003838F_20261204-004017D, status: valid, total files checked: 1280, total valid files: 1280
+                                        missing: 0, checksum invalid: 0, size invalid: 0, other: 0
+2026-12-04 00:41:10.438 P00   INFO: verify command end: completed successfully (18452ms)

@@ -1,0 +1,11 @@
+Experimento ............................... sync-2 (sincrono)
+T0, caida del primario .................... 2026-12-04T02:12:10.017+00:00
+Ultimo ACK antes de T0 .................... 2026-12-04T02:12:10.009+00:00
+Primer ACK del nuevo primario ............. 2026-12-04T02:12:33.467+00:00
+RTO medido ................................ 23.45 s
+ACK totales / identificadores perdidos .... 2940 / 0
+RPO medido ................................ 0 escrituras confirmadas perdidas (0.00 s)
+Identificadores perdidos .................. []
+Errores del cliente durante la ventana .... 103
+Latencia de escritura antes de T0 (n=1590) . p50=3.36 ms  p95=4.46 ms  p99=22.36 ms
+Nuevo primario (IP del nodo) ............... 10.0.21.11/32 (nodo que respondio)

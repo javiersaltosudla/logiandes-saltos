@@ -1,0 +1,20 @@
+--- Control 1: cantidad, suma y huella de la tabla pedidos
+ pedidos | suma_total  |              huella              
+---------+-------------+----------------------------------
+   20000 | 10097240.00 | 4541a4383145917a432af441d6e6adf2
+
+--- Control 2: pedidos por estado
+  estado   | pedidos 
+-----------+---------
+ CREADO    |    5000
+ DEVUELTO  |    5000
+ ENTREGADO |    5000
+ EN_RUTA   |    5000
+
+--- Control 3: ultima escritura del generador de carga
+ experimento | ultimo_id |       ultima_escritura        
+-------------+-----------+-------------------------------
+ pitr        |      2438 | 2026-12-04 02:48:27.989741+00
+ sync-3      |      2833 | 2026-12-04 02:21:11.479772+00
+ sync-2      |      2941 | 2026-12-04 02:13:40.954033+00
+

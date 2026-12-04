@@ -20,3 +20,10 @@ crash.*.log
 .DS_Store
 Thumbs.db
 *:Zone.Identifier
+
+# --- Tarea 3: certificados TLS de laboratorio y secretos de la capa de datos ---
+data/tls/
+*.csr
+*.srl
+data/secretos.env
+__pycache__/

@@ -1,0 +1,2996 @@
+module.compute.data.aws_ami.ubuntu: Reading...
+module.compute.data.aws_ami.ubuntu: Read complete after 1s [id=ami-09b36b21bdba133c7]
+
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+OpenTofu will perform the following actions:
+
+  # module.compute.aws_instance.app["app-1"] will be created
+  + resource "aws_instance" "app" {
+      + ami                                  = "ami-09b36b21bdba133c7"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = false
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "logiandes-dev-app-1"
+          + "Role" = "app"
+          + "Zone" = "us-east-1a"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-app-1"
+          + "Project"     = "LogiAndes"
+          + "Role"        = "app"
+          + "Zone"        = "us-east-1a"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #cloud-config
+            # Plantilla procesada con templatefile() desde el modulo compute.
+            # Variables: is_app, node_name, app_port, ssh_public_key.
+            
+            # Unico usuario con acceso: deploy, solo con llave publica.
+            users:
+              - name: deploy
+                shell: /bin/bash
+                groups: [sudo]
+                sudo: "ALL=(ALL) NOPASSWD:ALL"
+                lock_passwd: true
+                ssh_authorized_keys:
+                  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKUX0Qih/kx9FxyPSrJx4tbRXMakC15y8ZkWbmh4+n5g javier-logiandes
+            
+            disable_root: true
+            ssh_pwauth: false
+            package_update: false
+            package_upgrade: false
+            
+            write_files:
+              # Endurecimiento de SSH. El nombre 00- hace que se lea primero:
+              # en sshd vale el primer valor que se encuentra para cada opcion.
+              - path: /etc/ssh/sshd_config.d/00-logiandes.conf
+                permissions: "0644"
+                content: |
+                  PasswordAuthentication no
+                  KbdInteractiveAuthentication no
+                  PermitRootLogin no
+                  PubkeyAuthentication yes
+                  AllowUsers deploy
+              # Servicio HTTP de prueba: /healthz para el balanceador y / identifica al nodo.
+              - path: /opt/logiandes/server.py
+                permissions: "0755"
+                content: |
+                  from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+            
+                  NODE = "nodo-app-1-us-east-1a"
+                  PORT = 8080
+            
+            
+                  class Handler(BaseHTTPRequestHandler):
+                      def do_GET(self):
+                          if self.path == "/healthz":
+                              body = b"ok\n"
+                          else:
+                              body = ("LogiAndes - atendido por %s\n" % NODE).encode()
+                          self.send_response(200)
+                          self.send_header("Content-Type", "text/plain; charset=utf-8")
+                          self.send_header("X-Node", NODE)
+                          self.send_header("Content-Length", str(len(body)))
+                          self.end_headers()
+                          self.wfile.write(body)
+            
+                      def log_message(self, fmt, *args):
+                          pass
+            
+            
+                  ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
+              - path: /etc/systemd/system/logiandes-app.service
+                permissions: "0644"
+                content: |
+                  [Unit]
+                  Description=LogiAndes - servicio HTTP de prueba
+                  After=network-online.target
+                  Wants=network-online.target
+            
+                  [Service]
+                  ExecStart=/usr/bin/python3 /opt/logiandes/server.py
+                  Restart=always
+                  DynamicUser=yes
+            
+                  [Install]
+                  WantedBy=multi-user.target
+            
+            runcmd:
+              - systemctl restart ssh
+              - systemctl daemon-reload
+              - systemctl enable --now logiandes-app.service
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.compute.aws_instance.app["app-2"] will be created
+  + resource "aws_instance" "app" {
+      + ami                                  = "ami-09b36b21bdba133c7"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = false
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "logiandes-dev-app-2"
+          + "Role" = "app"
+          + "Zone" = "us-east-1b"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-app-2"
+          + "Project"     = "LogiAndes"
+          + "Role"        = "app"
+          + "Zone"        = "us-east-1b"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #cloud-config
+            # Plantilla procesada con templatefile() desde el modulo compute.
+            # Variables: is_app, node_name, app_port, ssh_public_key.
+            
+            # Unico usuario con acceso: deploy, solo con llave publica.
+            users:
+              - name: deploy
+                shell: /bin/bash
+                groups: [sudo]
+                sudo: "ALL=(ALL) NOPASSWD:ALL"
+                lock_passwd: true
+                ssh_authorized_keys:
+                  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKUX0Qih/kx9FxyPSrJx4tbRXMakC15y8ZkWbmh4+n5g javier-logiandes
+            
+            disable_root: true
+            ssh_pwauth: false
+            package_update: false
+            package_upgrade: false
+            
+            write_files:
+              # Endurecimiento de SSH. El nombre 00- hace que se lea primero:
+              # en sshd vale el primer valor que se encuentra para cada opcion.
+              - path: /etc/ssh/sshd_config.d/00-logiandes.conf
+                permissions: "0644"
+                content: |
+                  PasswordAuthentication no
+                  KbdInteractiveAuthentication no
+                  PermitRootLogin no
+                  PubkeyAuthentication yes
+                  AllowUsers deploy
+              # Servicio HTTP de prueba: /healthz para el balanceador y / identifica al nodo.
+              - path: /opt/logiandes/server.py
+                permissions: "0755"
+                content: |
+                  from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+            
+                  NODE = "nodo-app-2-us-east-1b"
+                  PORT = 8080
+            
+            
+                  class Handler(BaseHTTPRequestHandler):
+                      def do_GET(self):
+                          if self.path == "/healthz":
+                              body = b"ok\n"
+                          else:
+                              body = ("LogiAndes - atendido por %s\n" % NODE).encode()
+                          self.send_response(200)
+                          self.send_header("Content-Type", "text/plain; charset=utf-8")
+                          self.send_header("X-Node", NODE)
+                          self.send_header("Content-Length", str(len(body)))
+                          self.end_headers()
+                          self.wfile.write(body)
+            
+                      def log_message(self, fmt, *args):
+                          pass
+            
+            
+                  ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
+              - path: /etc/systemd/system/logiandes-app.service
+                permissions: "0644"
+                content: |
+                  [Unit]
+                  Description=LogiAndes - servicio HTTP de prueba
+                  After=network-online.target
+                  Wants=network-online.target
+            
+                  [Service]
+                  ExecStart=/usr/bin/python3 /opt/logiandes/server.py
+                  Restart=always
+                  DynamicUser=yes
+            
+                  [Install]
+                  WantedBy=multi-user.target
+            
+            runcmd:
+              - systemctl restart ssh
+              - systemctl daemon-reload
+              - systemctl enable --now logiandes-app.service
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.compute.aws_instance.bastion will be created
+  + resource "aws_instance" "bastion" {
+      + ami                                  = "ami-09b36b21bdba133c7"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "logiandes-dev-bastion"
+          + "Role" = "bastion"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-bastion"
+          + "Project"     = "LogiAndes"
+          + "Role"        = "bastion"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #cloud-config
+            # Plantilla procesada con templatefile() desde el modulo compute.
+            # Variables: is_app, node_name, app_port, ssh_public_key.
+            
+            # Unico usuario con acceso: deploy, solo con llave publica.
+            users:
+              - name: deploy
+                shell: /bin/bash
+                groups: [sudo]
+                sudo: "ALL=(ALL) NOPASSWD:ALL"
+                lock_passwd: true
+                ssh_authorized_keys:
+                  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKUX0Qih/kx9FxyPSrJx4tbRXMakC15y8ZkWbmh4+n5g javier-logiandes
+            
+            disable_root: true
+            ssh_pwauth: false
+            package_update: false
+            package_upgrade: false
+            
+            write_files:
+              # Endurecimiento de SSH. El nombre 00- hace que se lea primero:
+              # en sshd vale el primer valor que se encuentra para cada opcion.
+              - path: /etc/ssh/sshd_config.d/00-logiandes.conf
+                permissions: "0644"
+                content: |
+                  PasswordAuthentication no
+                  KbdInteractiveAuthentication no
+                  PermitRootLogin no
+                  PubkeyAuthentication yes
+                  AllowUsers deploy
+            
+            runcmd:
+              - systemctl restart ssh
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.compute.aws_lb.this will be created
+  + resource "aws_lb" "this" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = true
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_prefix_for_ipv6_source_nat                            = (known after apply)
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = false
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "logiandes-dev-alb"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + region                                                       = "us-east-1"
+      + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
+      + security_groups                                              = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags                                                         = {
+          + "Name" = "logiandes-dev-alb"
+        }
+      + tags_all                                                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-alb"
+          + "Project"     = "LogiAndes"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + subnet_mapping (known after apply)
+    }
+
+  # module.compute.aws_lb_listener.http will be created
+  + resource "aws_lb_listener" "http" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + region                                                                = "us-east-1"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags_all                                                              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # module.compute.aws_lb_target_group.app will be created
+  + resource "aws_lb_target_group" "app" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "10"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "logiandes-dev-tg"
+      + name_prefix                        = (known after apply)
+      + port                               = 8080
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + region                             = "us-east-1"
+      + slow_start                         = 0
+      + tags                               = {
+          + "Name" = "logiandes-dev-tg"
+        }
+      + tags_all                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-tg"
+          + "Project"     = "LogiAndes"
+        }
+      + target_type                        = "instance"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 5
+          + matcher             = "200"
+          + path                = "/healthz"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 2
+          + unhealthy_threshold = 2
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # module.compute.aws_lb_target_group_attachment.app["app-1"] will be created
+  + resource "aws_lb_target_group_attachment" "app" {
+      + id               = (known after apply)
+      + port             = 8080
+      + region           = "us-east-1"
+      + target_group_arn = (known after apply)
+      + target_id        = (known after apply)
+    }
+
+  # module.compute.aws_lb_target_group_attachment.app["app-2"] will be created
+  + resource "aws_lb_target_group_attachment" "app" {
+      + id               = (known after apply)
+      + port             = 8080
+      + region           = "us-east-1"
+      + target_group_arn = (known after apply)
+      + target_id        = (known after apply)
+    }
+
+  # module.database.data.aws_ami.ubuntu will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_ami" "ubuntu" {
+      + architecture          = (known after apply)
+      + arn                   = (known after apply)
+      + block_device_mappings = (known after apply)
+      + boot_mode             = (known after apply)
+      + creation_date         = (known after apply)
+      + deprecation_time      = (known after apply)
+      + description           = (known after apply)
+      + ena_support           = (known after apply)
+      + hypervisor            = (known after apply)
+      + id                    = (known after apply)
+      + image_id              = (known after apply)
+      + image_location        = (known after apply)
+      + image_owner_alias     = (known after apply)
+      + image_type            = (known after apply)
+      + imds_support          = (known after apply)
+      + kernel_id             = (known after apply)
+      + last_launched_time    = (known after apply)
+      + most_recent           = true
+      + name                  = (known after apply)
+      + owner_id              = (known after apply)
+      + owners                = [
+          + "099720109477",
+        ]
+      + platform              = (known after apply)
+      + platform_details      = (known after apply)
+      + product_codes         = (known after apply)
+      + public                = (known after apply)
+      + ramdisk_id            = (known after apply)
+      + region                = (known after apply)
+      + root_device_name      = (known after apply)
+      + root_device_type      = (known after apply)
+      + root_snapshot_id      = (known after apply)
+      + sriov_net_support     = (known after apply)
+      + state                 = (known after apply)
+      + state_reason          = (known after apply)
+      + tags                  = (known after apply)
+      + tpm_support           = (known after apply)
+      + usage_operation       = (known after apply)
+      + virtualization_type   = (known after apply)
+
+      + filter {
+          + name   = "name"
+          + values = [
+              + "ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*",
+            ]
+        }
+      + filter {
+          + name   = "virtualization-type"
+          + values = [
+              + "hvm",
+            ]
+        }
+    }
+
+  # module.database.aws_iam_instance_profile.pgbackrest will be created
+  + resource "aws_iam_instance_profile" "pgbackrest" {
+      + arn         = (known after apply)
+      + create_date = (known after apply)
+      + id          = (known after apply)
+      + name        = "logiandes-dev-pgbackrest"
+      + name_prefix = (known after apply)
+      + path        = "/"
+      + role        = "logiandes-dev-pgbackrest"
+      + tags_all    = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + unique_id   = (known after apply)
+    }
+
+  # module.database.aws_iam_instance_profile.pgrestore will be created
+  + resource "aws_iam_instance_profile" "pgrestore" {
+      + arn         = (known after apply)
+      + create_date = (known after apply)
+      + id          = (known after apply)
+      + name        = "logiandes-dev-pgrestore"
+      + name_prefix = (known after apply)
+      + path        = "/"
+      + role        = "logiandes-dev-pgrestore"
+      + tags_all    = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + unique_id   = (known after apply)
+    }
+
+  # module.database.aws_iam_role.pgbackrest will be created
+  + resource "aws_iam_role" "pgbackrest" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "logiandes-dev-pgbackrest"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.database.aws_iam_role.pgrestore will be created
+  + resource "aws_iam_role" "pgrestore" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "logiandes-dev-pgrestore"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.database.aws_iam_role_policy.pgbackrest will be created
+  + resource "aws_iam_role_policy" "pgbackrest" {
+      + id          = (known after apply)
+      + name        = "acceso-repositorio-pgbackrest"
+      + name_prefix = (known after apply)
+      + policy      = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = [
+                          + "s3:ListBucket",
+                          + "s3:GetBucketLocation",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:s3:::logiandes-pgbackrest-412086044927"
+                      + Sid      = "ListarBucket"
+                    },
+                  + {
+                      + Action   = [
+                          + "s3:GetObject",
+                          + "s3:PutObject",
+                          + "s3:DeleteObject",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:s3:::logiandes-pgbackrest-412086044927/*"
+                      + Sid      = "ObjetosDelRepositorio"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + role        = (known after apply)
+    }
+
+  # module.database.aws_iam_role_policy.pgrestore will be created
+  + resource "aws_iam_role_policy" "pgrestore" {
+      + id          = (known after apply)
+      + name        = "lectura-repositorio-pgbackrest"
+      + name_prefix = (known after apply)
+      + policy      = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = [
+                          + "s3:ListBucket",
+                          + "s3:GetBucketLocation",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:s3:::logiandes-pgbackrest-412086044927"
+                      + Sid      = "ListarBucket"
+                    },
+                  + {
+                      + Action   = [
+                          + "s3:GetObject",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:s3:::logiandes-pgbackrest-412086044927/*"
+                      + Sid      = "LeerObjetosDelRepositorio"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + role        = (known after apply)
+    }
+
+  # module.database.aws_instance.pg["pg1"] will be created
+  + resource "aws_instance" "pg" {
+      + ami                                  = (known after apply)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "logiandes-dev-pgbackrest"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.small"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.0.21.11"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "logiandes-dev-pg1"
+          + "Role" = "postgresql"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-pg1"
+          + "Project"     = "LogiAndes"
+          + "Role"        = "postgresql"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = (sensitive value)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 20
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.database.aws_instance.pg["pg2"] will be created
+  + resource "aws_instance" "pg" {
+      + ami                                  = (known after apply)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "logiandes-dev-pgbackrest"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.small"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.0.22.12"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "logiandes-dev-pg2"
+          + "Role" = "postgresql"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-pg2"
+          + "Project"     = "LogiAndes"
+          + "Role"        = "postgresql"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = (sensitive value)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 20
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.database.aws_instance.pg["pg3"] will be created
+  + resource "aws_instance" "pg" {
+      + ami                                  = (known after apply)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "logiandes-dev-pgbackrest"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.small"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.0.21.13"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "logiandes-dev-pg3"
+          + "Role" = "postgresql"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-pg3"
+          + "Project"     = "LogiAndes"
+          + "Role"        = "postgresql"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = (sensitive value)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 20
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.database.aws_instance.proxy will be created
+  + resource "aws_instance" "proxy" {
+      + ami                                  = (known after apply)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.0.21.10"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "logiandes-dev-pgproxy"
+          + "Role" = "haproxy"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-pgproxy"
+          + "Project"     = "LogiAndes"
+          + "Role"        = "haproxy"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = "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"
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.database.aws_security_group.pg will be created
+  + resource "aws_security_group" "pg" {
+      + arn                    = (known after apply)
+      + description            = "Nodos PostgreSQL Patroni etcd"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "logiandes-dev-pg-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "logiandes-dev-pg-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-pg-sg"
+          + "Project"     = "LogiAndes"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.database.aws_security_group.restore will be created
+  + resource "aws_security_group" "restore" {
+      + arn                    = (known after apply)
+      + description            = "Nodo aislado de restauracion PITR - solo SSH desde el bastion"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "logiandes-dev-pgrestore-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "logiandes-dev-pgrestore-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-pgrestore-sg"
+          + "Project"     = "LogiAndes"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.app_to_proxy_ro will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_to_proxy_ro" {
+      + arn                          = (known after apply)
+      + description                  = "PostgreSQL solo lectura hacia el HAProxy"
+      + from_port                    = 5433
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 5433
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.app_web["http"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_web" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Salida web puerto 80 para paquetes"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 80
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.app_web["https"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_web" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Salida web puerto 443 para paquetes"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 443
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.bastion_to_data["pg"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "bastion_to_data" {
+      + arn                          = (known after apply)
+      + description                  = "SSH hacia pg"
+      + from_port                    = 22
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 22
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.bastion_to_data["proxy"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "bastion_to_data" {
+      + arn                          = (known after apply)
+      + description                  = "SSH hacia proxy"
+      + from_port                    = 22
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 22
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.bastion_to_data["restore"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "bastion_to_data" {
+      + arn                          = (known after apply)
+      + description                  = "SSH hacia restore"
+      + from_port                    = 22
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 22
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.data_web["pg-http"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "data_web" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Salida web puerto 80 para paquetes y S3"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 80
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.data_web["pg-https"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "data_web" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Salida web puerto 443 para paquetes y S3"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 443
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.data_web["proxy-http"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "data_web" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Salida web puerto 80 para paquetes y S3"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 80
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.data_web["proxy-https"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "data_web" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Salida web puerto 443 para paquetes y S3"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 443
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.data_web["restore-http"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "data_web" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Salida web puerto 80 para paquetes y S3"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 80
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.data_web["restore-https"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "data_web" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Salida web puerto 443 para paquetes y S3"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 443
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.pg_internal["etcd"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "pg_internal" {
+      + arn                          = (known after apply)
+      + description                  = "etcd cliente y pares entre nodos"
+      + from_port                    = 2379
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 2380
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.pg_internal["patroni"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "pg_internal" {
+      + arn                          = (known after apply)
+      + description                  = "API REST de Patroni entre nodos"
+      + from_port                    = 8008
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 8008
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.pg_internal["postgres"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "pg_internal" {
+      + arn                          = (known after apply)
+      + description                  = "PostgreSQL replicacion y pg_rewind entre nodos"
+      + from_port                    = 5432
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 5432
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.proxy_to_pg["patroni"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "proxy_to_pg" {
+      + arn                          = (known after apply)
+      + description                  = "HAProxy hacia los nodos puerto 8008"
+      + from_port                    = 8008
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 8008
+    }
+
+  # module.database.aws_vpc_security_group_egress_rule.proxy_to_pg["postgres"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "proxy_to_pg" {
+      + arn                          = (known after apply)
+      + description                  = "HAProxy hacia los nodos puerto 5432"
+      + from_port                    = 5432
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 5432
+    }
+
+  # module.database.aws_vpc_security_group_ingress_rule.data_from_bastion["pg"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "data_from_bastion" {
+      + arn                          = (known after apply)
+      + description                  = "SSH desde el bastion"
+      + from_port                    = 22
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 22
+    }
+
+  # module.database.aws_vpc_security_group_ingress_rule.data_from_bastion["proxy"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "data_from_bastion" {
+      + arn                          = (known after apply)
+      + description                  = "SSH desde el bastion"
+      + from_port                    = 22
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 22
+    }
+
+  # module.database.aws_vpc_security_group_ingress_rule.data_from_bastion["restore"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "data_from_bastion" {
+      + arn                          = (known after apply)
+      + description                  = "SSH desde el bastion"
+      + from_port                    = 22
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 22
+    }
+
+  # module.database.aws_vpc_security_group_ingress_rule.pg_from_proxy["patroni"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "pg_from_proxy" {
+      + arn                          = (known after apply)
+      + description                  = "Desde el HAProxy puerto 8008"
+      + from_port                    = 8008
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 8008
+    }
+
+  # module.database.aws_vpc_security_group_ingress_rule.pg_from_proxy["postgres"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "pg_from_proxy" {
+      + arn                          = (known after apply)
+      + description                  = "Desde el HAProxy puerto 5432"
+      + from_port                    = 5432
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 5432
+    }
+
+  # module.database.aws_vpc_security_group_ingress_rule.pg_internal["etcd"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "pg_internal" {
+      + arn                          = (known after apply)
+      + description                  = "etcd cliente y pares entre nodos"
+      + from_port                    = 2379
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 2380
+    }
+
+  # module.database.aws_vpc_security_group_ingress_rule.pg_internal["patroni"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "pg_internal" {
+      + arn                          = (known after apply)
+      + description                  = "API REST de Patroni entre nodos"
+      + from_port                    = 8008
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 8008
+    }
+
+  # module.database.aws_vpc_security_group_ingress_rule.pg_internal["postgres"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "pg_internal" {
+      + arn                          = (known after apply)
+      + description                  = "PostgreSQL replicacion y pg_rewind entre nodos"
+      + from_port                    = 5432
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 5432
+    }
+
+  # module.database.aws_vpc_security_group_ingress_rule.proxy_ro_from_app["10.0.11.0/24"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "proxy_ro_from_app" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.0.11.0/24"
+      + description            = "PostgreSQL solo lectura desde la subred de aplicacion 10.0.11.0/24"
+      + from_port              = 5433
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 5433
+    }
+
+  # module.database.aws_vpc_security_group_ingress_rule.proxy_ro_from_app["10.0.12.0/24"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "proxy_ro_from_app" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.0.12.0/24"
+      + description            = "PostgreSQL solo lectura desde la subred de aplicacion 10.0.12.0/24"
+      + from_port              = 5433
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 5433
+    }
+
+  # module.network.aws_default_security_group.default will be created
+  + resource "aws_default_security_group" "default" {
+      + arn                    = (known after apply)
+      + description            = (known after apply)
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "logiandes-dev-default-sg-sin-reglas"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-default-sg-sin-reglas"
+          + "Project"     = "LogiAndes"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.network.aws_eip.nat[0] will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "us-east-1"
+      + tags                 = {
+          + "Name" = "logiandes-dev-nat-eip"
+        }
+      + tags_all             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-nat-eip"
+          + "Project"     = "LogiAndes"
+        }
+    }
+
+  # module.network.aws_internet_gateway.this will be created
+  + resource "aws_internet_gateway" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "us-east-1"
+      + tags     = {
+          + "Name" = "logiandes-dev-igw"
+        }
+      + tags_all = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-igw"
+          + "Project"     = "LogiAndes"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # module.network.aws_nat_gateway.this[0] will be created
+  + resource "aws_nat_gateway" "this" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + auto_provision_zones               = (known after apply)
+      + auto_scaling_ips                   = (known after apply)
+      + availability_mode                  = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + region                             = "us-east-1"
+      + regional_nat_gateway_address       = (known after apply)
+      + regional_nat_gateway_auto_mode     = (known after apply)
+      + route_table_id                     = (known after apply)
+      + secondary_allocation_ids           = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "Name" = "logiandes-dev-nat"
+        }
+      + tags_all                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-nat"
+          + "Project"     = "LogiAndes"
+        }
+      + vpc_id                             = (known after apply)
+    }
+
+  # module.network.aws_route.private_nat[0] will be created
+  + resource "aws_route" "private_nat" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + id                     = (known after apply)
+      + igw_firewall           = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + nat_gateway_id         = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-east-1"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+    }
+
+  # module.network.aws_route_table.private will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "logiandes-dev-rt-private"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-rt-private"
+          + "Project"     = "LogiAndes"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.network.aws_route_table.public will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = [
+          + {
+              + carrier_gateway_id         = ""
+              + cidr_block                 = "0.0.0.0/0"
+              + core_network_arn           = ""
+              + destination_prefix_list_id = ""
+              + egress_only_gateway_id     = ""
+              + gateway_id                 = (known after apply)
+              + ipv6_cidr_block            = ""
+              + local_gateway_id           = ""
+              + nat_gateway_id             = ""
+              + network_interface_id       = ""
+              + odb_network_arn            = ""
+              + transit_gateway_id         = ""
+              + vpc_endpoint_id            = ""
+              + vpc_peering_connection_id  = ""
+            },
+        ]
+      + tags             = {
+          + "Name" = "logiandes-dev-rt-public"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-rt-public"
+          + "Project"     = "LogiAndes"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.app["us-east-1a"] will be created
+  + resource "aws_route_table_association" "app" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.app["us-east-1b"] will be created
+  + resource "aws_route_table_association" "app" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.data["us-east-1a"] will be created
+  + resource "aws_route_table_association" "data" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.data["us-east-1b"] will be created
+  + resource "aws_route_table_association" "data" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.public["us-east-1a"] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.public["us-east-1b"] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_security_group.app will be created
+  + resource "aws_security_group" "app" {
+      + arn                    = (known after apply)
+      + description            = "Nodos de aplicacion - trafico desde el balanceador y SSH desde el bastion"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "logiandes-dev-app-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "logiandes-dev-app-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-app-sg"
+          + "Project"     = "LogiAndes"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.network.aws_security_group.bastion will be created
+  + resource "aws_security_group" "bastion" {
+      + arn                    = (known after apply)
+      + description            = "Bastion - SSH solo desde la IP del administrador"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "logiandes-dev-bastion-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "logiandes-dev-bastion-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-bastion-sg"
+          + "Project"     = "LogiAndes"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.network.aws_security_group.data will be created
+  + resource "aws_security_group" "data" {
+      + arn                    = (known after apply)
+      + description            = "Subred de datos - PostgreSQL desde la capa de aplicacion (Tarea 3)"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "logiandes-dev-data-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "logiandes-dev-data-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-data-sg"
+          + "Project"     = "LogiAndes"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.network.aws_security_group.lb will be created
+  + resource "aws_security_group" "lb" {
+      + arn                    = (known after apply)
+      + description            = "Balanceador - HTTP desde Internet"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "logiandes-dev-lb-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "logiandes-dev-lb-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-lb-sg"
+          + "Project"     = "LogiAndes"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.network.aws_subnet.app["us-east-1a"] will be created
+  + resource "aws_subnet" "app" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.11.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "logiandes-dev-app-us-east-1a"
+          + "Tier" = "app"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-app-us-east-1a"
+          + "Project"     = "LogiAndes"
+          + "Tier"        = "app"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.app["us-east-1b"] will be created
+  + resource "aws_subnet" "app" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.12.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "logiandes-dev-app-us-east-1b"
+          + "Tier" = "app"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-app-us-east-1b"
+          + "Project"     = "LogiAndes"
+          + "Tier"        = "app"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.data["us-east-1a"] will be created
+  + resource "aws_subnet" "data" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.21.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "logiandes-dev-data-us-east-1a"
+          + "Tier" = "data"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-data-us-east-1a"
+          + "Project"     = "LogiAndes"
+          + "Tier"        = "data"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.data["us-east-1b"] will be created
+  + resource "aws_subnet" "data" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.22.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "logiandes-dev-data-us-east-1b"
+          + "Tier" = "data"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-data-us-east-1b"
+          + "Project"     = "LogiAndes"
+          + "Tier"        = "data"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.public["us-east-1a"] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "logiandes-dev-public-us-east-1a"
+          + "Tier" = "public"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-public-us-east-1a"
+          + "Project"     = "LogiAndes"
+          + "Tier"        = "public"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.public["us-east-1b"] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.2.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "logiandes-dev-public-us-east-1b"
+          + "Tier" = "public"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-public-us-east-1b"
+          + "Project"     = "LogiAndes"
+          + "Tier"        = "public"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_vpc.this will be created
+  + resource "aws_vpc" "this" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.0.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + network_firewall_association         = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "us-east-1"
+      + tags                                 = {
+          + "Name" = "logiandes-dev-vpc"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-vpc"
+          + "Project"     = "LogiAndes"
+        }
+    }
+
+  # module.network.aws_vpc_endpoint.s3 will be created
+  + resource "aws_vpc_endpoint" "s3" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = (known after apply)
+      + region                = "us-east-1"
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.us-east-1.s3"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "Name" = "logiandes-dev-s3-endpoint"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Name"        = "logiandes-dev-s3-endpoint"
+          + "Project"     = "LogiAndes"
+        }
+      + vpc_endpoint_type     = "Gateway"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.app_to_data["us-east-1a"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_to_data" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.0.21.0/24"
+      + description            = "PostgreSQL hacia la subred de datos us-east-1a"
+      + from_port              = 5432
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 5432
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.app_to_data["us-east-1b"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_to_data" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.0.22.0/24"
+      + description            = "PostgreSQL hacia la subred de datos us-east-1b"
+      + from_port              = 5432
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 5432
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.bastion_to_app will be created
+  + resource "aws_vpc_security_group_egress_rule" "bastion_to_app" {
+      + arn                          = (known after apply)
+      + description                  = "SSH hacia los nodos de aplicacion"
+      + from_port                    = 22
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 22
+    }
+
+  # module.network.aws_vpc_security_group_egress_rule.lb_to_app will be created
+  + resource "aws_vpc_security_group_egress_rule" "lb_to_app" {
+      + arn                          = (known after apply)
+      + description                  = "Hacia los nodos de aplicacion"
+      + from_port                    = 8080
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 8080
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.app_from_bastion will be created
+  + resource "aws_vpc_security_group_ingress_rule" "app_from_bastion" {
+      + arn                          = (known after apply)
+      + description                  = "SSH desde el bastion"
+      + from_port                    = 22
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 22
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.app_from_lb will be created
+  + resource "aws_vpc_security_group_ingress_rule" "app_from_lb" {
+      + arn                          = (known after apply)
+      + description                  = "Trafico y health checks desde el balanceador"
+      + from_port                    = 8080
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                      = 8080
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.bastion_ssh will be created
+  + resource "aws_vpc_security_group_ingress_rule" "bastion_ssh" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "149.50.204.227/32"
+      + description            = "SSH desde la IP del administrador"
+      + from_port              = 22
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 22
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1a"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "data_from_app" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.0.11.0/24"
+      + description            = "PostgreSQL desde la subred de aplicacion us-east-1a"
+      + from_port              = 5432
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 5432
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1b"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "data_from_app" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.0.12.0/24"
+      + description            = "PostgreSQL desde la subred de aplicacion us-east-1b"
+      + from_port              = 5432
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 5432
+    }
+
+  # module.network.aws_vpc_security_group_ingress_rule.lb_http will be created
+  + resource "aws_vpc_security_group_ingress_rule" "lb_http" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTP desde Internet"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "OpenTofu"
+          + "Project"     = "LogiAndes"
+        }
+      + to_port                = 80
+    }
+
+Plan: 82 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + app_instance_ids  = {
+      + app-1 = (known after apply)
+      + app-2 = (known after apply)
+    }
+  + app_private_ips   = {
+      + app-1 = (known after apply)
+      + app-2 = (known after apply)
+    }
+  + app_zones         = {
+      + app-1 = (known after apply)
+      + app-2 = (known after apply)
+    }
+  + bastion_public_ip = (known after apply)
+  + lb_dns_name       = (known after apply)
+  + lb_url            = (known after apply)
+  + pg_endpoint_ro    = "10.0.21.10:5433"
+  + pg_endpoint_rw    = "10.0.21.10:5432"
+  + pg_instance_ids   = {
+      + pg1 = (known after apply)
+      + pg2 = (known after apply)
+      + pg3 = (known after apply)
+    }
+  + pg_private_ips    = {
+      + pg1 = "10.0.21.11"
+      + pg2 = "10.0.22.12"
+      + pg3 = "10.0.21.13"
+    }
+  + pg_zones          = {
+      + pg1 = (known after apply)
+      + pg2 = (known after apply)
+      + pg3 = (known after apply)
+    }
+  + ssh_config        = (known after apply)
+  + ssh_config_datos  = <<-EOT
+        Host logiandes-pg1
+          HostName 10.0.21.11
+          User deploy
+          IdentityFile ~/.ssh/logiandes_ed25519
+          IdentitiesOnly yes
+          StrictHostKeyChecking accept-new
+          ProxyJump logiandes-bastion
+            Host logiandes-pg2
+          HostName 10.0.22.12
+          User deploy
+          IdentityFile ~/.ssh/logiandes_ed25519
+          IdentitiesOnly yes
+          StrictHostKeyChecking accept-new
+          ProxyJump logiandes-bastion
+            Host logiandes-pg3
+          HostName 10.0.21.13
+          User deploy
+          IdentityFile ~/.ssh/logiandes_ed25519
+          IdentitiesOnly yes
+          StrictHostKeyChecking accept-new
+          ProxyJump logiandes-bastion
+            Host logiandes-pgproxy
+          HostName 10.0.21.10
+          User deploy
+          IdentityFile ~/.ssh/logiandes_ed25519
+          IdentitiesOnly yes
+          StrictHostKeyChecking accept-new
+          ProxyJump logiandes-bastion
+    EOT
+  + target_group_arn  = (known after apply)
+
+Do you want to perform these actions?
+  OpenTofu will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: 
+module.network.aws_eip.nat[0]: Creating...
+module.network.aws_vpc.this: Creating...
+module.network.aws_eip.nat[0]: Creation complete after 3s [id=eipalloc-0ea3e587efd8b52b1]
+module.network.aws_vpc.this: Creation complete after 3s [id=vpc-0a0789021584cc39a]
+module.network.aws_internet_gateway.this: Creating...
+module.network.aws_route_table.private: Creating...
+module.network.aws_subnet.data["us-east-1a"]: Creating...
+module.network.aws_subnet.app["us-east-1a"]: Creating...
+module.network.aws_security_group.data: Creating...
+module.network.aws_subnet.data["us-east-1b"]: Creating...
+module.network.aws_subnet.public["us-east-1b"]: Creating...
+module.network.aws_security_group.lb: Creating...
+module.network.aws_subnet.app["us-east-1b"]: Creating...
+module.network.aws_security_group.bastion: Creating...
+module.network.aws_route_table.private: Creation complete after 0s [id=rtb-0d29cc9b1fb18e652]
+module.network.aws_subnet.public["us-east-1a"]: Creating...
+module.network.aws_internet_gateway.this: Creation complete after 0s [id=igw-0bb7784823d5e8b5e]
+module.network.aws_security_group.app: Creating...
+module.network.aws_subnet.data["us-east-1b"]: Creation complete after 0s [id=subnet-0504c6e536da2f7fb]
+module.network.aws_default_security_group.default: Creating...
+module.network.aws_subnet.data["us-east-1a"]: Creation complete after 1s [id=subnet-00f07fd96195548cc]
+module.network.aws_vpc_endpoint.s3: Creating...
+module.network.aws_subnet.app["us-east-1a"]: Creation complete after 1s [id=subnet-07aad6ccceb2c0788]
+module.network.aws_route_table.public: Creating...
+module.network.aws_subnet.public["us-east-1a"]: Creation complete after 1s [id=subnet-03f3d07140dc72a4f]
+module.network.aws_route_table_association.data["us-east-1b"]: Creating...
+module.network.aws_route_table_association.data["us-east-1b"]: Creation complete after 1s [id=rtbassoc-06b803b9768676513]
+module.network.aws_route_table_association.data["us-east-1a"]: Creating...
+module.network.aws_route_table.public: Creation complete after 1s [id=rtb-0c2edc8fab3fd15f2]
+module.compute.aws_lb_target_group.app: Creating...
+module.network.aws_security_group.bastion: Creation complete after 2s [id=sg-0c0f61ea17de16b54]
+module.network.aws_security_group.lb: Creation complete after 2s [id=sg-0e061747df29e1c0d]
+module.network.aws_vpc_security_group_ingress_rule.bastion_ssh: Creating...
+module.network.aws_vpc_security_group_ingress_rule.lb_http: Creating...
+module.network.aws_route_table_association.data["us-east-1a"]: Creation complete after 0s [id=rtbassoc-0a6889f744a729be2]
+module.network.aws_security_group.data: Creation complete after 2s [id=sg-013503be9a5db4268]
+module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1b"]: Creating...
+module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1a"]: Creating...
+module.network.aws_default_security_group.default: Creation complete after 2s [id=sg-055a8af248f75ffeb]
+module.network.aws_vpc_security_group_ingress_rule.bastion_ssh: Creation complete after 1s [id=sgr-04bf619b70cd61493]
+module.network.aws_vpc_security_group_ingress_rule.lb_http: Creation complete after 1s [id=sgr-05bde888396aa6f9a]
+module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1b"]: Creation complete after 1s [id=sgr-0f6d71b50fb905ec0]
+module.network.aws_vpc_security_group_ingress_rule.data_from_app["us-east-1a"]: Creation complete after 1s [id=sgr-04c17b39ff5adb645]
+module.network.aws_security_group.app: Creation complete after 3s [id=sg-025afab43ab2e1aa8]
+module.network.aws_vpc_security_group_egress_rule.lb_to_app: Creating...
+module.network.aws_vpc_security_group_ingress_rule.app_from_lb: Creating...
+module.network.aws_vpc_security_group_ingress_rule.app_from_bastion: Creating...
+module.network.aws_vpc_security_group_egress_rule.app_to_data["us-east-1b"]: Creating...
+module.network.aws_vpc_security_group_egress_rule.app_to_data["us-east-1a"]: Creating...
+module.network.aws_vpc_security_group_egress_rule.bastion_to_app: Creating...
+module.network.aws_vpc_security_group_ingress_rule.app_from_bastion: Creation complete after 0s [id=sgr-081d98e48a0b2f856]
+module.network.aws_vpc_security_group_egress_rule.lb_to_app: Creation complete after 0s [id=sgr-01f92edeb0665c660]
+module.network.aws_vpc_security_group_egress_rule.app_to_data["us-east-1b"]: Creation complete after 0s [id=sgr-0f9be9a43a9aedd24]
+module.network.aws_vpc_security_group_egress_rule.bastion_to_app: Creation complete after 0s [id=sgr-0cb07c090cba2cc6e]
+module.network.aws_vpc_security_group_ingress_rule.app_from_lb: Creation complete after 1s [id=sgr-086c3cb7af7933742]
+module.network.aws_vpc_security_group_egress_rule.app_to_data["us-east-1a"]: Creation complete after 1s [id=sgr-052da3a52d2895860]
+module.compute.aws_lb_target_group.app: Creation complete after 2s [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/e14b0bb25d34a5ec]
+module.network.aws_subnet.app["us-east-1b"]: Creation complete after 4s [id=subnet-0fef2b10be9202cfa]
+module.network.aws_route_table_association.app["us-east-1b"]: Creating...
+module.network.aws_route_table_association.app["us-east-1a"]: Creating...
+module.compute.aws_instance.app["app-2"]: Creating...
+module.compute.aws_instance.app["app-1"]: Creating...
+module.network.aws_subnet.public["us-east-1b"]: Creation complete after 4s [id=subnet-06086a51326db629b]
+module.network.aws_route_table_association.public["us-east-1b"]: Creating...
+module.network.aws_route_table_association.public["us-east-1a"]: Creating...
+module.network.aws_nat_gateway.this[0]: Creating...
+module.compute.aws_lb.this: Creating...
+module.compute.aws_instance.bastion: Creating...
+module.network.aws_route_table_association.app["us-east-1a"]: Creation complete after 0s [id=rtbassoc-0e4980b2019c06acf]
+module.network.aws_route_table_association.app["us-east-1b"]: Creation complete after 0s [id=rtbassoc-0661bb34ddd4c0035]
+module.network.aws_route_table_association.public["us-east-1b"]: Creation complete after 1s [id=rtbassoc-029e8288d1e1dc3b6]
+module.network.aws_route_table_association.public["us-east-1a"]: Creation complete after 2s [id=rtbassoc-04cb9951f878d8ed0]
+module.network.aws_vpc_endpoint.s3: Creation complete after 7s [id=vpce-0df60fc7aa8219e5d]
+module.compute.aws_instance.app["app-2"]: Still creating... [10s elapsed]
+module.compute.aws_instance.app["app-1"]: Still creating... [10s elapsed]
+module.network.aws_nat_gateway.this[0]: Still creating... [10s elapsed]
+module.compute.aws_lb.this: Still creating... [10s elapsed]
+module.compute.aws_instance.bastion: Still creating... [10s elapsed]
+module.compute.aws_instance.app["app-2"]: Creation complete after 14s [id=i-0eb8824fcf4166be9]
+module.compute.aws_instance.app["app-1"]: Creation complete after 15s [id=i-00c361e44e82f2f45]
+module.compute.aws_lb_target_group_attachment.app["app-1"]: Creating...
+module.compute.aws_lb_target_group_attachment.app["app-2"]: Creating...
+module.compute.aws_lb_target_group_attachment.app["app-2"]: Creation complete after 0s [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/e14b0bb25d34a5ec,i-0eb8824fcf4166be9,8080]
+module.compute.aws_instance.bastion: Creation complete after 15s [id=i-08136652e4b21c400]
+module.compute.aws_lb_target_group_attachment.app["app-1"]: Creation complete after 0s [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/e14b0bb25d34a5ec,i-00c361e44e82f2f45,8080]
+module.network.aws_nat_gateway.this[0]: Still creating... [20s elapsed]
+module.compute.aws_lb.this: Still creating... [20s elapsed]
+module.network.aws_nat_gateway.this[0]: Still creating... [29s elapsed]
+module.compute.aws_lb.this: Still creating... [29s elapsed]
+module.compute.aws_lb.this: Still creating... [39s elapsed]
+module.network.aws_nat_gateway.this[0]: Still creating... [39s elapsed]
+module.network.aws_nat_gateway.this[0]: Still creating... [49s elapsed]
+module.compute.aws_lb.this: Still creating... [49s elapsed]
+module.compute.aws_lb.this: Still creating... [59s elapsed]
+module.network.aws_nat_gateway.this[0]: Still creating... [59s elapsed]
+module.network.aws_nat_gateway.this[0]: Still creating... [1m8s elapsed]
+module.compute.aws_lb.this: Still creating... [1m8s elapsed]
+module.compute.aws_lb.this: Still creating... [1m18s elapsed]
+module.network.aws_nat_gateway.this[0]: Still creating... [1m18s elapsed]
+module.compute.aws_lb.this: Still creating... [1m28s elapsed]
+module.network.aws_nat_gateway.this[0]: Still creating... [1m28s elapsed]
+module.network.aws_nat_gateway.this[0]: Creation complete after 1m33s [id=nat-093fd338a90552c24]
+module.network.aws_route.private_nat[0]: Creating...
+module.network.aws_route.private_nat[0]: Creation complete after 2s [id=r-rtb-0d29cc9b1fb18e6521080289494]
+module.database.data.aws_ami.ubuntu: Reading...
+module.database.aws_security_group.pg: Creating...
+module.database.aws_iam_role.pgrestore: Creating...
+module.database.aws_security_group.restore: Creating...
+module.database.aws_iam_role.pgbackrest: Creating...
+module.database.aws_vpc_security_group_egress_rule.app_web["http"]: Creating...
+module.database.aws_vpc_security_group_egress_rule.app_to_proxy_ro: Creating...
+module.database.aws_vpc_security_group_ingress_rule.proxy_ro_from_app["10.0.11.0/24"]: Creating...
+module.database.aws_vpc_security_group_ingress_rule.proxy_ro_from_app["10.0.12.0/24"]: Creating...
+module.database.data.aws_ami.ubuntu: Read complete after 0s [id=ami-09b36b21bdba133c7]
+module.database.aws_vpc_security_group_egress_rule.app_web["https"]: Creating...
+module.database.aws_vpc_security_group_ingress_rule.proxy_ro_from_app["10.0.12.0/24"]: Creation complete after 0s [id=sgr-036146a71f93db75d]
+module.database.aws_instance.proxy: Creating...
+module.database.aws_vpc_security_group_ingress_rule.proxy_ro_from_app["10.0.11.0/24"]: Creation complete after 0s [id=sgr-052b9ae566c3f1bfe]
+module.database.aws_vpc_security_group_egress_rule.app_web["http"]: Creation complete after 0s [id=sgr-0e8a4717d3633d0e7]
+module.database.aws_vpc_security_group_egress_rule.app_to_proxy_ro: Creation complete after 1s [id=sgr-0c2c26dadb1964738]
+module.database.aws_iam_role.pgrestore: Creation complete after 1s [id=logiandes-dev-pgrestore]
+module.database.aws_iam_role_policy.pgrestore: Creating...
+module.database.aws_iam_instance_profile.pgrestore: Creating...
+module.database.aws_iam_role.pgbackrest: Creation complete after 1s [id=logiandes-dev-pgbackrest]
+module.database.aws_iam_role_policy.pgbackrest: Creating...
+module.database.aws_iam_instance_profile.pgbackrest: Creating...
+module.database.aws_vpc_security_group_egress_rule.app_web["https"]: Creation complete after 1s [id=sgr-0d48b41fb8842f155]
+module.database.aws_iam_role_policy.pgrestore: Creation complete after 0s [id=logiandes-dev-pgrestore:lectura-repositorio-pgbackrest]
+module.database.aws_iam_role_policy.pgbackrest: Creation complete after 0s [id=logiandes-dev-pgbackrest:acceso-repositorio-pgbackrest]
+module.compute.aws_lb.this: Still creating... [1m37s elapsed]
+module.database.aws_security_group.restore: Creation complete after 2s [id=sg-0908d5f01401063a1]
+module.database.aws_security_group.pg: Creation complete after 3s [id=sg-0bc53ff4398332b1e]
+module.database.aws_vpc_security_group_egress_rule.pg_internal["postgres"]: Creating...
+module.database.aws_vpc_security_group_egress_rule.pg_internal["etcd"]: Creating...
+module.database.aws_vpc_security_group_ingress_rule.pg_from_proxy["postgres"]: Creating...
+module.database.aws_vpc_security_group_egress_rule.pg_internal["patroni"]: Creating...
+module.database.aws_vpc_security_group_ingress_rule.pg_internal["patroni"]: Creating...
+module.database.aws_vpc_security_group_ingress_rule.pg_from_proxy["patroni"]: Creating...
+module.database.aws_vpc_security_group_ingress_rule.pg_internal["patroni"]: Creation complete after 0s [id=sgr-059693a340bf8174b]
+module.database.aws_vpc_security_group_ingress_rule.pg_internal["etcd"]: Creating...
+module.database.aws_vpc_security_group_ingress_rule.pg_from_proxy["postgres"]: Creation complete after 0s [id=sgr-0cc309717d2c81979]
+module.database.aws_vpc_security_group_ingress_rule.pg_internal["postgres"]: Creating...
+module.database.aws_vpc_security_group_egress_rule.pg_internal["etcd"]: Creation complete after 0s [id=sgr-07f6f086b8856b443]
+module.database.aws_vpc_security_group_egress_rule.proxy_to_pg["patroni"]: Creating...
+module.database.aws_vpc_security_group_egress_rule.pg_internal["postgres"]: Creation complete after 0s [id=sgr-019ff2168cf1777bc]
+module.database.aws_vpc_security_group_egress_rule.proxy_to_pg["postgres"]: Creating...
+module.database.aws_vpc_security_group_ingress_rule.pg_from_proxy["patroni"]: Creation complete after 0s [id=sgr-06f202e87ac8622a1]
+module.database.aws_vpc_security_group_ingress_rule.data_from_bastion["restore"]: Creating...
+module.database.aws_vpc_security_group_ingress_rule.pg_internal["etcd"]: Creation complete after 0s [id=sgr-02495535ef34f6ca5]
+module.database.aws_vpc_security_group_egress_rule.bastion_to_data["proxy"]: Creating...
+module.database.aws_vpc_security_group_ingress_rule.pg_internal["postgres"]: Creation complete after 0s [id=sgr-070b9e366d4017a62]
+module.database.aws_vpc_security_group_egress_rule.bastion_to_data["restore"]: Creating...
+module.database.aws_vpc_security_group_egress_rule.proxy_to_pg["patroni"]: Creation complete after 0s [id=sgr-0b44da7c8ace8bcea]
+module.database.aws_vpc_security_group_ingress_rule.data_from_bastion["pg"]: Creating...
+module.database.aws_vpc_security_group_egress_rule.pg_internal["patroni"]: Creation complete after 1s [id=sgr-0c06f1b006428fdc0]
+module.database.aws_vpc_security_group_ingress_rule.data_from_bastion["proxy"]: Creating...
+module.database.aws_vpc_security_group_ingress_rule.data_from_bastion["restore"]: Creation complete after 1s [id=sgr-0005a8cc666a55a46]
+module.database.aws_vpc_security_group_egress_rule.bastion_to_data["pg"]: Creating...
+module.database.aws_vpc_security_group_egress_rule.proxy_to_pg["postgres"]: Creation complete after 1s [id=sgr-00ef89888c0b9c37b]
+module.database.aws_vpc_security_group_egress_rule.data_web["proxy-https"]: Creating...
+module.database.aws_vpc_security_group_egress_rule.bastion_to_data["proxy"]: Creation complete after 1s [id=sgr-0ddb8b0d7521f7df8]
+module.database.aws_vpc_security_group_egress_rule.data_web["pg-https"]: Creating...
+module.database.aws_vpc_security_group_egress_rule.bastion_to_data["restore"]: Creation complete after 1s [id=sgr-08c598824eb0e7643]
+module.database.aws_vpc_security_group_egress_rule.data_web["pg-http"]: Creating...
+module.database.aws_vpc_security_group_ingress_rule.data_from_bastion["pg"]: Creation complete after 1s [id=sgr-022d6348ff42525cb]
+module.database.aws_vpc_security_group_egress_rule.data_web["restore-http"]: Creating...
+module.database.aws_vpc_security_group_ingress_rule.data_from_bastion["proxy"]: Creation complete after 0s [id=sgr-03dc17be57e5b12fd]
+module.database.aws_vpc_security_group_egress_rule.bastion_to_data["pg"]: Creation complete after 0s [id=sgr-0c35b9e740921be5e]
+module.database.aws_vpc_security_group_egress_rule.data_web["proxy-http"]: Creating...
+module.database.aws_vpc_security_group_egress_rule.data_web["restore-https"]: Creating...
+module.database.aws_vpc_security_group_egress_rule.data_web["proxy-https"]: Creation complete after 0s [id=sgr-06afbb66ad87fa045]
+module.database.aws_vpc_security_group_egress_rule.data_web["pg-https"]: Creation complete after 0s [id=sgr-0a648931427a52d4c]
+module.database.aws_vpc_security_group_egress_rule.data_web["pg-http"]: Creation complete after 0s [id=sgr-01307b582b470685e]
+module.database.aws_vpc_security_group_egress_rule.data_web["restore-http"]: Creation complete after 0s [id=sgr-0932b745d5fd03a6a]
+module.database.aws_vpc_security_group_egress_rule.data_web["restore-https"]: Creation complete after 0s [id=sgr-0d7d6900d26e1a35a]
+module.database.aws_vpc_security_group_egress_rule.data_web["proxy-http"]: Creation complete after 0s [id=sgr-09372f39f6b81caaa]
+module.database.aws_iam_instance_profile.pgrestore: Creation complete after 6s [id=logiandes-dev-pgrestore]
+module.database.aws_iam_instance_profile.pgbackrest: Creation complete after 6s [id=logiandes-dev-pgbackrest]
+module.database.aws_instance.pg["pg2"]: Creating...
+module.database.aws_instance.pg["pg3"]: Creating...
+module.database.aws_instance.pg["pg1"]: Creating...
+module.database.aws_instance.proxy: Still creating... [10s elapsed]
+module.compute.aws_lb.this: Still creating... [1m47s elapsed]
+module.database.aws_instance.proxy: Creation complete after 15s [id=i-074ac520e5a49337a]
+module.database.aws_instance.pg["pg2"]: Still creating... [10s elapsed]
+module.database.aws_instance.pg["pg3"]: Still creating... [10s elapsed]
+module.database.aws_instance.pg["pg1"]: Still creating... [10s elapsed]
+module.compute.aws_lb.this: Still creating... [1m57s elapsed]
+module.database.aws_instance.pg["pg2"]: Creation complete after 17s [id=i-020cb1f6e00c749fb]
+module.database.aws_instance.pg["pg3"]: Creation complete after 17s [id=i-04756291c3016d615]
+module.database.aws_instance.pg["pg1"]: Creation complete after 17s [id=i-0778ab034c40fc204]
+module.compute.aws_lb.this: Still creating... [2m6s elapsed]
+module.compute.aws_lb.this: Still creating... [2m16s elapsed]
+module.compute.aws_lb.this: Creation complete after 2m19s [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:loadbalancer/app/logiandes-dev-alb/99faec41a5a1fe14]
+module.compute.aws_lb_listener.http: Creating...
+module.compute.aws_lb_listener.http: Creation complete after 0s [id=arn:aws:elasticloadbalancing:us-east-1:412086044927:listener/app/logiandes-dev-alb/99faec41a5a1fe14/86c616732fd66eec]
+
+Apply complete! Resources: 82 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+app_instance_ids = {
+  "app-1" = "i-00c361e44e82f2f45"
+  "app-2" = "i-0eb8824fcf4166be9"
+}
+app_private_ips = {
+  "app-1" = "10.0.11.69"
+  "app-2" = "10.0.12.177"
+}
+app_zones = {
+  "app-1" = "us-east-1a"
+  "app-2" = "us-east-1b"
+}
+bastion_public_ip = "44.213.89.99"
+lb_dns_name = "logiandes-dev-alb-1856660545.us-east-1.elb.amazonaws.com"
+lb_url = "http://logiandes-dev-alb-1856660545.us-east-1.elb.amazonaws.com"
+pg_endpoint_ro = "10.0.21.10:5433"
+pg_endpoint_rw = "10.0.21.10:5432"
+pg_instance_ids = {
+  "pg1" = "i-0778ab034c40fc204"
+  "pg2" = "i-020cb1f6e00c749fb"
+  "pg3" = "i-04756291c3016d615"
+}
+pg_private_ips = {
+  "pg1" = "10.0.21.11"
+  "pg2" = "10.0.22.12"
+  "pg3" = "10.0.21.13"
+}
+pg_zones = {
+  "pg1" = "us-east-1a"
+  "pg2" = "us-east-1b"
+  "pg3" = "us-east-1a"
+}
+ssh_config = <<EOT
+Host logiandes-bastion
+  HostName 44.213.89.99
+  User deploy
+  IdentityFile ~/.ssh/logiandes_ed25519
+  IdentitiesOnly yes
+  StrictHostKeyChecking accept-new
+    Host logiandes-app-1
+  HostName 10.0.11.69
+  User deploy
+  IdentityFile ~/.ssh/logiandes_ed25519
+  IdentitiesOnly yes
+  StrictHostKeyChecking accept-new
+  ProxyJump logiandes-bastion
+    Host logiandes-app-2
+  HostName 10.0.12.177
+  User deploy
+  IdentityFile ~/.ssh/logiandes_ed25519
+  IdentitiesOnly yes
+  StrictHostKeyChecking accept-new
+  ProxyJump logiandes-bastion
+
+EOT
+ssh_config_datos = <<EOT
+    Host logiandes-pg1
+  HostName 10.0.21.11
+  User deploy
+  IdentityFile ~/.ssh/logiandes_ed25519
+  IdentitiesOnly yes
+  StrictHostKeyChecking accept-new
+  ProxyJump logiandes-bastion
+    Host logiandes-pg2
+  HostName 10.0.22.12
+  User deploy
+  IdentityFile ~/.ssh/logiandes_ed25519
+  IdentitiesOnly yes
+  StrictHostKeyChecking accept-new
+  ProxyJump logiandes-bastion
+    Host logiandes-pg3
+  HostName 10.0.21.13
+  User deploy
+  IdentityFile ~/.ssh/logiandes_ed25519
+  IdentitiesOnly yes
+  StrictHostKeyChecking accept-new
+  ProxyJump logiandes-bastion
+    Host logiandes-pgproxy
+  HostName 10.0.21.10
+  User deploy
+  IdentityFile ~/.ssh/logiandes_ed25519
+  IdentitiesOnly yes
+  StrictHostKeyChecking accept-new
+  ProxyJump logiandes-bastion
+
+EOT
+target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:412086044927:targetgroup/logiandes-dev-tg/e14b0bb25d34a5ec"

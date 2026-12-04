@@ -1,0 +1,11 @@
+Experimento ............................... async-3 (asincrono)
+T0, caida del primario .................... 2026-12-04T01:39:44.856+00:00
+Ultimo ACK antes de T0 .................... 2026-12-04T01:39:44.851+00:00
+Primer ACK del nuevo primario ............. 2026-12-04T01:40:12.400+00:00
+RTO medido ................................ 27.54 s
+ACK totales / identificadores perdidos .... 2819 / 0
+RPO medido ................................ 0 escrituras confirmadas perdidas (0.00 s)
+Identificadores perdidos .................. []
+Errores del cliente durante la ventana .... 126
+Latencia de escritura antes de T0 (n=1479) . p50=2.44 ms  p95=2.65 ms  p99=6.41 ms
+Nuevo primario (IP del nodo) ............... 10.0.21.11/32 (nodo que respondio)

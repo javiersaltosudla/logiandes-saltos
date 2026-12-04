@@ -1,0 +1,7 @@
+    rolname    |    formato     
+---------------+----------------
+ postgres      | SCRAM-SHA-256$
+ replicator    | SCRAM-SHA-256$
+ logiandes_app | SCRAM-SHA-256$
+(3 rows)
+

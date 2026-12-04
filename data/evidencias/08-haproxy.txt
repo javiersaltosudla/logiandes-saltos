@@ -1,0 +1,12 @@
+estadisticas  FRONTEND  OPEN
+estadisticas  BACKEND   UP
+postgres_rw   FRONTEND  OPEN
+postgres_rw   pg1       UP
+postgres_rw   pg2       DOWN
+postgres_rw   pg3       DOWN
+postgres_rw   BACKEND   UP
+postgres_ro   FRONTEND  OPEN
+postgres_ro   pg1       DOWN
+postgres_ro   pg2       UP
+postgres_ro   pg3       UP
+postgres_ro   BACKEND   UP

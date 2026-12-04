@@ -1,0 +1,29 @@
+----------------------------------------------------------------------------------------------------------------------------------------------------
+|                                                            DescribeSecurityGroupRules                                                            |
++---------------------------------------------------------------------+--------+-----------------------+--------+-----------------------+----------+
+|                             Descripcion                             | Desde  |         Grupo         | Hasta  |    Origen_destino     | Salida   |
++---------------------------------------------------------------------+--------+-----------------------+--------+-----------------------+----------+
+|  HAProxy hacia los nodos puerto 5432                                |  5432  |  sg-013503be9a5db4268 |  5432  |  sg-0bc53ff4398332b1e |  True    |
+|  SSH desde el bastion                                               |  22    |  sg-0bc53ff4398332b1e |  22    |  sg-0c0f61ea17de16b54 |  False   |
+|  HAProxy hacia los nodos puerto 8008                                |  8008  |  sg-013503be9a5db4268 |  8008  |  sg-0bc53ff4398332b1e |  True    |
+|  Salida web puerto 443 para paquetes y S3                           |  443   |  sg-0bc53ff4398332b1e |  443   |  0.0.0.0/0            |  True    |
+|  Salida web puerto 80 para paquetes y S3                            |  80    |  sg-0bc53ff4398332b1e |  80    |  0.0.0.0/0            |  True    |
+|  Desde el HAProxy puerto 5432                                       |  5432  |  sg-0bc53ff4398332b1e |  5432  |  sg-013503be9a5db4268 |  False   |
+|  API REST de Patroni entre nodos                                    |  8008  |  sg-0bc53ff4398332b1e |  8008  |  sg-0bc53ff4398332b1e |  False   |
+|  Salida web puerto 80 para paquetes y S3                            |  80    |  sg-013503be9a5db4268 |  80    |  0.0.0.0/0            |  True    |
+|  PostgreSQL solo lectura desde la subred de aplicacion 10.0.12.0/24 |  5433  |  sg-013503be9a5db4268 |  5433  |  10.0.12.0/24         |  False   |
+|  API REST de Patroni entre nodos                                    |  8008  |  sg-0bc53ff4398332b1e |  8008  |  sg-0bc53ff4398332b1e |  True    |
+|  PostgreSQL desde la subred de aplicacion us-east-1b                |  5432  |  sg-013503be9a5db4268 |  5432  |  10.0.12.0/24         |  False   |
+|  PostgreSQL desde la subred de aplicacion us-east-1a                |  5432  |  sg-013503be9a5db4268 |  5432  |  10.0.11.0/24         |  False   |
+|  Salida web puerto 443 para paquetes y S3                           |  443   |  sg-0908d5f01401063a1 |  443   |  0.0.0.0/0            |  True    |
+|  PostgreSQL replicacion y pg_rewind entre nodos                     |  5432  |  sg-0bc53ff4398332b1e |  5432  |  sg-0bc53ff4398332b1e |  True    |
+|  SSH desde el bastion                                               |  22    |  sg-013503be9a5db4268 |  22    |  sg-0c0f61ea17de16b54 |  False   |
+|  PostgreSQL solo lectura desde la subred de aplicacion 10.0.11.0/24 |  5433  |  sg-013503be9a5db4268 |  5433  |  10.0.11.0/24         |  False   |
+|  etcd cliente y pares entre nodos                                   |  2379  |  sg-0bc53ff4398332b1e |  2380  |  sg-0bc53ff4398332b1e |  True    |
+|  PostgreSQL replicacion y pg_rewind entre nodos                     |  5432  |  sg-0bc53ff4398332b1e |  5432  |  sg-0bc53ff4398332b1e |  False   |
+|  Desde el HAProxy puerto 8008                                       |  8008  |  sg-0bc53ff4398332b1e |  8008  |  sg-013503be9a5db4268 |  False   |
+|  Salida web puerto 443 para paquetes y S3                           |  443   |  sg-013503be9a5db4268 |  443   |  0.0.0.0/0            |  True    |
+|  Salida web puerto 80 para paquetes y S3                            |  80    |  sg-0908d5f01401063a1 |  80    |  0.0.0.0/0            |  True    |
+|  etcd cliente y pares entre nodos                                   |  2379  |  sg-0bc53ff4398332b1e |  2380  |  sg-0bc53ff4398332b1e |  False   |
+|  SSH desde el bastion                                               |  22    |  sg-0908d5f01401063a1 |  22    |  sg-0c0f61ea17de16b54 |  False   |
++---------------------------------------------------------------------+--------+-----------------------+--------+-----------------------+----------+

@@ -1,0 +1,13 @@
+2026-12-04 00:40:17.523 P00   INFO: backup command begin 2.60.1: --exec-id=8090-d5d70dc7 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/16/patroni --pg1-socket-path=/var/run/postgresql --process-max=2 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/logiandes/dev --repo1-retention-diff=6 --repo1-retention-full=2 --repo1-retention-full-type=count --repo1-s3-bucket=logiandes-pgbackrest-412086044927 --repo1-s3-endpoint=s3.us-east-1.amazonaws.com --repo1-s3-key-type=auto --repo1-s3-region=us-east-1 --repo1-type=s3 --stanza=logiandes --start-fast --type=diff
+2026-12-04 00:40:17.704 P00   INFO: last backup label = 20261204-003838F, version = 2.60.1
+2026-12-04 00:40:17.704 P00   INFO: execute backup start: backup begins after the requested immediate checkpoint completes
+2026-12-04 00:40:17.808 P00   INFO: backup start archive = 00000001000000000000000D, lsn = 0/D000028
+2026-12-04 00:40:17.808 P00   INFO: check archive for prior segment 00000001000000000000000C
+2026-12-04 00:40:19.418 P00   INFO: execute backup stop and wait for all WAL segments to archive
+2026-12-04 00:40:19.445 P00   INFO: backup stop archive = 00000001000000000000000D, lsn = 0/D000138
+2026-12-04 00:40:19.476 P00   INFO: check archive for segment(s) 00000001000000000000000D:00000001000000000000000D
+2026-12-04 00:40:20.208 P00   INFO: new backup label = 20261204-003838F_20261204-004017D
+2026-12-04 00:40:20.553 P00   INFO: diff backup size = 8.3KB, file total = 1280
+2026-12-04 00:40:20.553 P00   INFO: backup command end: completed successfully (3033ms)
+2026-12-04 00:40:20.553 P00   INFO: expire command begin 2.60.1: --exec-id=8090-d5d70dc7 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/logiandes/dev --repo1-retention-diff=6 --repo1-retention-full=2 --repo1-retention-full-type=count --repo1-s3-bucket=logiandes-pgbackrest-412086044927 --repo1-s3-endpoint=s3.us-east-1.amazonaws.com --repo1-s3-key-type=auto --repo1-s3-region=us-east-1 --repo1-type=s3 --stanza=logiandes
+2026-12-04 00:40:20.670 P00   INFO: expire command end: completed successfully (117ms)

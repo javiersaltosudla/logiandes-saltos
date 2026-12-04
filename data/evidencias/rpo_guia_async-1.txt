@@ -1,0 +1,5 @@
+ ultimo_ack | escrituras_perdidas 
+------------+---------------------
+       3141 |                   0
+(1 row)
+

@@ -78,6 +78,9 @@ locals {
       { path = "/etc/systemd/system/logiandes-patroni.service", mode = "0644", content = file("${var.config_dir}/patroni/logiandes-patroni.service") },
       { path = "/usr/local/bin/logiandes-respaldo.sh", mode = "0755", content = file("${var.config_dir}/scripts/respaldo.sh") },
       { path = "/etc/cron.d/logiandes-pgbackrest", mode = "0644", content = file("${var.config_dir}/pgbackrest/logiandes-pgbackrest.cron") },
+      # Tarea 4: repo2 en el almacenamiento S3 compatible (los secretos se ingresan a mano)
+      { path = "/usr/local/sbin/logiandes-configurar-repo2.sh", mode = "0755", content = file("${var.config_dir}/scripts/configurar-repo2.sh") },
+      { path = "/usr/local/sbin/logiandes-expirar-repo2.sh", mode = "0755", content = file("${var.config_dir}/scripts/expirar-repo2.sh") },
     ])
   }
 
@@ -91,6 +94,8 @@ locals {
     local.bootstrap,
     { path = "/etc/logiandes/nodo.env", mode = "0644", content = "ROLE=restore\nNODE_NAME=pgrestore\nNODE_IP=${var.restore_node.ip}\n" },
     { path = "/usr/local/bin/logiandes-restaurar-pitr.sh", mode = "0755", content = file("${var.config_dir}/scripts/restaurar-pitr.sh") },
+    { path = "/usr/local/sbin/logiandes-configurar-repo2.sh", mode = "0755", content = file("${var.config_dir}/scripts/configurar-repo2.sh") },
+    { path = "/usr/local/sbin/logiandes-restaurar-prueba-repo2.sh", mode = "0755", content = file("${var.config_dir}/scripts/restaurar-prueba-repo2.sh") },
   ])
 }
 

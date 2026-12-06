@@ -1,0 +1,87 @@
+#cloud-config
+# VM de almacenamiento de objetos (Tarea 4), procesada con templatefile() desde el modulo storage.
+# Variables: hostname, ssh_public_key, disk_count. Solo prepara el sistema:
+#   - formatea y monta las unidades EBS de datos en /mnt/data1 ... /mnt/dataN (una por nodo);
+#   - instala Docker y Compose desde Ubuntu;
+#   - crea /opt/logiandes-storage para la carpeta storage/ del repositorio.
+# El cluster se levanta despues con Docker Compose (sin secretos en user_data).
+
+hostname: ${hostname}
+
+users:
+  - name: deploy
+    shell: /bin/bash
+    groups: [sudo]
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+disable_root: true
+ssh_pwauth: false
+package_update: false
+package_upgrade: false
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/00-logiandes.conf
+    permissions: "0644"
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      AllowUsers deploy
+  - path: /etc/apt/apt.conf.d/99-forzar-ipv4
+    permissions: "0644"
+    content: |
+      Acquire::ForceIPv4 "true";
+  - path: /usr/local/sbin/logiandes-preparar-almacenamiento.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      # Prepara las unidades de datos e instala Docker. Registro: /var/log/logiandes-bootstrap.log
+      set -u
+      LOG=/var/log/logiandes-bootstrap.log
+      log() { echo "[$(date -u +%FT%TZ)] $*" >> "$LOG"; }
+      DISCOS=${disk_count}
+
+      # 1. Unidades EBS: en instancias Nitro aparecen como NVMe. Se toman todos los discos
+      #    sin particiones que no sean el disco del sistema y se montan por etiqueta (DATA1...).
+      RAIZ=$(lsblk -no PKNAME "$(findmnt -no SOURCE /)")
+      for _ in $(seq 1 60); do
+        mapfile -t LIBRES < <(lsblk -dpno NAME,TYPE | awk '$2=="disk"{print $1}' | grep -v "/dev/$RAIZ" | sort)
+        [ "$${#LIBRES[@]}" -ge "$DISCOS" ] && break
+        log "Esperando las $DISCOS unidades de datos (vistas: $${#LIBRES[@]})..."
+        sleep 5
+      done
+      i=1
+      for dev in "$${LIBRES[@]:0:$DISCOS}"; do
+        etiqueta="DATA$i"
+        if ! blkid -L "$etiqueta" >/dev/null 2>&1; then
+          mkfs.xfs -f -L "$etiqueta" "$dev" >> "$LOG" 2>&1
+        fi
+        install -d -m 0755 "/mnt/data$i"
+        grep -q "LABEL=$etiqueta " /etc/fstab || echo "LABEL=$etiqueta /mnt/data$i xfs defaults,noatime,nofail 0 2" >> /etc/fstab
+        i=$((i + 1))
+      done
+      mount -a
+      log "Unidades de datos montadas: $(findmnt -rno TARGET | grep -c '^/mnt/data') de $DISCOS."
+
+      # 2. Docker y Compose (paquetes de Ubuntu). Reintenta mientras el NAT Gateway termina de enrutar.
+      for i in $(seq 1 30); do
+        if apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io docker-compose-v2 jq; then
+          usermod -aG docker deploy
+          systemctl enable --now docker
+          install -d -o deploy -g deploy -m 0750 /opt/logiandes-storage
+          log "Docker y Compose instalados. Bootstrap terminado."
+          exit 0
+        fi
+        log "Intento $i: sin salida a Internet todavia; se reintenta en 20 s."
+        sleep 20
+      done
+      log "ERROR: no se pudo instalar Docker."
+      exit 1
+
+runcmd:
+  - systemctl restart ssh
+  - /usr/local/sbin/logiandes-preparar-almacenamiento.sh

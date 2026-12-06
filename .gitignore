@@ -27,3 +27,12 @@ data/tls/
 *.srl
 data/secretos.env
 __pycache__/
+
+# --- Tarea 4: almacenamiento de objetos (certificados, datos y secretos fuera de Git) ---
+storage/tls/
+storage/datos/
+storage/secretos/
+storage/compose/.env
+storage/muestras/
+openbao-init*.json
+*.bkp

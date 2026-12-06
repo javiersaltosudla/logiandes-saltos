@@ -1,0 +1,23 @@
+// Jerarquía de claves (Tarea 4). Generar: dot -Tpng -Gdpi=200 jerarquia-claves-tarea4.dot -o jerarquia-claves-tarea4.png
+digraph K {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=11, nodesep=0.3, ranksep=0.45];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, color="#5B6B7A", fillcolor="#FFFFFF"];
+  edge  [color="#5B6B7A", fontname="Helvetica", fontsize=9];
+  unseal [label="Clave de desellado de OpenBao\n3 fragmentos Shamir, umbral 2 (custodios)", fillcolor="#FDE8E8"];
+  root   [label="Clave raíz de OpenBao → llavero de la barrera\n(cifra todo lo que OpenBao guarda)", fillcolor="#FDE8E8"];
+  unseal -> root [label="descifra"];
+  subgraph cluster_kek { label="Claves por dominio (KEK) en OpenBao kv/kes/* — gestionadas por KES"; style="rounded"; color="#C77700"; labelloc="b";
+    k1 [label="clave-documentos\n(retirada: solo descifra)", fillcolor="#FFF4E5"];
+    k2 [label="clave-documentos-2\n(por defecto de documentos)", fillcolor="#FFF4E5"];
+    k3 [label="clave-evidencias", fillcolor="#FFF4E5"];
+    k4 [label="clave-respaldos", fillcolor="#FFF4E5"];
+  }
+  root -> {k1 k2 k3 k4} [label="protege"];
+  subgraph cluster_dek { label="Claves de datos (DEK): una por objeto, guardada sellada en sus metadatos"; style="rounded"; color="#2F6FB3"; labelloc="b";
+    d1 [label="guia-0000.pdf (versión 1)", fillcolor="#E8F0FE"];
+    d2 [label="guia-0001.pdf", fillcolor="#E8F0FE"];
+    d3 [label="foto-POD.jpg", fillcolor="#E8F0FE"];
+    d4 [label="backup.info, WAL…\n(ya cifrados por pgBackRest)", fillcolor="#E8F0FE"];
+  }
+  k1 -> d1; k2 -> d2; k3 -> d3; k4 -> d4;
+}

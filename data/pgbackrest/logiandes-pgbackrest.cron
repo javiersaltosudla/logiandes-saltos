@@ -4,3 +4,5 @@ SHELL=/bin/bash
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 0 3 * * 0   postgres /usr/local/bin/logiandes-respaldo.sh full
 0 3 * * 1-6 postgres /usr/local/bin/logiandes-respaldo.sh diff
+# Tarea 4: completo semanal en el repo2 (almacenamiento S3 compatible); se omite si no esta configurado.
+0 4 * * 0   postgres /usr/local/bin/logiandes-respaldo.sh full 2

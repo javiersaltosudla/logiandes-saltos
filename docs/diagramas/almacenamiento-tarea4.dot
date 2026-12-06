@@ -1,0 +1,36 @@
+// Arquitectura del almacenamiento de objetos (Tarea 4). Generar: dot -Tpng -Gdpi=200 almacenamiento-tarea4.dot -o almacenamiento-tarea4.png
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.35, ranksep=0.6, newrank=true, compound=true];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#FFFFFF", color="#5B6B7A"];
+  edge  [fontname="Helvetica", fontsize=9, color="#5B6B7A"];
+
+  subgraph cluster_aws { label="AWS us-east-1 — VPC 10.0.0.0/16"; style="rounded"; color="#9AA5B1"; fontcolor="#3E4C59";
+    subgraph cluster_app { label="Subred de aplicación"; style="rounded,dashed";
+      svcdoc [label="Servicio de documentos\n(svc-documentos)"];
+      svcevi [label="Servicio de evidencias\n(svc-evidencias)"];
+    }
+    subgraph cluster_datos { label="Subredes de datos (us-east-1a / us-east-1b)"; style="rounded,dashed";
+      pg   [label="pg1 · pg2 · pg3\nPostgreSQL + pgBackRest\n(svc-pgbackrest)"];
+      rest [label="pgrestore\n(svc-pgrestore, solo lectura)"];
+      subgraph cluster_vm { label="VM storage 10.0.22.30 (t3.medium, Docker Compose)"; style="rounded,filled"; fillcolor="#F3F6F9"; color="#5B6B7A";
+        hap [label="HAProxy :9000\nTCP passthrough\nchequeo HTTPS", fillcolor="#E8F0FE"];
+        subgraph cluster_ec { label="Silo distribuido — EC:2 (2 datos + 2 paridad)"; style="rounded"; color="#2F6FB3";
+          m1 [label="minio1\n/mnt/data1 (EBS 8 GiB)", fillcolor="#E8F0FE"];
+          m2 [label="minio2\n/mnt/data2 (EBS 8 GiB)", fillcolor="#E8F0FE"];
+          m3 [label="minio3\n/mnt/data3 (EBS 8 GiB)", fillcolor="#E8F0FE"];
+          m4 [label="minio4\n/mnt/data4 (EBS 8 GiB)", fillcolor="#E8F0FE"];
+        }
+        kes   [label="KES :7373\ncaché de claves\n(políticas por ruta)", fillcolor="#FFF4E5"];
+        vault [label="OpenBao :8200 (fork de Vault)\nRaft persistente · Shamir 3/2\nK/V v2 kv/kes/*", fillcolor="#FFF4E5"];
+      }
+    }
+  }
+  aud [label="Auditoría\n(cuenta auditoria, solo lectura)"];
+  s3  [label="Amazon S3 (repo1)\nrol IAM, endpoint Gateway", fillcolor="#EEF7EE"];
+
+  {svcdoc svcevi pg rest aud} -> hap [label="HTTPS (CA de laboratorio)"];
+  hap -> {m1 m2 m3 m4} [label="TLS"];
+  m2 -> kes [label="mTLS + API key\ngenerate / decrypt", ltail=cluster_ec];
+  kes -> vault [label="TLS + AppRole"];
+  pg -> s3 [label="repo1 (copia en S3)", style=dashed, constraint=false];
+}

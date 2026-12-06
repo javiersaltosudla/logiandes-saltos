@@ -83,9 +83,9 @@ output "pg_endpoint_ro" {
 }
 
 output "ssh_config_datos" {
-  description = "Bloque para ~/.ssh/config con los nodos de la capa de datos (ProxyJump por el bastion)."
+  description = "Bloque para ~/.ssh/config con los nodos de la capa de datos y el almacenamiento (ProxyJump por el bastion)."
   value       = <<-EOT
-    %{for k, ip in merge(module.database.pg_private_ips, { for nombre, ip_nodo in { pgproxy = module.database.proxy_ip, pgrestore = module.database.restore_ip } : nombre => ip_nodo if ip_nodo != "" })~}
+    %{for k, ip in merge(module.database.pg_private_ips, { for nombre, ip_nodo in { pgproxy = module.database.proxy_ip, pgrestore = module.database.restore_ip, storage = try(module.storage[0].private_ip, "") } : nombre => ip_nodo if ip_nodo != "" })~}
     Host logiandes-${k}
       HostName ${ip}
       User deploy
@@ -95,4 +95,17 @@ output "ssh_config_datos" {
       ProxyJump logiandes-bastion
     %{endfor~}
   EOT
+}
+
+# ---------------------------------------------------------------------------
+# Tarea 4: almacenamiento de objetos
+# ---------------------------------------------------------------------------
+output "storage_private_ip" {
+  description = "IP privada de la VM de almacenamiento (vacio si no existe)."
+  value       = try(module.storage[0].private_ip, "")
+}
+
+output "storage_endpoint" {
+  description = "Endpoint S3 del almacenamiento (resolver s3.datos.logiandes.local a la IP privada)."
+  value       = var.enable_storage ? "https://s3.datos.logiandes.local:9000" : ""
 }

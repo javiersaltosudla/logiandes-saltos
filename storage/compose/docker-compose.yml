@@ -1,0 +1,114 @@
+# Almacenamiento de objetos de LogiAndes (Tarea 4).
+# Cuatro nodos Silo (fork comunitario de MinIO) con una unidad cada uno, en modo distribuido
+# con TLS; HAProxy como punto de entrada; KES como servicio de claves y OpenBao (fork de Vault) como almacen de
+# las claves raiz. Las imagenes y los secretos vienen de compose/.env (fuera de Git).
+#
+# Orden de arranque la primera vez (ver storage/README.md):
+#   1. docker compose up -d openbao      -> inicializar, desellar y configurar OpenBao
+#   2. docker compose up -d              -> KES, cuatro nodos Silo y HAProxy
+name: logiandes-almacenamiento
+
+x-silo: &silo
+  image: ${SILO_IMAGE}
+  restart: unless-stopped
+  # Modo distribuido: los cuatro nodos se descubren por nombre y se hablan por HTTPS.
+  command: server --certs-dir /certs --console-address ":9001" https://minio{1...4}:9000/data
+  environment:
+    MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+    MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    # Paridad del codigo de borrado: 2 de 4 fragmentos (EC:2).
+    MINIO_STORAGE_CLASS_STANDARD: "EC:2"
+    # Cifrado en reposo con claves gestionadas por KES (que las guarda en OpenBao).
+    MINIO_KMS_KES_ENDPOINT: https://kes:7373
+    MINIO_KMS_KES_API_KEY: ${KES_API_KEY_MINIO}
+    MINIO_KMS_KES_CAPATH: /certs/CAs/ca.crt
+    MINIO_KMS_KES_KEY_NAME: logiandes-predeterminada
+  networks: [almacenamiento]
+  depends_on: [kes]
+
+services:
+  # OpenBao: fork de HashiCorp Vault (misma API) usado en el laboratorio de la Sesion 6.
+  openbao:
+    image: ${OPENBAO_IMAGE}
+    restart: unless-stopped
+    command: server        # el entrypoint lo convierte en: bao server -config=/openbao/config
+    environment:
+      BAO_ADDR: https://127.0.0.1:8200
+      BAO_CACERT: /openbao/tls/ca.crt
+    volumes:
+      - ../openbao/openbao.hcl:/openbao/config/openbao.hcl:ro
+      - ../openbao/kes-politica.hcl:/openbao/politicas/kes-politica.hcl:ro
+      - ../tls/openbao:/openbao/tls:ro
+      - ../datos/openbao:/openbao/file
+      - ../datos/openbao-logs:/openbao/logs
+    ports:
+      - "127.0.0.1:8200:8200"
+    networks: [almacenamiento]
+
+  kes:
+    image: ${KES_IMAGE}
+    restart: unless-stopped
+    command: server --config /config/config.yml
+    environment:
+      MINIO_KES_IDENTITY: ${MINIO_KES_IDENTITY}
+      BAO_APPROLE_ID: ${BAO_APPROLE_ID}
+      BAO_APPROLE_SECRET: ${BAO_APPROLE_SECRET}
+    volumes:
+      - ../kes/config.yml:/config/config.yml:ro
+      - ../tls/kes:/certs:ro
+    networks: [almacenamiento]
+    depends_on: [openbao]
+
+  minio1:
+    <<: *silo
+    hostname: minio1
+    volumes:
+      - /mnt/data1:/data
+      - ../tls/minio:/certs:ro
+  minio2:
+    <<: *silo
+    hostname: minio2
+    volumes:
+      - /mnt/data2:/data
+      - ../tls/minio:/certs:ro
+  minio3:
+    <<: *silo
+    hostname: minio3
+    volumes:
+      - /mnt/data3:/data
+      - ../tls/minio:/certs:ro
+  minio4:
+    <<: *silo
+    hostname: minio4
+    volumes:
+      - /mnt/data4:/data
+      - ../tls/minio:/certs:ro
+
+  haproxy:
+    image: ${HAPROXY_IMAGE}
+    restart: unless-stopped
+    volumes:
+      - ../haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+      - ../tls/minio/CAs/ca.crt:/usr/local/etc/haproxy/ca.crt:ro
+    networks:
+      almacenamiento:
+        aliases: [s3.datos.logiandes.local]   # nombre del servicio (esta en el certificado)
+    ports:
+      - "9000:9000"             # API S3 (TLS de extremo a extremo; HAProxy no descifra)
+      - "127.0.0.1:9001:9001"   # consola web, solo por tunel SSH
+    depends_on: [minio1, minio2, minio3, minio4]
+
+  # Cliente mcli (perfil "herramientas"): lo usa scripts/mc.sh con credenciales por variable.
+  mc:
+    image: ${MC_IMAGE}
+    profiles: [herramientas]
+    entrypoint: ["mc", "--config-dir", "/config"]
+    volumes:
+      - ../tls/minio/CAs/ca.crt:/config/certs/CAs/ca.crt:ro
+      - ../politicas:/politicas:ro
+      - ../muestras:/muestras
+    networks: [almacenamiento]
+
+networks:
+  almacenamiento:
+    name: logiandes-almacenamiento

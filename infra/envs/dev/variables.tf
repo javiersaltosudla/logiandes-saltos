@@ -93,3 +93,18 @@ variable "pgbackrest_cipher_pass" {
   type        = string
   sensitive   = true
 }
+
+# ---------------------------------------------------------------------------
+# Tarea 4: almacenamiento de objetos
+# ---------------------------------------------------------------------------
+variable "enable_storage" {
+  description = "Crea la VM de almacenamiento de objetos (Silo/MinIO distribuido, KES y OpenBao). Requiere el NAT Gateway."
+  type        = bool
+  default     = false
+}
+
+variable "storage_instance_type" {
+  description = "Tipo de instancia del almacenamiento (cuatro nodos Silo, HAProxy, KES y OpenBao en contenedores)."
+  type        = string
+  default     = "t3.medium"
+}

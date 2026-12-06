@@ -27,3 +27,8 @@ output "pg_security_group_id" {
   description = "Security group de los nodos de PostgreSQL."
   value       = aws_security_group.pg.id
 }
+
+output "restore_security_group_id" {
+  description = "Security group del nodo aislado de restauracion (Tarea 4: acceso al almacenamiento de objetos)."
+  value       = aws_security_group.restore.id
+}

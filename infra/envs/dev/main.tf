@@ -92,3 +92,31 @@ module "database" {
   # Las instancias se crean despues del NAT Gateway y su ruta, para que puedan instalar paquetes.
   depends_on = [module.network]
 }
+
+# ---------------------------------------------------------------------------
+# Tarea 4: almacenamiento de objetos. Cuatro nodos Silo (fork comunitario de MinIO) con una
+# unidad EBS cada uno, HAProxy, KES y OpenBao, en Docker Compose (carpeta storage/).
+# La VM queda en la subred de datos de us-east-1b; la API S3 (9000/TCP) solo acepta a la
+# capa de datos, al nodo de restauracion y a la subred de aplicacion (documentos, Tarea 5).
+# ---------------------------------------------------------------------------
+module "storage" {
+  source = "../../modules/storage"
+  count  = var.enable_storage ? 1 : 0
+
+  name                = local.name
+  vpc_id              = module.network.vpc_id
+  subnet_id           = module.network.data_subnet_ids[var.azs[1]]
+  private_ip          = "10.0.22.30"
+  instance_type       = var.storage_instance_type
+  ssh_public_key      = trimspace(file(pathexpand(var.ssh_public_key_path)))
+  bastion_sg_id       = module.network.bastion_sg_id
+  cloud_init_template = "${path.module}/cloud-init-almacenamiento.yaml"
+
+  client_sg_ids = {
+    postgresql   = module.database.pg_security_group_id
+    restauracion = module.database.restore_security_group_id
+    aplicacion   = module.network.app_sg_id
+  }
+
+  depends_on = [module.network]
+}

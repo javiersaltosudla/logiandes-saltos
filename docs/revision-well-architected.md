@@ -36,3 +36,12 @@ Mediciones de la capa de datos (detalle en `data/evidencias/` y en el informe de
 | R-20 Costo de la replicación entre regiones no estimado | COST 8 | Parcial: volumen de WAL medido de ≤ 911 MB/h (avance de LSN; cota superior que incluye el relleno de archive_timeout), unos US$6,4 al mes a US$0,01/GB entre us-east-1 y us-east-2 | Informe, sección 7 |
 
 Hito sugerido en AWS Well-Architected Tool: «T3 - Capa de datos».
+
+## Actualización Tarea 4 («[completar: fecha]»)
+| Riesgo | Pregunta | Estado tras la Tarea 4 | Evidencia |
+|---|---|---|---|
+| R-10 Datos personales sin clasificar, cifrado no verificado y transferencia internacional sin evaluar | SEC 7, 8 y 9 | Mitigado en dev: inventario y clasificación (ADR-0007), cifrado SSE-KMS por dominio verificado objeto a objeto, TLS en tránsito; la transferencia internacional queda evaluada y con decisión documentada | ADR-0007, `storage/evidencias/` |
+| R-09 Credenciales compartidas | SEC 2 y 3 | Mitigado en el almacenamiento: una cuenta por servicio con política de mínimo privilegio y pruebas de acceso denegado | `storage/politicas/`, matriz de accesos |
+| R-02 Respaldo nunca restaurado | REL 9 | Reforzado: segunda copia (repo2) con verificación (`pgbackrest verify`) y restauración de prueba | Informe de la Tarea 4 |
+
+Hito sugerido en AWS Well-Architected Tool: «T4 - Almacenamiento de objetos».

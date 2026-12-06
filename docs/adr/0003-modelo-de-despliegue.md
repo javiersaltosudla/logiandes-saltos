@@ -46,3 +46,8 @@ Se adoptará la alternativa de implementación en us-east-1, con 2 zonas de disp
 - Se agregó un NAT Gateway opcional (`enable_nat_gateway`) solo para instalar paquetes en las subredes privadas; se desactiva cuando no se usa para no pagar el costo por hora.
 - Los respaldos de pgBackRest viajan a S3 por un endpoint de tipo Gateway, sin pasar por Internet ni por el NAT.
 - El bucket de respaldos vive en `infra/bootstrap`, fuera del ciclo de vida del entorno `dev`, para conservar el repositorio hasta su migración en la Tarea 4.
+
+## Notas de implementación (Tarea 4)
+- El almacenamiento de objetos se despliega en una VM de la subred de datos de us-east-1b (10.0.22.30) con cuatro unidades EBS y el fork PGSTY Silo (ADR-0008).
+- El bucket de respaldos de `infra/bootstrap` se conserva como repo1 de pgBackRest; el almacenamiento propio se agrega como repo2 en lugar de reemplazarlo, para tener dos copias con controles distintos.
+- La condición de «cifrado con claves propias» de este ADR se materializa con KES y OpenBao (fork de HashiCorp Vault); la residencia de los datos y de las claves se decide en ADR-0007.

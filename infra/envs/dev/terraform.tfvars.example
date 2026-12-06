@@ -18,3 +18,10 @@ enable_nat_gateway = true
 enable_restore_node = false
 
 # Los secretos NO van aqui: se cargan como variables de entorno TF_VAR_* (ver data/README.md).
+
+# --- Tarea 4: almacenamiento de objetos ---
+# VM con Silo/MinIO distribuido, KES y OpenBao (Docker Compose). Requiere el NAT Gateway activo.
+enable_storage = true
+# Ruta nueva del repositorio de pgBackRest en S3 (repo1): el cluster de la Tarea 3 se vuelve a
+# crear y pgBackRest rechaza un repositorio que contiene respaldos de otro cluster.
+pgbackrest_repo_path = "/logiandes/dev-t4"

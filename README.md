@@ -19,6 +19,7 @@ Documento vivo de arquitectura de la plataforma logística **LogiAndes** (caso d
 | `docs/evidencias/tarea2/` | Salidas de validación, plan/apply y prueba de falla (Tarea 2) |
 | `infra/` | Infraestructura como código con OpenTofu: módulos `network`, `compute` y `database`, entorno `dev` y `bootstrap` (estado remoto y bucket de respaldos) |
 | `data/` | Capa de datos (Tarea 3): configuración de Patroni, etcd, HAProxy y pgBackRest, scripts de prueba y evidencias |
+| `storage/` | Almacenamiento de objetos (Tarea 4): Silo distribuido con EC:2 y TLS, KES + OpenBao, políticas IAM y scripts |
 
 ## Cómo ver los diagramas
 Requiere Docker.
@@ -38,6 +39,8 @@ Abrir http://localhost:8080. (Si se utiliza PowerShell, reemplazar `$PWD` por `$
 - ADR-0004 Mensajería asíncrona con Amazon SQS
 - ADR-0005 Acceso administrativo mediante bastión con llaves SSH
 - ADR-0006 Modo de replicación de la base transaccional
+- ADR-0007 Residencia de los datos y custodia de las claves
+- ADR-0008 Almacenamiento de objetos con PGSTY Silo (MinIO archivado)
 
 ## Infraestructura (Tarea 2)
 Requisitos: OpenTofu >= 1.10, AWS CLI v2 con credenciales configuradas y una clave `~/.ssh/logiandes_ed25519`.
@@ -69,3 +72,6 @@ Ruta A: PostgreSQL 16 con Patroni y etcd en tres VM de las subredes de datos, HA
 source ~/.logiandes-secretos.env            # 3. secretos como variables de entorno (fuera de Git)
 (cd infra/envs/dev && tofu apply)           # 4. entorno dev con la capa de datos
 ```
+
+## Almacenamiento de objetos (Tarea 4)
+El proyecto comunitario MinIO está archivado y sin imágenes publicadas; se usa su fork **PGSTY Silo** (ADR-0008): cuatro nodos con EC:2 y TLS, cifrado SSE-KMS con KES y OpenBao (fork de Vault), buckets `pg-backups`, `documentos` y `evidencias`, y pgBackRest como `repo2`. Procedimiento y pruebas en `storage/README.md`; residencia de los datos en ADR-0007.

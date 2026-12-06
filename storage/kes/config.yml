@@ -1,0 +1,60 @@
+# KES (fork de PGSTY) para el cluster Silo de LogiAndes (Tarea 4).
+# Los valores ${...} se leen de variables de entorno (compose/.env): ningun secreto en Git.
+address: 0.0.0.0:7373
+
+admin:
+  identity: disabled          # sin identidad de administrador: nadie administra KES por la API
+
+tls:
+  key: /certs/kes.key
+  cert: /certs/kes.crt
+  # Los nodos Silo se autentican con una API key (certificado de cliente derivado):
+  # KES exige certificado de cliente (mTLS) y lo asocia a la politica por su identidad.
+
+cache:
+  expiry:
+    any: 1m                   # laboratorio: corto, para ver el efecto de sellar OpenBao
+    unused: 20s
+    offline: 0s               # sin cache cuando OpenBao no responde
+
+log:
+  error: on
+  audit: on
+
+policy:
+  silo:
+    allow:
+      - /v1/key/create/*
+      - /v1/key/generate/*
+      - /v1/key/decrypt/*
+      - /v1/key/describe/*
+      - /v1/key/bulk/decrypt
+      - /v1/key/list/*
+      - /v1/status
+      - /v1/metrics
+      - /v1/log/audit
+      - /v1/log/error
+    # Retiro de claves tras una rotacion: scripts/retirar-clave.sh agrega aqui
+    # /v1/key/generate/<clave-antigua> (no genera claves de datos nuevas con ella, pero
+    # sigue descifrando los objetos que ya la usan).
+    deny: []
+    identities:
+      - ${MINIO_KES_IDENTITY}
+
+keys:
+  - name: logiandes-predeterminada  # clave por defecto de Silo (configuracion interna y SSE-S3)
+
+keystore:
+  vault:                       # OpenBao usa el almacen "vault" de KES (misma API que Vault)
+    endpoint: https://openbao:8200
+    engine: kv
+    version: v2
+    prefix: kes
+    approle:
+      engine: approle
+      id: ${BAO_APPROLE_ID}
+      secret: ${BAO_APPROLE_SECRET}
+    tls:
+      ca: /certs/ca.crt
+    status:
+      ping: 10s

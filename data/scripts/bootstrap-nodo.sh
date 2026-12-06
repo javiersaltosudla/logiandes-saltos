@@ -117,6 +117,10 @@ configurar_restore() {
   log "Nodo de restauracion listo. Verifique con: sudo -u postgres pgbackrest --stanza=logiandes info"
 }
 
+# Tarea 4: apt solo por IPv4 (la subred privada no tiene salida IPv6; en la Tarea 3 un intento
+# por IPv6 dejo a pg1 sin paquetes y hubo que repetir el bootstrap).
+echo 'Acquire::ForceIPv4 "true";' > /etc/apt/apt.conf.d/99-forzar-ipv4
+
 log "Inicio del bootstrap: rol=${ROLE} nodo=${NODE_NAME} ip=${NODE_IP}"
 case "${ROLE}" in
   pg) configurar_pg ;;

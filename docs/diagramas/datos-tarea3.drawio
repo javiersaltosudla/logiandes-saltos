@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram id="datos-tarea3" name="Capa de datos Tarea 3">
-    <mxGraphModel dx="1119" dy="675" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+    <mxGraphModel dx="1497" dy="903" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -55,7 +55,7 @@
         <mxCell id="c19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEDEC;strokeColor=#922B21;" value="pg1 10.0.21.11&lt;br&gt;PostgreSQL 16 + Patroni + etcd&lt;br&gt;(primario inicial)" vertex="1">
           <mxGeometry height="70" width="210" x="95" y="520" as="geometry" />
         </mxCell>
-        <mxCell id="c22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;dashed=1;" value="pgrestore 10.0.22.20&lt;br&gt;PITR aislada (solo en el Paso 4)&lt;br&gt;sin Patroni ni HAProxy" vertex="1">
+        <mxCell id="c22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;dashed=1;" value="pgrestore 10.0.22.20&lt;br&gt;PITR aislada (solo durante la restauración)&lt;br&gt;sin Patroni ni HAProxy" vertex="1">
           <mxGeometry height="70" width="250" x="700" y="660" as="geometry" />
         </mxCell>
         <mxCell id="c23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F3F4;" value="etcd ×3: consenso y bloqueo de líder (2379-2380)" vertex="1">

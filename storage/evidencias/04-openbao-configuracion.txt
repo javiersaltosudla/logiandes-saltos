@@ -1,0 +1,37 @@
+Token raiz de OpenBao: 
+Success! Enabled the kv secrets engine at: kv/
+Success! Uploaded policy: kes
+Success! Enabled approle auth method at: approle/
+Success! Data written to: auth/approle/role/kes
+== Motores de secretos, metodos de autenticacion y auditoria
+Path          Type         Accessor              Description
+----          ----         --------              -----------
+cubbyhole/    cubbyhole    cubbyhole_c2283632    per-token private secret storage
+identity/     identity     identity_cf974e04     identity store
+kv/           kv           kv_aaeaed03           n/a
+sys/          system       system_fd4957a2       system endpoints used for control, policy and debugging
+Path        Type       Accessor                 Description                Version
+----        ----       --------                 -----------                -------
+approle/    approle    auth_approle_a1155980    n/a                        n/a
+token/      token      auth_token_4f93f11d      token based credentials    n/a
+Path     Type    Description
+----     ----    -----------
+file/    file    Cada operacion de KES y de los administradores queda registrada
+Key                        Value
+---                        -----
+bind_secret_id             true
+local_secret_ids           false
+secret_id_bound_cidrs      <nil>
+secret_id_num_uses         0
+secret_id_ttl              0s
+token_bound_cidrs          []
+token_explicit_max_ttl     0s
+token_max_ttl              4h
+token_no_default_policy    false
+token_num_uses             0
+token_period               0s
+token_policies             [kes]
+token_strictly_bind_ip     false
+token_ttl                  1h
+token_type                 default
+AppRole 'kes' creado; role_id y secret_id guardados en compose/.env (permisos 600).

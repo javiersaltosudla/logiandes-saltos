@@ -1,0 +1,15 @@
+[2026-12-07T01:56:15.735Z] Inicio de la restauracion desde repo2
+2026-12-07 01:56:15.766 P00   INFO: restore command begin 2.60.1: --archive-mode=off --exec-id=5824-3d9d1e75 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/16/patroni --process-max=2 --repo=2 --repo1-cipher-pass=<redacted> --repo2-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo2-cipher-type=aes-256-cbc --repo1-path=/logiandes/dev-t4 --repo2-path=/logiandes/dev-t4 --repo1-s3-bucket=logiandes-pgbackrest-412086044927 --repo2-s3-bucket=pg-backups --repo1-s3-endpoint=s3.us-east-1.amazonaws.com --repo2-s3-endpoint=10.0.22.30 --repo2-s3-key=<redacted> --repo2-s3-key-secret=<redacted> --repo1-s3-key-type=auto --repo2-s3-key-type=shared --repo1-s3-region=us-east-1 --repo2-s3-region=us-east-1 --repo2-s3-uri-style=path --repo2-storage-ca-file=/etc/postgresql-tls/ca.crt --repo2-storage-port=9000 --repo2-storage-verify-tls --repo1-type=s3 --repo2-type=s3 --spool-path=/var/spool/pgbackrest --stanza=logiandes --target-action=promote --type=immediate
+2026-12-07 01:56:15.797 P00   INFO: repo2: restore backup set 20261207-012920F, recovery will start at 2026-12-07 01:29:20
+2026-12-07 01:56:19.898 P00   INFO: write updated /var/lib/postgresql/16/patroni/postgresql.auto.conf
+2026-12-07 01:56:19.958 P00   INFO: restore global/pg_control (performed last to ensure aborted restores cannot be started)
+2026-12-07 01:56:19.960 P00   INFO: restore size = 31.7MB, file total = 1280
+2026-12-07 01:56:19.960 P00   INFO: restore command end: completed successfully (4197ms)
+waiting for server to start.... done
+server started
+Copia desde repo2 ........ 4.2 s
+Recuperacion y promocion .. 1.7 s
+Total ..................... 6.0 s
+pedidos=20000 suma=10097240.00 huella=4541a4383145917a432af441d6e6adf2
+[2026-12-07T01:56:21.781Z] Restauracion desde repo2 terminada.
+PRIMARIO pedidos=20000 suma=10097240.00 huella=4541a4383145917a432af441d6e6adf2

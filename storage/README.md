@@ -55,7 +55,7 @@ scripts/crear-cuentas.sh                                # políticas y cuentas p
 # pg1, pg2 y pg3
 sudo logiandes-configurar-repo2.sh respaldo
 # primario
-sudo -u postgres pgbackrest --stanza=logiandes --repo=2 stanza-create
+sudo -u postgres pgbackrest --stanza=logiandes stanza-create   # crea la stanza en todos los repos (repo1 ya existe)
 sudo -u postgres pgbackrest --stanza=logiandes --repo=2 check
 sudo -u postgres logiandes-respaldo.sh full 2
 sudo -u postgres pgbackrest --stanza=logiandes --repo=2 verify
@@ -63,6 +63,6 @@ sudo -u postgres pgbackrest --stanza=logiandes --repo=2 verify
 sudo logiandes-configurar-repo2.sh restauracion
 sudo logiandes-restaurar-prueba-repo2.sh
 ```
-La cuenta `svc-pgbackrest` no puede borrar, por eso `expire-auto=n`: el repo1 se expira en `logiandes-respaldo.sh` y el repo2 con `logiandes-expirar-repo2.sh` (cuenta `svc-pgbackrest-expire`, que no puede purgar versiones). El ciclo de vida del bucket elimina las versiones no actuales a los 7 días.
+La cuenta `svc-pgbackrest` no puede borrar datos: solo el puntero `latest`, que pgBackRest reescribe al final de cada respaldo (sin esa excepción el respaldo termina con 403), y nunca versiones. Por eso `expire-auto=n`: el repo1 se expira en `logiandes-respaldo.sh` y el repo2 con `logiandes-expirar-repo2.sh` (cuenta `svc-pgbackrest-expire`, que no puede purgar versiones). El ciclo de vida del bucket elimina las versiones no actuales a los 7 días.
 
 Antes de apagar o destruir el almacenamiento, desactive el repo2 en los nodos (`sudo logiandes-configurar-repo2.sh quitar`): con el repo2 inaccesible, el archivado de WAL falla y el WAL se acumula en el primario.

@@ -1,0 +1,35 @@
+CUENTA                 | OPERACION                                      | ESPERADO  | REAL      | VEREDICTO
+svc-pgbackrest         | escribir pg-backups/prueba/obj.txt             | PERMITIDO | PERMITIDO | OK
+svc-pgbackrest         | leer pg-backups/prueba/obj.txt                 | PERMITIDO | PERMITIDO | OK
+svc-pgbackrest         | listar pg-backups                              | PERMITIDO | PERMITIDO | OK
+svc-pgbackrest         | borrar pg-backups/prueba/obj.txt               | DENEGADO  | DENEGADO  | OK
+      -> mc: <ERROR> Failed to remove `logiandes/pg-backups/prueba/obj.txt`. Access Denied.
+svc-pgbackrest         | listar documentos                              | DENEGADO  | DENEGADO  | OK
+      -> mc: <ERROR> Unable to list folder. Access Denied.
+svc-pgbackrest         | administrar (listar usuarios)                  | DENEGADO  | DENEGADO  | OK
+      -> mc: <ERROR> Unable to list user. Access Denied.
+svc-pgbackrest-expire  | borrar una version concreta (purga)            | DENEGADO  | DENEGADO  | OK
+      -> mc: <ERROR> Failed to remove `logiandes/pg-backups/prueba/obj.txt`. Access Denied.
+svc-pgbackrest-expire  | borrar pg-backups/prueba/obj.txt               | PERMITIDO | PERMITIDO | OK
+svc-pgrestore          | listar pg-backups                              | PERMITIDO | PERMITIDO | OK
+svc-pgrestore          | escribir pg-backups                            | DENEGADO  | DENEGADO  | OK
+      -> mc: <ERROR> Failed to copy `/muestras/prueba.txt`. Insufficient permissions to access this path `https://s3.da
+svc-documentos         | escribir documentos/prueba.txt                 | PERMITIDO | PERMITIDO | OK
+svc-documentos         | leer documentos/prueba.txt                     | PERMITIDO | PERMITIDO | OK
+svc-documentos         | borrar documentos/prueba.txt                   | DENEGADO  | DENEGADO  | OK
+      -> mc: <ERROR> Failed to remove `logiandes/documentos/prueba.txt`. Access Denied.
+svc-documentos         | escribir evidencias                            | DENEGADO  | DENEGADO  | OK
+      -> mc: <ERROR> Failed to copy `/muestras/prueba.txt`. Insufficient permissions to access this path `https://s3.da
+svc-documentos         | leer pg-backups                                | DENEGADO  | DENEGADO  | OK
+      -> mc: <ERROR> Unable to list folder. Access Denied.
+svc-evidencias         | escribir evidencias/prueba.txt                 | PERMITIDO | PERMITIDO | OK
+svc-evidencias         | leer documentos/prueba.txt                     | DENEGADO  | DENEGADO  | OK
+      -> mc: <ERROR> Unable to read from `logiandes/documentos/prueba.txt`. Insufficient permissions to access this pat
+auditoria              | listar buckets                                 | PERMITIDO | PERMITIDO | OK
+auditoria              | leer documentos/prueba.txt                     | PERMITIDO | PERMITIDO | OK
+auditoria              | listar versiones de pg-backups                 | PERMITIDO | PERMITIDO | OK
+auditoria              | escribir documentos                            | DENEGADO  | DENEGADO  | OK
+      -> mc: <ERROR> Failed to copy `/muestras/prueba.txt`. Insufficient permissions to access this path `https://s3.da
+auditoria              | borrar evidencias/prueba.txt                   | DENEGADO  | DENEGADO  | OK
+      -> mc: <ERROR> Failed to remove `logiandes/evidencias/prueba.txt`. Access Denied.
+Resultado: 22 pruebas como se esperaba, 0 con resultado distinto. Detalle: evidencias/matriz-accesos-20261206-232036.txt

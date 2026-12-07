@@ -26,10 +26,19 @@
       ]
     },
     {
-      "Sid": "SinBorrado",
+      "Sid": "BorrarSoloPunteroLatest",
+      "Effect": "Allow",
+      "Action": [
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::pg-backups/*/backup/*/latest"
+      ]
+    },
+    {
+      "Sid": "SinPurgaDeVersiones",
       "Effect": "Deny",
       "Action": [
-        "s3:DeleteObject",
         "s3:DeleteObjectVersion"
       ],
       "Resource": [

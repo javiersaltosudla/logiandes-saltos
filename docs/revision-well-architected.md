@@ -37,7 +37,7 @@ Mediciones de la capa de datos (detalle en `data/evidencias/` y en el informe de
 
 Hito sugerido en AWS Well-Architected Tool: «T3 - Capa de datos».
 
-## Actualización Tarea 4 («[completar: fecha]»)
+## Actualización Tarea 4 (2026-12-07)
 | Riesgo | Pregunta | Estado tras la Tarea 4 | Evidencia |
 |---|---|---|---|
 | R-10 Datos personales sin clasificar, cifrado no verificado y transferencia internacional sin evaluar | SEC 7, 8 y 9 | Mitigado en dev: inventario y clasificación (ADR-0007), cifrado SSE-KMS por dominio verificado objeto a objeto, TLS en tránsito; la transferencia internacional queda evaluada y con decisión documentada | ADR-0007, `storage/evidencias/` |

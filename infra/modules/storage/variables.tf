@@ -21,7 +21,7 @@ variable "private_ip" {
 variable "instance_type" {
   description = "Tipo de instancia (4 nodos Silo, HAProxy, KES y OpenBao en contenedores; 4 GiB de RAM)."
   type        = string
-  default     = "t3.medium"
+  default     = "c7i-flex.large"
 }
 
 variable "root_volume_gb" {

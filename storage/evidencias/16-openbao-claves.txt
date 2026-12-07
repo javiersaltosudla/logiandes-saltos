@@ -1,0 +1,17 @@
+Keys
+----
+clave-documentos
+clave-documentos-2
+clave-evidencias
+clave-respaldos
+logiandes-predeterminada
+2026-12-06T23:36:48.304447287Z	approle	read	kv/data/kes/clave-documentos-2
+2026-12-06T23:36:49.280652175Z	approle	read	kv/data/kes/clave-documentos
+2026-12-06T23:37:42.690996847Z	approle	read	kv/data/kes/logiandes-predeterminada
+2026-12-06T23:38:17.546766639Z	approle	read	kv/data/kes/clave-documentos-2
+2026-12-06T23:42:32.846974176Z	approle	read	kv/data/kes/logiandes-predeterminada
+2026-12-06T23:42:32.938799613Z	approle	read	kv/data/kes/logiandes-predeterminada
+2026-12-06T23:42:38.254996418Z	approle	read	kv/data/kes/clave-documentos-2
+2026-12-06T23:43:41.629475641Z	approle	read	kv/data/kes/logiandes-predeterminada
+2026-12-06T23:44:18.188415155Z	root	list	kv/metadata/kes/
+2026-12-06T23:44:41.629572504Z	approle	read	kv/data/kes/logiandes-predeterminada

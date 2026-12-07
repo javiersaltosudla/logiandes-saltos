@@ -1,0 +1,22 @@
+== minio/public.crt
+subject=CN = s3.datos.logiandes.local
+issuer=CN = LogiAndes CA de laboratorio
+notAfter=Dec  6 20:50:48 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:minio1, DNS:minio2, DNS:minio3, DNS:minio4, DNS:s3.datos.logiandes.local, DNS:localhost, IP Address:10.0.22.30, IP Address:127.0.0.1
+/home/javier/logiandes-saltos/storage/tls/minio/public.crt: OK
+== kes/kes.crt
+subject=CN = kes
+issuer=CN = LogiAndes CA de laboratorio
+notAfter=Dec  6 20:50:48 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:kes, DNS:localhost, IP Address:127.0.0.1
+/home/javier/logiandes-saltos/storage/tls/kes/kes.crt: OK
+== openbao/openbao.crt
+subject=CN = openbao
+issuer=CN = LogiAndes CA de laboratorio
+notAfter=Dec  6 20:50:49 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:openbao, DNS:localhost, IP Address:127.0.0.1
+/home/javier/logiandes-saltos/storage/tls/openbao/openbao.crt: OK
+Certificados creados en /home/javier/logiandes-saltos/storage/tls (fuera de Git).

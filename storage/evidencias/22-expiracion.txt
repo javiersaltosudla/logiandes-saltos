@@ -1,0 +1,50 @@
+2026-12-07 02:05:17.128 P00   INFO: expire command begin 2.60.1: --exec-id=12378-74eed1b5 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --repo=2 --repo1-cipher-pass=<redacted> --repo2-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo2-cipher-type=aes-256-cbc --repo1-path=/logiandes/dev-t4 --repo2-path=/logiandes/dev-t4 --repo1-retention-diff=6 --repo1-retention-full=2 --repo2-retention-full=1 --repo1-retention-full-type=count --repo2-retention-full-type=count --repo1-s3-bucket=logiandes-pgbackrest-412086044927 --repo2-s3-bucket=pg-backups --repo1-s3-endpoint=s3.us-east-1.amazonaws.com --repo2-s3-endpoint=10.0.22.30 --repo2-s3-key=<redacted> --repo2-s3-key-secret=<redacted> --repo1-s3-key-type=auto --repo2-s3-key-type=shared --repo1-s3-region=us-east-1 --repo2-s3-region=us-east-1 --repo2-s3-uri-style=path --repo2-storage-ca-file=/etc/postgresql-tls/ca.crt --repo2-storage-port=9000 --repo2-storage-verify-tls --repo1-type=s3 --repo2-type=s3 --stanza=logiandes
+2026-12-07 02:05:17.165 P00  ERROR: [039]: repo2: HTTP request failed with 403 (Forbidden):
+                                    *** Path/Query ***:
+                                    DELETE /pg-backups/logiandes/dev-t4/backup/logiandes/20261207-011344F/backup.manifest
+                                    *** Request Headers ***:
+                                    authorization: <redacted>
+                                    content-length: 0
+                                    host: 10.0.22.30
+                                    x-amz-content-sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                                    x-amz-date: <redacted>
+                                    *** Response Headers ***:
+                                    accept-ranges: bytes
+                                    content-length: 443
+                                    content-type: application/xml
+                                    date: Mon, 07 Dec 2026 02:05:17 GMT
+                                    server: Silo
+                                    strict-transport-security: max-age=31536000; includeSubDomains
+                                    vary: Origin, Accept-Encoding
+                                    x-amz-id-2: 87ef3db1a67a60b69bcfee10c0874f8a253fc9bc1bf4e58d7314742c975c4eb6
+                                    x-amz-request-id: 18EED67924513769
+                                    x-content-type-options: nosniff
+                                    x-ratelimit-limit: 409
+                                    x-ratelimit-remaining: 409
+                                    x-xss-protection: 1; mode=block
+                                    *** Response Content ***:
+                                    <?xml version="1.0" encoding="UTF-8"?>
+                                    <Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Key>logiandes/dev-t4/backup/logiandes/20261207-011344F/backup.manifest</Key><BucketName>pg-backups</BucketName><Resource>/pg-backups/logiandes/dev-t4/backup/logiandes/20261207-011344F/backup.manifest</Resource><RequestId>18EED67924513769</RequestId><HostId>87ef3db1a67a60b69bcfee10c0874f8a253fc9bc1bf4e58d7314742c975c4eb6</HostId></Error>
+2026-12-07 02:05:17.166 P00  ERROR: [104]: expire command encountered 1 error(s), check the log file for details
+2026-12-07 02:05:17.166 P00   INFO: expire command end: aborted with exception [104]
+Clave secreta de svc-pgbackrest-expire: 
+2026-12-07 02:05:47.041 P00   INFO: expire command begin 2.60.1: --exec-id=12460-a1fc6d58 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --repo=2 --repo1-cipher-pass=<redacted> --repo2-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo2-cipher-type=aes-256-cbc --repo1-path=/logiandes/dev-t4 --repo2-path=/logiandes/dev-t4 --repo1-retention-diff=6 --repo1-retention-full=2 --repo2-retention-full=1 --repo1-retention-full-type=count --repo2-retention-full-type=count --repo1-s3-bucket=logiandes-pgbackrest-412086044927 --repo2-s3-bucket=pg-backups --repo1-s3-endpoint=s3.us-east-1.amazonaws.com --repo2-s3-endpoint=10.0.22.30 --repo2-s3-key=<redacted> --repo2-s3-key-secret=<redacted> --repo1-s3-key-type=auto --repo2-s3-key-type=shared --repo1-s3-region=us-east-1 --repo2-s3-region=us-east-1 --repo2-s3-uri-style=path --repo2-storage-ca-file=/etc/postgresql-tls/ca.crt --repo2-storage-port=9000 --repo2-storage-verify-tls --repo1-type=s3 --repo2-type=s3 --stanza=logiandes
+2026-12-07 02:05:47.079 P00   INFO: repo2: expire full backup 20261207-011344F
+2026-12-07 02:05:47.089 P00   INFO: repo2: expire full backup 20261207-012920F
+2026-12-07 02:05:47.114 P00   INFO: repo2: remove expired backup 20261207-012920F
+2026-12-07 02:05:50.145 P00   INFO: repo2: remove expired backup 20261207-011344F
+2026-12-07 02:05:53.274 P00   INFO: repo2: 16-1 remove archive, start = 00000001000000000000000C, stop = 000000010000000000000015
+2026-12-07 02:05:53.280 P00   INFO: expire command end: completed successfully (6242ms)
+stanza: logiandes
+    status: ok
+    cipher: aes-256-cbc
+
+    db (current)
+        wal archive min/max (16): 000000010000000000000016/000000010000000000000017
+
+        full backup: 20261207-020315F
+            timestamp start/stop: 2026-12-07 02:03:15+00 / 2026-12-07 02:03:40+00
+            wal start/stop: 000000010000000000000016 / 000000010000000000000017
+            database size: 31.7MB, database backup size: 31.7MB
+            repo2: backup set size: 4.4MB, backup size: 4.4MB
+Connection to 10.0.21.13 closed.

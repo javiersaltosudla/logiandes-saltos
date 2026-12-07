@@ -1,0 +1,18 @@
+Key                     Value
+---                     -----
+Seal Type               shamir
+Initialized             true
+Sealed                  false
+Total Shares            3
+Threshold               2
+Version                 2.7.3
+Commit Date             2026-11-19T20:06:41Z
+Storage Type            raft
+Cluster Name            vault-cluster-655e19b3
+Cluster ID              de022a7b-6748-67d1-dc2a-1e4a3f8888cd
+HA Enabled              true
+HA Cluster              https://openbao:8201
+HA Mode                 active
+Active Since            2026-12-06T21:55:28.510179379Z
+Raft Committed Index    34
+Raft Applied Index      34

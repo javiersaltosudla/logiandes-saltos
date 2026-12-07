@@ -1,0 +1,11 @@
+Can't use SSL_get_servername
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_128_GCM_SHA256
+Peer certificate: CN = s3.datos.logiandes.local
+Hash used: SHA256
+Signature type: ECDSA
+Verification: OK
+HTTPS con CA: 200
+HTTP sin TLS: 400
+consola 9001: no accesible desde la red (correcto)

@@ -1,0 +1,82 @@
+== 23:29:29 Etapa 0: 4/4 nodos en linea
+●  minio1:9000
+   Uptime: 45 minutes
+   Version: 2026-11-12T00:00:00Z
+   Network: 4/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+●  minio2:9000
+   Uptime: 45 minutes
+   Version: 2026-11-12T00:00:00Z
+   Network: 4/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+●  minio3:9000
+   Uptime: 45 minutes
+   Version: 2026-11-12T00:00:00Z
+   Network: 4/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+●  minio4:9000
+   Uptime: 45 minutes
+   Version: 2026-11-12T00:00:00Z
+   Network: 4/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+┌──────┬──────────────────────┬─────────────────────┬──────────────┐
+│ Pool │ Drives Usage         │ Erasure stripe size │ Erasure sets │
+│ 1st  │ 2.3% (total: 16 GiB) │ 4                   │ 1            │
+└──────┴──────────────────────┴─────────────────────┴──────────────┘
+
+117 B Used, 3 Buckets, 3 Objects, 3 Versions, 1 Delete Marker
+4 drives online, 0 drives offline, EC:2
+[23:29:30] escribir documentos/falla/antes.bin                EXITO
+== 23:29:30 Etapa 1: se detiene minio3 (3/4 en linea)
+[23:29:35] leer documentos/falla/antes.bin                    EXITO
+[23:29:36] escribir documentos/falla/con-3-nodos.bin          EXITO
+== 23:29:36 Etapa 2: se detiene ademas minio4 (2/4 en linea)
+[23:29:52] leer documentos/falla/antes.bin                    FALLA
+[23:30:02] leer documentos/falla/con-3-nodos.bin              EXITO
+[23:30:21] escribir documentos/falla/con-2-nodos.bin (se espera FALLA) FALLA
+Integridad con 2/4 nodos: original=2efe20d7af471175... leido=2efe20d7af471175...
+== 23:30:22 Etapa 3: se reinician minio3 y minio4; reparacion automatica (healing)
+●  minio1:9000
+   Uptime: 47 minutes
+   Version: 2026-11-12T00:00:00Z
+   Network: 4/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+●  minio2:9000
+   Uptime: 47 minutes
+   Version: 2026-11-12T00:00:00Z
+   Network: 4/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+●  minio3:9000
+   Uptime: 20 seconds
+   Version: 2026-11-12T00:00:00Z
+   Network: 4/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+●  minio4:9000
+   Uptime: 20 seconds
+   Version: 2026-11-12T00:00:00Z
+   Network: 4/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+┌──────┬──────────────────────┬─────────────────────┬──────────────┐
+│ Pool │ Drives Usage         │ Erasure stripe size │ Erasure sets │
+│ 1st  │ 2.4% (total: 16 GiB) │ 4                   │ 1            │
+└──────┴──────────────────────┴─────────────────────┴──────────────┘
+
+10 MiB Used, 3 Buckets, 5 Objects, 5 Versions, 1 Delete Marker
+4 drives online, 0 drives offline, EC:2
+[23:30:43] escribir documentos/falla/despues.bin              EXITO

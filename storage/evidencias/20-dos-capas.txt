@@ -1,0 +1,29 @@
+[2026-12-07 01:29:46 UTC] 1.8KiB STANDARD backup.info
+[2026-12-07 01:29:46 UTC] 1.8KiB STANDARD backup.info.copy
+[2026-12-07 01:36:45 UTC]     0B 20261207-011344F/
+[2026-12-07 01:36:45 UTC]     0B 20261207-012920F/
+[2026-12-07 01:36:45 UTC]     0B backup.history/
+Name      : backup.info
+Date      : 2026-12-07 01:29:46 UTC 
+Size      : 1.8 KiB 
+ETag      : 4e566161179a7aac5c2348dcccba93e2 
+VersionID : 8030c7c1-6ebc-41b0-930f-86f381d6546d 
+Type      : file 
+Encryption: SSE-KMS (arn:aws:kms:clave-respaldos)
+Metadata  :
+  Content-Type: binary/octet-stream 
+
+Name      : backup.info.copy
+Date      : 2026-12-07 01:29:46 UTC 
+Size      : 1.8 KiB 
+ETag      : 512a9caf48aeaf733f5c311de019eabc 
+VersionID : 041901a1-2806-493f-8c5a-e36c2bb17bc0 
+Type      : file 
+Encryption: SSE-KMS (arn:aws:kms:clave-respaldos)
+Metadata  :
+  Content-Type: binary/octet-stream 
+
+00000000: 5361 6c74 6564 5f5f d635 20df e789 de24  Salted__.5 ....$
+00000010: 5e80 7b17 06f8 c9a0 6181 b626 2638 7379  ^.{.....a..&&8sy
+00000020: 3334 f585 bcdb 7879 2a0c b787 cf79 18e2  34....xy*....y..
+Archivos en /mnt/data1 con la cabecera Salted__: 0

@@ -1,0 +1,19 @@
+    deny:
+      - /v1/key/generate/clave-documentos
+    identities:
+      - ${MINIO_KES_IDENTITY}
+ Container logiandes-almacenamiento-openbao-1  Running
+ Container logiandes-almacenamiento-kes-1  Recreate
+ Container logiandes-almacenamiento-kes-1  Recreated
+ Container logiandes-almacenamiento-kes-1  Starting
+ Container logiandes-almacenamiento-kes-1  Started
+== Escribir con la clave retirada (se espera error):
+`/muestras/retiro.txt` -> `logiandes/documentos/retiro.txt`
+mc: <ERROR> Failed to copy `/muestras/retiro.txt`. insufficient permissions to perform KMS operation
+
+OK: KES rechaza generar DEK con clave-documentos
+== Leer una version antigua cifrada con la clave retirada (se espera exito):
+VersionID : 0c9f8fba-bb1f-496a-b2da-422bfd9d118f 
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos)
+%PDF-1.4
+% guia-0000 guia de remision (prueba)

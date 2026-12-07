@@ -104,7 +104,7 @@ variable "enable_storage" {
 }
 
 variable "storage_instance_type" {
-  description = "Tipo de instancia del almacenamiento (cuatro nodos Silo, HAProxy, KES y OpenBao en contenedores)."
+  description = "Tipo de instancia del almacenamiento (cuatro nodos Silo, HAProxy, KES y OpenBao; 2 vCPU y 4 GiB). c7i-flex.large es elegible para la capa gratuita; t3.medium no lo es en cuentas con el plan gratuito."
   type        = string
-  default     = "t3.medium"
+  default     = "c7i-flex.large"
 }

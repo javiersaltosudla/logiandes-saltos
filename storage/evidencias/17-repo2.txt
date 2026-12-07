@@ -1,0 +1,48 @@
+2026-12-06 23:55:27.568 P00   INFO: stanza-create command begin 2.60.1: --exec-id=10631-bab82725 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/16/patroni --pg1-socket-path=/var/run/postgresql --repo1-cipher-pass=<redacted> --repo2-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo2-cipher-type=aes-256-cbc --repo1-path=/logiandes/dev-t4 --repo2-path=/logiandes/dev-t4 --repo1-s3-bucket=logiandes-pgbackrest-XXXXXXXXXXXX --repo2-s3-bucket=pg-backups --repo1-s3-endpoint=s3.us-east-1.amazonaws.com --repo2-s3-endpoint=10.0.22.30 --repo2-s3-key=<redacted> --repo2-s3-key-secret=<redacted> --repo1-s3-key-type=auto --repo2-s3-key-type=shared --repo1-s3-region=us-east-1 --repo2-s3-region=us-east-1 --repo2-s3-uri-style=path --repo2-storage-ca-file=/etc/postgresql-tls/ca.crt --repo2-storage-port=9000 --repo2-storage-verify-tls --repo1-type=s3 --repo2-type=s3 --stanza=logiandes
+2026-12-06 23:55:27.577 P00   INFO: stanza-create for stanza 'logiandes' on repo1
+2026-12-06 23:55:27.821 P00   INFO: stanza 'logiandes' already exists on repo1 and is valid
+2026-12-06 23:55:27.821 P00   INFO: stanza-create for stanza 'logiandes' on repo2
+2026-12-06 23:55:27.875 P00   INFO: stanza-create command end: completed successfully (310ms)
+2026-12-06 23:55:44.052 P00   INFO: check command begin 2.60.1: --exec-id=10716-d29e7d6f --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/16/patroni --pg1-socket-path=/var/run/postgresql --repo1-cipher-pass=<redacted> --repo2-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo2-cipher-type=aes-256-cbc --repo1-path=/logiandes/dev-t4 --repo2-path=/logiandes/dev-t4 --repo1-s3-bucket=logiandes-pgbackrest-XXXXXXXXXXXX --repo2-s3-bucket=pg-backups --repo1-s3-endpoint=s3.us-east-1.amazonaws.com --repo2-s3-endpoint=10.0.22.30 --repo2-s3-key=<redacted> --repo2-s3-key-secret=<redacted> --repo1-s3-key-type=auto --repo2-s3-key-type=shared --repo1-s3-region=us-east-1 --repo2-s3-region=us-east-1 --repo2-s3-uri-style=path --repo2-storage-ca-file=/etc/postgresql-tls/ca.crt --repo2-storage-port=9000 --repo2-storage-verify-tls --repo1-type=s3 --repo2-type=s3 --stanza=logiandes
+2026-12-06 23:55:44.061 P00   INFO: check repo1 configuration (primary)
+2026-12-06 23:55:44.214 P00   INFO: check repo2 configuration (primary)
+2026-12-06 23:55:44.290 P00   INFO: check repo1 archive for WAL (primary)
+2026-12-06 23:55:44.967 P00   INFO: WAL segment 00000001000000000000000C successfully archived to '/logiandes/dev-t4/archive/logiandes/16-1/0000000100000000/00000001000000000000000C-29e71de8fd89c97f4b88321e1ae66738b06e3223.gz' on repo1
+2026-12-06 23:55:44.967 P00   INFO: check repo2 archive for WAL (primary)
+2026-12-06 23:55:44.972 P00   INFO: WAL segment 00000001000000000000000C successfully archived to '/logiandes/dev-t4/archive/logiandes/16-1/0000000100000000/00000001000000000000000C-29e71de8fd89c97f4b88321e1ae66738b06e3223.gz' on repo2
+2026-12-06 23:55:44.972 P00   INFO: check command end: completed successfully (923ms)
+stanza: logiandes
+    status: mixed
+        repo1: ok
+        repo2: error (no valid backups)
+    cipher: aes-256-cbc
+
+    db (current)
+        wal archive min/max (16): 000000010000000000000001/00000001000000000000000C
+
+        full backup: 20261206-204743F
+            timestamp start/stop: 2026-12-06 20:47:43+00 / 2026-12-06 20:48:01+00
+            wal start/stop: 00000001000000000000000A / 00000001000000000000000A
+            database size: 31.7MB, database backup size: 31.7MB
+            repo1: backup set size: 4.4MB, backup size: 4.4MB
+# repo2: almacenamiento de objetos S3 compatible (PGSTY Silo, fork de MinIO) - Tarea 4
+[global]
+repo2-type=s3
+repo2-s3-bucket=pg-backups
+repo2-s3-endpoint=10.0.22.30
+repo2-storage-port=9000
+repo2-s3-region=us-east-1
+repo2-s3-uri-style=path
+repo2-storage-ca-file=/etc/postgresql-tls/ca.crt
+repo2-storage-verify-tls=y
+repo2-s3-key-type=shared
+repo2-s3-key=svc-pgbackrest
+repo2-s3-key-secret=********
+repo2-path=/logiandes/dev-t4
+repo2-cipher-type=aes-256-cbc
+repo2-cipher-pass=********
+repo2-retention-full-type=count
+repo2-retention-full=2
+# La cuenta de respaldo no puede borrar: la expiracion del repo2 la ejecuta otra cuenta
+# (logiandes-expirar-repo2.sh) y la del repo1 la ejecuta logiandes-respaldo.sh de forma explicita.
+expire-auto=n

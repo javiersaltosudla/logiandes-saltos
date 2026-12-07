@@ -1,0 +1,43 @@
+server --certs-dir /certs --console-address :9001 https://minio{1...4}:9000/data
+SERVICE   IMAGE                                               STATUS
+haproxy   docker.io/library/haproxy:2.8                       Up 6 minutes
+kes       docker.io/pgsty/kes:RELEASE.2026-10-26T00-00-00Z    Up 15 minutes
+minio1    docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z   Up 15 minutes
+minio2    docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z   Up 15 minutes
+minio3    docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z   Up 15 minutes
+minio4    docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z   Up 15 minutes
+openbao   docker.io/openbao/openbao:2.7.3                     Up About an hour
+●  minio1:9000
+   Uptime: 15 minutes
+   Version: 2026-11-12T00:00:00Z
+   Network: 4/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+●  minio2:9000
+   Uptime: 15 minutes
+   Version: 2026-11-12T00:00:00Z
+   Network: 4/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+●  minio3:9000
+   Uptime: 15 minutes
+   Version: 2026-11-12T00:00:00Z
+   Network: 4/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+●  minio4:9000
+   Uptime: 15 minutes
+   Version: 2026-11-12T00:00:00Z
+   Network: 4/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+┌──────┬──────────────────────┬─────────────────────┬──────────────┐
+│ Pool │ Drives Usage         │ Erasure stripe size │ Erasure sets │
+│ 1st  │ 2.3% (total: 16 GiB) │ 4                   │ 1            │
+└──────┴──────────────────────┴─────────────────────┴──────────────┘
+
+4 drives online, 0 drives offline, EC:2

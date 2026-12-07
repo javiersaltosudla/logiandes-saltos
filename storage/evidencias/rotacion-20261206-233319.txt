@@ -1,0 +1,40 @@
+== 1. Antes de rotar: objeto con clave-documentos
+Auto encryption 'sse-kms' is enabled with KeyID: clave-documentos
+`/muestras/guia-0000.pdf` -> `logiandes/documentos/guia-0000.pdf`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 47 B  │ 47 B        │ 00m00s   │ 1.89 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+Name      : guia-0000.pdf
+VersionID : 0c9f8fba-bb1f-496a-b2da-422bfd9d118f 
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos)
+== 2. Clave nueva y cambio de la clave por defecto del bucket
+Auto encryption configuration has been set successfully for logiandes/documentos
+Auto encryption 'sse-kms' is enabled with KeyID: clave-documentos-2
+== 3. Objeto nuevo con la clave nueva; el antiguo sigue legible
+`/muestras/guia-0001.pdf` -> `logiandes/documentos/guia-0001.pdf`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 47 B  │ 47 B        │ 00m00s   │ 2.48 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+Name      : guia-0001.pdf
+VersionID : 46b2fa34-0e46-4cc9-953c-837d8366a50e 
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos-2)
+Name      : guia-0000.pdf
+VersionID : 0c9f8fba-bb1f-496a-b2da-422bfd9d118f 
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos)
+%PDF-1.4
+% guia-0000 guia de remision (prueba)
+== 4. (Opcional) Re-cifrado del objeto antiguo con la clave nueva
+`logiandes/documentos/guia-0000.pdf` -> `logiandes/documentos/guia-0000.pdf`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 47 B  │ 47 B        │ 00m00s   │ 2.50 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+Name      : guia-0000.pdf
+VersionID : a62b1d15-9e56-48fb-9dc2-3d79278bb551 
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos-2)
+[2026-12-06 23:33:24 UTC]    47B STANDARD a62b1d15-9e56-48fb-9dc2-3d79278bb551 v2 PUT guia-0000.pdf
+[2026-12-06 23:33:20 UTC]    47B STANDARD 0c9f8fba-bb1f-496a-b2da-422bfd9d118f v1 PUT guia-0000.pdf
+Nota: con versionado, la version anterior sigue cifrada con clave-documentos; por eso
+la clave antigua se RETIRA (no genera DEK nuevas) pero no se DESTRUYE (scripts/retirar-clave.sh).

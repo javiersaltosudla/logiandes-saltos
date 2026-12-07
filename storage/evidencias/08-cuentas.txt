@@ -1,0 +1,31 @@
+Created policy `svc-pgbackrest` successfully.
+Attached Policies: [svc-pgbackrest]
+To User: svc-pgbackrest
+Cuenta svc-pgbackrest creada con la politica svc-pgbackrest
+Created policy `svc-pgrestore` successfully.
+Attached Policies: [svc-pgrestore]
+To User: svc-pgrestore
+Cuenta svc-pgrestore creada con la politica svc-pgrestore
+Created policy `svc-pgbackrest-expire` successfully.
+Attached Policies: [svc-pgbackrest-expire]
+To User: svc-pgbackrest-expire
+Cuenta svc-pgbackrest-expire creada con la politica svc-pgbackrest-expire
+Created policy `svc-documentos` successfully.
+Attached Policies: [svc-documentos]
+To User: svc-documentos
+Cuenta svc-documentos creada con la politica svc-documentos
+Created policy `svc-evidencias` successfully.
+Attached Policies: [svc-evidencias]
+To User: svc-evidencias
+Cuenta svc-evidencias creada con la politica svc-evidencias
+Created policy `auditoria` successfully.
+Attached Policies: [auditoria]
+To User: auditoria
+Cuenta auditoria creada con la politica auditoria
+== Cuentas y politicas
+enabled    svc-evidencias        svc-evidencias      
+enabled    svc-pgbackrest        svc-pgbackrest      
+enabled    svc-pgbackrest-ex...  svc-pgbackrest-ex...
+enabled    svc-pgrestore         svc-pgrestore       
+enabled    auditoria             auditoria           
+enabled    svc-documentos        svc-documentos      

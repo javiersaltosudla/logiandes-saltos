@@ -46,5 +46,8 @@ BAO_UID=$(docker run --rm --entrypoint id "$OPENBAO_IMAGE" -u openbao)
 BAO_GID=$(docker run --rm --entrypoint id "$OPENBAO_IMAGE" -g openbao)
 sudo chown "${BAO_UID}:${BAO_GID}" tls/openbao/openbao.key
 sudo chmod 400 tls/openbao/openbao.key
+# La imagen de OpenBao corre sin privilegios: sus carpetas de datos y de auditoria deben ser
+# suyas, o el entrypoint falla con "chown: /openbao/logs: Permission denied" y se reinicia en bucle.
+sudo chown -R "${BAO_UID}:${BAO_GID}" datos/openbao datos/openbao-logs
 echo "Secretos generados: compose/.env y secretos/servicios.env (permisos 600)."
 echo "Identidad de KES para los nodos (publica): ${IDENTIDAD}"

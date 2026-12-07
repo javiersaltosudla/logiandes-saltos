@@ -12,7 +12,7 @@ digraph G {
     subgraph cluster_datos { label="Subredes de datos (us-east-1a / us-east-1b)"; style="rounded,dashed";
       pg   [label="pg1 · pg2 · pg3\nPostgreSQL + pgBackRest\n(svc-pgbackrest)"];
       rest [label="pgrestore\n(svc-pgrestore, solo lectura)"];
-      subgraph cluster_vm { label="VM storage 10.0.22.30 (t3.medium, Docker Compose)"; style="rounded,filled"; fillcolor="#F3F6F9"; color="#5B6B7A";
+      subgraph cluster_vm { label="VM storage 10.0.22.30 (c7i-flex.large, Docker Compose)"; style="rounded,filled"; fillcolor="#F3F6F9"; color="#5B6B7A";
         hap [label="HAProxy :9000\nTCP passthrough\nchequeo HTTPS", fillcolor="#E8F0FE"];
         subgraph cluster_ec { label="Silo distribuido — EC:2 (2 datos + 2 paridad)"; style="rounded"; color="#2F6FB3";
           m1 [label="minio1\n/mnt/data1 (EBS 8 GiB)", fillcolor="#E8F0FE"];

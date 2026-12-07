@@ -1,7 +1,7 @@
 # ADR-0008: Producto de almacenamiento de objetos y de gestión de claves ante el archivo de MinIO
 
 Estado: Aceptado
-Fecha: «[completar: fecha]»
+Fecha: 2026-12-07
 
 ## Contexto
 El enunciado de la Tarea 4 pide un clúster MinIO distribuido con TLS, código de borrado EC:2, cifrado SSE-KMS con KES y Vault, y pgBackRest como cliente. Al preparar la tarea se verificó que el proyecto comunitario de MinIO ya no está disponible para un despliegue nuevo:

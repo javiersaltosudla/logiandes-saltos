@@ -1,0 +1,35 @@
+2026-12-07 01:29:20.554 P00   INFO: backup command begin 2.60.1: --exec-id=11593-3701a340 --no-expire-auto --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/16/patroni --pg1-socket-path=/var/run/postgresql --process-max=2 --repo=2 --repo1-cipher-pass=<redacted> --repo2-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo2-cipher-type=aes-256-cbc --repo1-path=/logiandes/dev-t4 --repo2-path=/logiandes/dev-t4 --repo1-retention-diff=6 --repo1-retention-full=2 --repo2-retention-full=2 --repo1-retention-full-type=count --repo2-retention-full-type=count --repo1-s3-bucket=logiandes-pgbackrest-XXXXXXXXXXXX --repo2-s3-bucket=pg-backups --repo1-s3-endpoint=s3.us-east-1.amazonaws.com --repo2-s3-endpoint=10.0.22.30 --repo2-s3-key=<redacted> --repo2-s3-key-secret=<redacted> --repo1-s3-key-type=auto --repo2-s3-key-type=shared --repo1-s3-region=us-east-1 --repo2-s3-region=us-east-1 --repo2-s3-uri-style=path --repo2-storage-ca-file=/etc/postgresql-tls/ca.crt --repo2-storage-port=9000 --repo2-storage-verify-tls --repo1-type=s3 --repo2-type=s3 --stanza=logiandes --start-fast --type=full
+2026-12-07 01:29:20.588 P00   WARN: backup '20261207-011344F' found in repository added to backup.info
+2026-12-07 01:29:20.601 P00   INFO: execute backup start: backup begins after the requested immediate checkpoint completes
+2026-12-07 01:29:20.686 P00   INFO: backup start archive = 000000010000000000000011, lsn = 0/11000028
+2026-12-07 01:29:20.686 P00   INFO: check archive for segment 000000010000000000000011
+2026-12-07 01:29:45.276 P00   INFO: execute backup stop and wait for all WAL segments to archive
+2026-12-07 01:29:45.302 P00   INFO: backup stop archive = 000000010000000000000012, lsn = 0/12000088
+2026-12-07 01:29:45.314 P00   INFO: check archive for segment(s) 000000010000000000000011:000000010000000000000012
+2026-12-07 01:29:45.977 P00   INFO: new backup label = 20261207-012920F
+2026-12-07 01:29:46.083 P00   INFO: full backup size = 31.7MB, file total = 1280
+2026-12-07 01:29:46.083 P00   INFO: backup command end: completed successfully (25532ms)
+stanza: logiandes
+    status: ok
+    cipher: aes-256-cbc
+
+    db (current)
+        wal archive min/max (16): 000000010000000000000001/000000010000000000000012
+
+        full backup: 20261206-204743F
+            timestamp start/stop: 2026-12-06 20:47:43+00 / 2026-12-06 20:48:01+00
+            wal start/stop: 00000001000000000000000A / 00000001000000000000000A
+            database size: 31.7MB, database backup size: 31.7MB
+            repo1: backup set size: 4.4MB, backup size: 4.4MB
+
+        full backup: 20261207-011344F
+            timestamp start/stop: 2026-12-07 01:13:44+00 / 2026-12-07 01:14:12+00
+            wal start/stop: 00000001000000000000000E / 00000001000000000000000F
+            database size: 31.7MB, database backup size: 31.7MB
+            repo2: backup set size: 4.4MB, backup size: 4.4MB
+
+        full backup: 20261207-012920F
+            timestamp start/stop: 2026-12-07 01:29:20+00 / 2026-12-07 01:29:45+00
+            wal start/stop: 000000010000000000000011 / 000000010000000000000012
+            database size: 31.7MB, database backup size: 31.7MB
+            repo2: backup set size: 4.4MB, backup size: 4.4MB

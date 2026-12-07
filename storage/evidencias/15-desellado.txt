@@ -1,0 +1,52 @@
+== 1. Estado inicial
+[23:38:31] lectura de logiandes/documentos/guia-0001.pdf: EXITO
+== 2. Reinicio de OpenBao y KES
+ Container logiandes-almacenamiento-kes-1  Restarting
+ Container logiandes-almacenamiento-openbao-1  Restarting
+ Container logiandes-almacenamiento-kes-1  Started
+ Container logiandes-almacenamiento-openbao-1  Started
+Sealed             true
+Unseal Progress    0/2
+== 3. Lectura con OpenBao sellado
+[23:38:56] lectura de logiandes/documentos/guia-0001.pdf: FALLA
+== 4. Desellado por dos custodios
+Key                Value
+---                -----
+Seal Type          shamir
+Initialized        true
+Sealed             true
+Total Shares       3
+Threshold          2
+Unseal Progress    0/2
+Unseal Nonce       n/a
+Version            2.7.3
+Commit Date        2026-11-19T20:06:41Z
+Storage Type       raft
+HA Enabled         true
+Fragmento de desellado del custodio 1: 
+Sealed             true
+Unseal Progress    1/2
+Fragmento de desellado del custodio 2: 
+Sealed                  false
+Key                     Value
+---                     -----
+Seal Type               shamir
+Initialized             true
+Sealed                  false
+Total Shares            3
+Threshold               2
+Version                 2.7.3
+Commit Date             2026-11-19T20:06:41Z
+Storage Type            raft
+Cluster Name            vault-cluster-655e19b3
+Cluster ID              de022a7b-6748-67d1-dc2a-1e4a3f8888cd
+HA Enabled              true
+HA Cluster              https://openbao:8201
+HA Mode                 active
+Active Since            2026-12-06T23:42:32.300239799Z
+Raft Committed Index    78
+Raft Applied Index      78
+ Container logiandes-almacenamiento-kes-1  Restarting
+ Container logiandes-almacenamiento-kes-1  Started
+== 5. Lectura despues del desellado
+[23:42:38] lectura de logiandes/documentos/guia-0001.pdf: EXITO

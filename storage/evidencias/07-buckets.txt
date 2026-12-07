@@ -1,0 +1,45 @@
+== 1. Claves por dominio (KEK en OpenBao, gestionadas por KES)
+┌────────────────────────────────┐
+│ KMS Keys                       │
+├─────┬──────────────────────────┤
+│ S N │ NAME                     │
+├─────┼──────────────────────────┤
+│   1 │ clave-documentos         │
+│   2 │ clave-evidencias         │
+│   3 │ clave-respaldos          │
+│   4 │ logiandes-predeterminada │
+└─────┴──────────────────────────┘
+== 2. Buckets (documentos y pg-backups con versionado)
+Bucket created successfully `logiandes/documentos`.
+Bucket created successfully `logiandes/pg-backups`.
+Bucket created successfully `logiandes/evidencias`.
+== 3. Cifrado por defecto SSE-KMS con la clave de cada dominio
+Auto encryption configuration has been set successfully for logiandes/documentos
+Auto encryption configuration has been set successfully for logiandes/evidencias
+Auto encryption configuration has been set successfully for logiandes/pg-backups
+== 4. Cuotas (laboratorio: capacidad util aprox. 16 GiB con EC:2)
+Successfully set bucket quota of 8.0 GiB on `pg-backups`
+Successfully set bucket quota of 4.0 GiB on `documentos`
+Successfully set bucket quota of 4.0 GiB on `evidencias`
+== 5. Ciclo de vida de pg-backups: versiones no actuales se eliminan a los 7 dias
+Lifecycle configuration rule added with ID `dcauqa33prbs73bn3vtg` to logiandes/pg-backups.
+== Resumen
+--- documentos
+logiandes/documentos versioning is enabled
+Auto encryption 'sse-kms' is enabled with KeyID: clave-documentos
+Bucket `documentos` has hard quota of 4.0 GiB
+--- evidencias
+logiandes/evidencias is un-versioned
+Auto encryption 'sse-kms' is enabled with KeyID: clave-evidencias
+Bucket `evidencias` has hard quota of 4.0 GiB
+--- pg-backups
+logiandes/pg-backups versioning is enabled
+Auto encryption 'sse-kms' is enabled with KeyID: clave-respaldos
+Bucket `pg-backups` has hard quota of 8.0 GiB
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Expiration for older versions (NoncurrentVersionExpiration)                     │
+├──────────────────────┬─────────┬────────┬──────┬────────────────┬───────────────┤
+│ ID                   │ STATUS  │ PREFIX │ TAGS │ DAYS TO EXPIRE │ KEEP VERSIONS │
+├──────────────────────┼─────────┼────────┼──────┼────────────────┼───────────────┤
+│ dcauqa33prbs73bn3vtg │ Enabled │ -      │ -    │              7 │             0 │
+└──────────────────────┴─────────┴────────┴──────┴────────────────┴───────────────┘

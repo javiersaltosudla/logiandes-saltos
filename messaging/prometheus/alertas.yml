@@ -1,0 +1,29 @@
+# Alertas de la mensajeria de LogiAndes (Tarea 5).
+# Un mensaje en una DLQ es un pedido, una factura o una notificacion que no ocurrio.
+groups:
+  - name: logiandes-mensajeria
+    rules:
+      - alert: MensajesEnDLQ
+        expr: sum by (queue) (rabbitmq_detailed_queue_messages{queue=~"q\\..+\\.dlq"}) > 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Hay {{ $value }} mensajes en la cola de mensajes fallidos {{ $labels.queue }}"
+          description: "Revise el encabezado x-death de los mensajes (rabbitmqadmin o consola) y reprocese o descarte."
+
+      - alert: ColaDeNegocioAcumulada
+        expr: sum by (queue) (rabbitmq_detailed_queue_messages_ready{queue=~"q\\.[a-z-]+"}) > 1000
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "La cola {{ $labels.queue }} acumula {{ $value }} mensajes listos (consumidor lento o detenido)"
+
+      - alert: NodoRabbitMQCaido
+        expr: up{job="rabbitmq"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "El nodo {{ $labels.instance }} no responde (el cluster sigue con mayoria de 2 de 3)"

@@ -1,0 +1,134 @@
+# Servicios de LogiAndes (Tarea 5). Un mismo archivo para los dos nodos de aplicacion:
+#   app-1 (us-east-1a):  docker compose --profile app1 up -d --build
+#       pedidos-api, pedidos-relevo, orquestador, credito, credito-relevo, despacho, despacho-relevo
+#   app-2 (us-east-1b):  docker compose --profile app2 up -d --build
+#       rastreo (x2), facturacion (x2), notificaciones (x1)
+# Las credenciales viven en .env (generado por scripts/desplegar-servicios.sh, fuera de Git).
+name: logiandes-services
+
+x-base: &base
+  build: { context: .., dockerfile: Dockerfile }
+  image: logiandes/servicios:t5
+  restart: unless-stopped
+  volumes:
+    - ../certs/ca.crt:/certs/ca.crt:ro
+  logging:
+    driver: json-file
+    options: { max-size: "20m", max-file: "3" }
+
+x-amqp: &amqp
+  MQ_HOSTS: ${MQ_HOSTS:-10.0.21.40,10.0.22.40,10.0.21.41}
+  MQ_PORT: "5671"
+  MQ_VHOST: logiandes
+  MQ_CA: /certs/ca.crt
+  PG_HOST: ${PG_HOST:-10.0.21.10}
+  PG_PORT: "5432"
+  PG_SSLMODE: verify-ca
+  PG_SSLROOTCERT: /certs/ca.crt
+
+services:
+  # ------------------------------- app-1 -------------------------------
+  pedidos-api:
+    <<: *base
+    profiles: ["app1"]
+    command: ["python", "-m", "logiandes.api"]
+    ports: ["127.0.0.1:8000:8000"]
+    environment: &pedidos
+      <<: *amqp
+      SERVICIO: pedidos
+      PG_DB: svc_pedidos
+      PG_USER: svc_pedidos
+      PG_PASSWORD: ${PG_PASS_PEDIDOS:-}
+      MQ_USER: svc-pedidos
+      MQ_PASSWORD: ${MQ_PASS_PEDIDOS:-}
+
+  pedidos-relevo:
+    <<: *base
+    profiles: ["app1"]
+    command: ["python", "-m", "logiandes.relevo"]
+    environment: *pedidos
+
+  orquestador:
+    <<: *base
+    profiles: ["app1"]
+    command: ["python", "-m", "logiandes.consumidor"]
+    environment: *pedidos
+
+  credito:
+    <<: *base
+    profiles: ["app1"]
+    command: ["python", "-m", "logiandes.consumidor"]
+    environment: &credito
+      <<: *amqp
+      SERVICIO: credito
+      PG_DB: svc_credito
+      PG_USER: svc_credito
+      PG_PASSWORD: ${PG_PASS_CREDITO:-}
+      MQ_USER: svc-credito
+      MQ_PASSWORD: ${MQ_PASS_CREDITO:-}
+
+  credito-relevo:
+    <<: *base
+    profiles: ["app1"]
+    command: ["python", "-m", "logiandes.relevo"]
+    environment: *credito
+
+  despacho:
+    <<: *base
+    profiles: ["app1"]
+    command: ["python", "-m", "logiandes.consumidor"]
+    environment: &despacho
+      <<: *amqp
+      SERVICIO: despacho
+      PG_DB: svc_despacho
+      PG_USER: svc_despacho
+      PG_PASSWORD: ${PG_PASS_DESPACHO:-}
+      MQ_USER: svc-despacho
+      MQ_PASSWORD: ${MQ_PASS_DESPACHO:-}
+
+  despacho-relevo:
+    <<: *base
+    profiles: ["app1"]
+    command: ["python", "-m", "logiandes.relevo"]
+    environment: *despacho
+
+  # ------------------------------- app-2 -------------------------------
+  rastreo:
+    <<: *base
+    profiles: ["app2"]
+    deploy: { replicas: 2 }
+    environment:
+      <<: *amqp
+      SERVICIO: rastreo
+      PG_DB: svc_rastreo
+      PG_USER: svc_rastreo
+      PG_PASSWORD: ${PG_PASS_RASTREO:-}
+      MQ_USER: svc-rastreo
+      MQ_PASSWORD: ${MQ_PASS_RASTREO:-}
+
+  facturacion:
+    <<: *base
+    profiles: ["app2"]
+    deploy: { replicas: 2 }
+    environment:
+      <<: *amqp
+      SERVICIO: facturacion
+      PG_DB: svc_facturacion
+      PG_USER: svc_facturacion
+      PG_PASSWORD: ${PG_PASS_FACTURACION:-}
+      MQ_USER: svc-facturacion
+      MQ_PASSWORD: ${MQ_PASS_FACTURACION:-}
+      # Falla transitoria simulada del SRI: ejercita los reintentos 5 s / 30 s / 2 min.
+      FALLA_TRANSITORIA_PCT: ${FALLA_SRI_PCT:-2}
+
+  notificaciones:
+    <<: *base
+    profiles: ["app2"]
+    environment:
+      <<: *amqp
+      SERVICIO: notificaciones
+      PG_DB: svc_notificaciones
+      PG_USER: svc_notificaciones
+      PG_PASSWORD: ${PG_PASS_NOTIFICACIONES:-}
+      MQ_USER: svc-notificaciones
+      MQ_PASSWORD: ${MQ_PASS_NOTIFICACIONES:-}

@@ -83,9 +83,9 @@ output "pg_endpoint_ro" {
 }
 
 output "ssh_config_datos" {
-  description = "Bloque para ~/.ssh/config con los nodos de la capa de datos y el almacenamiento (ProxyJump por el bastion)."
+  description = "Bloque para ~/.ssh/config con los nodos de la capa de datos, el almacenamiento y RabbitMQ (ProxyJump por el bastion)."
   value       = <<-EOT
-    %{for k, ip in merge(module.database.pg_private_ips, { for nombre, ip_nodo in { pgproxy = module.database.proxy_ip, pgrestore = module.database.restore_ip, storage = try(module.storage[0].private_ip, "") } : nombre => ip_nodo if ip_nodo != "" })~}
+    %{for k, ip in merge(module.database.pg_private_ips, { for nombre, ip_nodo in { pgproxy = module.database.proxy_ip, pgrestore = module.database.restore_ip, storage = try(module.storage[0].private_ip, ""), mq1 = try(module.messaging[0].private_ips["mq1"], ""), mq2 = try(module.messaging[0].private_ips["mq2"], ""), mq3 = try(module.messaging[0].private_ips["mq3"], "") } : nombre => ip_nodo if ip_nodo != "" })~}
     Host logiandes-${k}
       HostName ${ip}
       User deploy
@@ -108,4 +108,27 @@ output "storage_private_ip" {
 output "storage_endpoint" {
   description = "Endpoint S3 del almacenamiento (resolver s3.datos.logiandes.local a la IP privada)."
   value       = var.enable_storage ? "https://s3.datos.logiandes.local:9000" : ""
+}
+
+# ---------------------------------------------------------------------------
+# Tarea 5: mensajeria
+# ---------------------------------------------------------------------------
+output "mq_private_ips" {
+  description = "IP privada de cada nodo RabbitMQ (vacio si no existe)."
+  value       = try(module.messaging[0].private_ips, {})
+}
+
+output "mq_zones" {
+  description = "Zona de cada nodo RabbitMQ."
+  value       = try(module.messaging[0].zones, {})
+}
+
+output "mq_instance_ids" {
+  description = "ID de instancia de cada nodo RabbitMQ."
+  value       = try(module.messaging[0].instance_ids, {})
+}
+
+output "amqps_endpoints" {
+  description = "Puntos de conexion AMQPS que usan los servicios (lista separada por comas)."
+  value       = join(",", [for k in sort(keys(try(module.messaging[0].private_ips, {}))) : "${module.messaging[0].private_ips[k]}:5671"])
 }

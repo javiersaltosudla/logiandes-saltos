@@ -1,0 +1,25 @@
+# Prometheus de la mensajeria (Tarea 5). Corre en mq1 y solo escucha en 127.0.0.1:9090
+# (se consulta con un tunel SSH). Lee las metricas de los tres nodos RabbitMQ.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alertas.yml
+
+scrape_configs:
+  # Metricas agregadas de cada nodo (memoria, conexiones, alarmas).
+  - job_name: rabbitmq
+    static_configs:
+      - targets: ["10.0.21.40:15692", "10.0.22.40:15692", "10.0.21.41:15692"]
+        labels: { cluster: logiandes-mq }
+
+  # Profundidad de cada cola (incluidas las DLQ). Cada nodo informa las colas cuyo lider aloja.
+  - job_name: rabbitmq-colas
+    metrics_path: /metrics/detailed
+    params:
+      family: [queue_coarse_metrics]
+      vhost: [logiandes]
+    static_configs:
+      - targets: ["10.0.21.40:15692", "10.0.22.40:15692", "10.0.21.41:15692"]
+        labels: { cluster: logiandes-mq }

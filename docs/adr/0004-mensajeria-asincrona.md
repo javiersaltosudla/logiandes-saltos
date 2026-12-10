@@ -1,6 +1,6 @@
 # ADR-0004: Desacoplar la ingesta GPS y la facturación mediante colas gestionadas
 
-Estado: Aceptado
+Estado: Reemplazado parcialmente por ADR-0010 (2026-12-14): el broker pasa a ser RabbitMQ con colas de quórum; se mantienen la DLQ, el outbox y los consumidores idempotentes
 Fecha: 2026-11-27
 
 ## Contexto

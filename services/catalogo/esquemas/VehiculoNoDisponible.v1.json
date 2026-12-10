@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:logiandes:esquema:VehiculoNoDisponible:v1",
+  "title": "VehiculoNoDisponible v1",
+  "description": "Evento T3 fallo: sin cobertura (dispara la compensacion). Productor: despacho. Exchange logiandes.eventos, clave despacho.vehiculo-no-disponible.",
+  "type": "object",
+  "required": [
+    "id_evento",
+    "tipo",
+    "version",
+    "origen",
+    "fecha",
+    "correlacion",
+    "datos"
+  ],
+  "properties": {
+    "id_evento": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Igual al message_id AMQP; clave de idempotencia."
+    },
+    "tipo": {
+      "const": "VehiculoNoDisponible"
+    },
+    "version": {
+      "const": 1
+    },
+    "origen": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlacion": {
+      "type": "integer",
+      "description": "pedido_id: identifica la SAGA."
+    },
+    "datos": {
+      "type": "object",
+      "required": [
+        "pedido_id",
+        "destino",
+        "motivo"
+      ],
+      "properties": {
+        "pedido_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "destino": {
+          "type": "string"
+        },
+        "motivo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

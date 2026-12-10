@@ -108,3 +108,18 @@ variable "storage_instance_type" {
   type        = string
   default     = "c7i-flex.large"
 }
+
+# ---------------------------------------------------------------------------
+# Tarea 5: mensajeria
+# ---------------------------------------------------------------------------
+variable "enable_messaging" {
+  description = "Crea el cluster RabbitMQ (tres VM) e instala Docker en los nodos de aplicacion."
+  type        = bool
+  default     = false
+}
+
+variable "mq_instance_type" {
+  description = "Tipo de instancia de los nodos RabbitMQ (elegible para la capa gratuita)."
+  type        = string
+  default     = "t3.small"
+}

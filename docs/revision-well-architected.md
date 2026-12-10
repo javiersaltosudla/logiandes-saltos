@@ -45,3 +45,17 @@ Hito sugerido en AWS Well-Architected Tool: «T3 - Capa de datos».
 | R-02 Respaldo nunca restaurado | REL 9 | Reforzado: segunda copia (repo2) con verificación (`pgbackrest verify`) y restauración de prueba | Informe de la Tarea 4 |
 
 Hito sugerido en AWS Well-Architected Tool: «T4 - Almacenamiento de objetos».
+
+## Actualización Tarea 5 (2026-12-14)
+Integración asíncrona con RabbitMQ y SAGA del pedido (detalle en `services/evidencias/` y en el informe de la Tarea 5). Los valores entre corchetes se completan con la verificación final.
+
+| Riesgo | Pregunta | Estado tras la Tarea 5 | Evidencia |
+|---|---|---|---|
+| R-07 Facturación síncrona con el SRI | REL 4 | Mitigado en dev: facturación consume `PedidoConfirmado` de forma asíncrona e idempotente, con reintentos de 5 s, 30 s y 2 min y DLQ vigilada; el pedido se confirma aunque el sistema externo falle | ADR-0009, ADR-0010, `services/evidencias/verificacion.txt` |
+| R-06 Falla gris de la API sin aislamiento | REL 5 | Parcial: los servicios ya no se llaman de forma síncrona entre sí; un consumidor detenido solo acumula mensajes en su cola (prueba del Paso 5). Quedan pendientes timeouts y circuit breakers en las llamadas externas | `services/evidencias/fallas-tiempos.txt` |
+| R-09 Credenciales compartidas | SEC 2 y 3 | Reforzado: un usuario de RabbitMQ y un rol de PostgreSQL por servicio, con permisos de tópico por dominio y pruebas de acceso denegado | `messaging/scripts/configurar-cluster.sh`, matriz de permisos |
+| R-12 Operación manual | OPS 5 y 6 | Reforzado: nodos con OpenTofu y topología, usuarios y políticas como código | `infra/modules/messaging/`, `messaging/definiciones/` |
+| R-13 Sin alertas ni observabilidad | OPS 8 | Parcial: métricas de RabbitMQ en Prometheus y alertas `MensajesEnDLQ`, `ColaDeNegocioAcumulada` y `NodoRabbitMQCaido` | `messaging/prometheus/alertas.yml` |
+| R-04 Cómputo y red sin redundancia | REL 10 | Reforzado para la mensajería: tres nodos con colas de quórum; la caída de un nodo bajo carga no perdió mensajes ([resultado medido]). Limitación: dos de los tres nodos comparten zona | Paso 5 del informe |
+
+Hito sugerido en AWS Well-Architected Tool: «T5 - Integración asíncrona».

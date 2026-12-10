@@ -1,6 +1,8 @@
 #cloud-config
 # Plantilla procesada con templatefile() desde el modulo compute.
-# Variables: is_app, node_name, app_port, ssh_public_key.
+# Variables: is_app, node_name, app_port, ssh_public_key, app_docker.
+# app_docker (Tarea 5): instala Docker y Compose en los nodos de aplicacion para los servicios
+# de mensajeria (carpeta services/ del repositorio).
 
 # Unico usuario con acceso: deploy, solo con llave publica.
 users:
@@ -79,4 +81,18 @@ runcmd:
 %{~ if is_app }
   - systemctl daemon-reload
   - systemctl enable --now logiandes-app.service
+%{~ endif }
+%{~ if is_app && app_docker }
+  # Tarea 5: Docker y Compose para los servicios (reintenta mientras el NAT termina de enrutar).
+  - |
+    for i in $(seq 1 30); do
+      if apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io docker-compose-v2 jq postgresql-client; then
+        usermod -aG docker deploy; systemctl enable --now docker
+        install -d -o deploy -g deploy -m 0750 /opt/logiandes-services
+        echo "[$(date -u +%FT%TZ)] Docker instalado. Bootstrap terminado." >> /var/log/logiandes-bootstrap.log
+        break
+      fi
+      echo "[$(date -u +%FT%TZ)] Intento $i: sin salida a Internet; reintento en 20 s." >> /var/log/logiandes-bootstrap.log
+      sleep 20
+    done
 %{~ endif }

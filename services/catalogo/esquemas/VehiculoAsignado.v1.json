@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:logiandes:esquema:VehiculoAsignado:v1",
+  "title": "VehiculoAsignado v1",
+  "description": "Evento T3 completado. Productor: despacho. Exchange logiandes.eventos, clave despacho.vehiculo-asignado.",
+  "type": "object",
+  "required": [
+    "id_evento",
+    "tipo",
+    "version",
+    "origen",
+    "fecha",
+    "correlacion",
+    "datos"
+  ],
+  "properties": {
+    "id_evento": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Igual al message_id AMQP; clave de idempotencia."
+    },
+    "tipo": {
+      "const": "VehiculoAsignado"
+    },
+    "version": {
+      "const": 1
+    },
+    "origen": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlacion": {
+      "type": "integer",
+      "description": "pedido_id: identifica la SAGA."
+    },
+    "datos": {
+      "type": "object",
+      "required": [
+        "pedido_id",
+        "vehiculo",
+        "destino"
+      ],
+      "properties": {
+        "pedido_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "vehiculo": {
+          "type": "string"
+        },
+        "destino": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

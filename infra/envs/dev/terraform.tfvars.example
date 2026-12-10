@@ -25,3 +25,11 @@ enable_storage = true
 # Ruta nueva del repositorio de pgBackRest en S3 (repo1): el cluster de la Tarea 3 se vuelve a
 # crear y pgBackRest rechaza un repositorio que contiene respaldos de otro cluster.
 pgbackrest_repo_path = "/logiandes/dev-t4"
+
+# --- Tarea 5: integracion asincrona ---
+# Cluster RabbitMQ de tres nodos y Docker en app-1/app-2 (reemplaza los nodos de aplicacion).
+enable_messaging = true
+# La Tarea 5 no usa el almacenamiento de objetos: apaguelo para ahorrar costo.
+# enable_storage = false
+# Ruta nueva del repo1 de pgBackRest (el cluster de datos se vuelve a crear).
+# pgbackrest_repo_path = "/logiandes/dev-t5"

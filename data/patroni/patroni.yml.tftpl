@@ -26,6 +26,9 @@ bootstrap:
     loop_wait: 10
     retry_timeout: 10
     maximum_lag_on_failover: 1048576
+    # ADR-0006: replicacion sincrona por quorum (ANY 1) desde el arranque del cluster.
+    synchronous_mode: quorum
+    synchronous_node_count: 1
     postgresql:
       use_pg_rewind: true
       use_slots: true
@@ -85,6 +88,8 @@ postgresql:
     - hostssl all postgres ${ip}/32 scram-sha-256
 %{~ endfor }
     - hostssl logiandes logiandes_app ${proxy_ip}/32 scram-sha-256
+    # Tarea 5: cada servicio entra solo a su propia base (base y rol con el mismo nombre: svc_*).
+    - hostssl sameuser all ${proxy_ip}/32 scram-sha-256
     - host all all 0.0.0.0/0 reject
   create_replica_methods:
     - basebackup

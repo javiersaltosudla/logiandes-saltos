@@ -20,6 +20,8 @@ Documento vivo de arquitectura de la plataforma logística **LogiAndes** (caso d
 | `infra/` | Infraestructura como código con OpenTofu: módulos `network`, `compute` y `database`, entorno `dev` y `bootstrap` (estado remoto y bucket de respaldos) |
 | `data/` | Capa de datos (Tarea 3): configuración de Patroni, etcd, HAProxy y pgBackRest, scripts de prueba y evidencias |
 | `storage/` | Almacenamiento de objetos (Tarea 4): Silo distribuido con EC:2 y TLS, KES + OpenBao, políticas IAM y scripts |
+| `messaging/` | Mensajería (Tarea 5): clúster RabbitMQ 4.x de tres nodos, topología como código (exchanges, colas de quórum, bindings, políticas, DLX), TLS, usuarios por servicio y alertas de Prometheus |
+| `services/` | Servicios (Tarea 5): pedidos (productor con outbox y orquestador de la SAGA), crédito, despacho, rastreo, facturación y notificaciones (consumidores idempotentes), catálogo de eventos, SQL y pruebas de carga con fallas |
 
 ## Cómo ver los diagramas
 Requiere Docker.
@@ -36,11 +38,13 @@ Abrir http://localhost:8080. (Si se utiliza PowerShell, reemplazar `$PWD` por `$
 - ADR-0001 Estilo arquitectónico: arquitectura basada en servicios
 - ADR-0002 Recuperación ante desastres diferenciada por servicio
 - ADR-0003 Modelo de despliegue: AWS us-east-1 + us-east-2, WMS on-premise (híbrido)
-- ADR-0004 Mensajería asíncrona con Amazon SQS
+- ADR-0004 Mensajería asíncrona (broker reemplazado por ADR-0010)
 - ADR-0005 Acceso administrativo mediante bastión con llaves SSH
 - ADR-0006 Modo de replicación de la base transaccional
 - ADR-0007 Residencia de los datos y custodia de las claves
 - ADR-0008 Almacenamiento de objetos con PGSTY Silo (MinIO archivado)
+- ADR-0009 Coordinación de la SAGA del pedido: orquestación (Parallel Saga)
+- ADR-0010 Broker de mensajería: RabbitMQ 4.x con colas de quórum
 
 ## Infraestructura (Tarea 2)
 Requisitos: OpenTofu >= 1.10, AWS CLI v2 con credenciales configuradas y una clave `~/.ssh/logiandes_ed25519`.
@@ -75,3 +79,15 @@ source ~/.logiandes-secretos.env            # 3. secretos como variables de ento
 
 ## Almacenamiento de objetos (Tarea 4)
 El proyecto comunitario MinIO está archivado y sin imágenes publicadas; se usa su fork **PGSTY Silo** (ADR-0008): cuatro nodos con EC:2 y TLS, cifrado SSE-KMS con KES y OpenBao (fork de Vault), buckets `pg-backups`, `documentos` y `evidencias`, y pgBackRest como `repo2`. Procedimiento y pruebas en `storage/README.md`; residencia de los datos en ADR-0007.
+
+## Integración asíncrona y SAGA (Tarea 5)
+Clúster RabbitMQ 4.4 de tres nodos (mq1 y mq3 en us-east-1a, mq2 en us-east-1b) con colas de quórum, TLS y un usuario por servicio. El servicio de pedidos escribe cada pedido y sus mensajes en la misma transacción (outbox) y un relevo los publica con confirmación. Seis consumidores idempotentes (orquestador, crédito, despacho, rastreo, facturación y notificaciones) usan reintentos de 5 s, 30 s y 2 min y una DLQ por dominio. La SAGA del pedido es orquestada (ADR-0009). Procedimiento en `messaging/README.md` y `services/README.md`; catálogo en `services/catalogo/eventos.md`.
+
+```bash
+(cd infra/envs/dev && tofu apply)                          # enable_messaging = true
+messaging/scripts/generar-secretos.sh && source ~/.logiandes-servicios.env
+messaging/scripts/generar-tls-mensajeria.sh
+messaging/scripts/desplegar-nodos.sh && messaging/scripts/configurar-cluster.sh
+services/scripts/preparar-bases.sh && services/scripts/desplegar-servicios.sh
+services/scripts/prueba-fallas.sh && services/scripts/verificar.sh services/evidencias/verificacion.txt
+```

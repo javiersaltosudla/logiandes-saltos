@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:logiandes:esquema:PedidoCancelado:v1",
+  "title": "PedidoCancelado v1",
+  "description": "Evento C1: el pedido termina cancelado. Productor: pedidos. Exchange logiandes.eventos, clave pedido.cancelado.",
+  "type": "object",
+  "required": [
+    "id_evento",
+    "tipo",
+    "version",
+    "origen",
+    "fecha",
+    "correlacion",
+    "datos"
+  ],
+  "properties": {
+    "id_evento": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Igual al message_id AMQP; clave de idempotencia."
+    },
+    "tipo": {
+      "const": "PedidoCancelado"
+    },
+    "version": {
+      "const": 1
+    },
+    "origen": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlacion": {
+      "type": "integer",
+      "description": "pedido_id: identifica la SAGA."
+    },
+    "datos": {
+      "type": "object",
+      "required": [
+        "pedido_id",
+        "cliente",
+        "motivo",
+        "compensado"
+      ],
+      "properties": {
+        "pedido_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cliente": {
+          "type": "string"
+        },
+        "motivo": {
+          "type": "string"
+        },
+        "compensado": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

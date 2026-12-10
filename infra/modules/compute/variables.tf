@@ -103,3 +103,9 @@ variable "health_check" {
     error_message = "El balanceador debe poder retirar un nodo caido en menos de 30 s (interval x unhealthy_threshold < 30)."
   }
 }
+
+variable "app_docker" {
+  description = "Tarea 5: instala Docker y Compose en los nodos de aplicacion (servicios de mensajeria). Cambiarlo reemplaza los nodos."
+  type        = bool
+  default     = false
+}

@@ -1,0 +1,78 @@
+#cloud-config
+# Nodo del cluster RabbitMQ (Tarea 5), procesado con templatefile() desde el modulo messaging.
+# Variables: hostname, ssh_public_key, hosts (nombre => IP de los tres nodos). Solo prepara el sistema:
+#   - nombre del host (el nodo RabbitMQ se llama rabbit@<hostname>) y /etc/hosts con los tres nodos;
+#   - Docker y Compose desde Ubuntu;
+#   - /opt/logiandes-mq para la carpeta messaging/ del repositorio y sus datos.
+# RabbitMQ se levanta despues con Docker Compose; la cookie y las llaves llegan por SSH.
+
+hostname: ${hostname}
+manage_etc_hosts: false
+
+users:
+  - name: deploy
+    shell: /bin/bash
+    groups: [sudo]
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+disable_root: true
+ssh_pwauth: false
+package_update: false
+package_upgrade: false
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/00-logiandes.conf
+    permissions: "0644"
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      AllowUsers deploy
+  - path: /etc/apt/apt.conf.d/99-forzar-ipv4
+    permissions: "0644"
+    content: |
+      Acquire::ForceIPv4 "true";
+  - path: /etc/logiandes-hosts
+    permissions: "0644"
+    content: |
+%{ for nombre, ip in hosts ~}
+      ${ip} ${nombre} ${nombre}.mensajeria.logiandes.local
+%{ endfor ~}
+  - path: /usr/local/sbin/logiandes-preparar-mensajeria.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      # Prepara el nodo RabbitMQ. Registro: /var/log/logiandes-bootstrap.log
+      set -u
+      LOG=/var/log/logiandes-bootstrap.log
+      log() { echo "[$(date -u +%FT%TZ)] $*" >> "$LOG"; }
+
+      # 1. Nombres de los nodos: rabbit@mq1, rabbit@mq2 y rabbit@mq3 deben resolverse entre si.
+      hostnamectl set-hostname ${hostname}
+      grep -q "mensajeria.logiandes.local" /etc/hosts || cat /etc/logiandes-hosts >> /etc/hosts
+      log "Nombre del nodo: $(hostname); /etc/hosts con $(grep -c mensajeria.logiandes.local /etc/hosts) nodos."
+
+      # 2. Docker y Compose (paquetes de Ubuntu). Reintenta mientras el NAT Gateway termina de enrutar.
+      for i in $(seq 1 30); do
+        if apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io docker-compose-v2 jq; then
+          usermod -aG docker deploy
+          systemctl enable --now docker
+          # Carpeta del repositorio (deploy) y datos de RabbitMQ (usuario 999 de la imagen oficial).
+          install -d -o deploy -g deploy -m 0750 /opt/logiandes-mq
+          install -d -o 999 -g 999 -m 0750 /opt/logiandes-mq-datos
+          log "Docker y Compose instalados. Bootstrap terminado."
+          exit 0
+        fi
+        log "Intento $i: sin salida a Internet todavia; se reintenta en 20 s."
+        sleep 20
+      done
+      log "ERROR: no se pudo instalar Docker."
+      exit 1
+
+runcmd:
+  - systemctl restart ssh
+  - /usr/local/sbin/logiandes-preparar-mensajeria.sh

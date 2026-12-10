@@ -35,6 +35,7 @@ module "compute" {
   ssh_public_key      = trimspace(file(pathexpand(var.ssh_public_key_path)))
   cloud_init_template = "${path.module}/cloud-init.yaml"
   app_port            = 8080
+  app_docker          = var.enable_messaging # Tarea 5: Docker para los servicios
 
   health_check = {
     path                = "/healthz"
@@ -117,6 +118,37 @@ module "storage" {
     restauracion = module.database.restore_security_group_id
     aplicacion   = module.network.app_sg_id
   }
+
+  depends_on = [module.network]
+}
+
+# ---------------------------------------------------------------------------
+# Tarea 5: integracion asincrona. Cluster RabbitMQ 4.x de tres nodos con colas de quorum, en
+# las subredes de datos (mq1 y mq3 en la zona A, mq2 en la zona B). Si cae la zona B quedan
+# dos nodos (mayoria); si cae la zona A el cluster pierde el quorum (limitacion documentada en
+# el informe: en produccion, tres zonas). Los servicios corren en app-1 y app-2 con Docker.
+# ---------------------------------------------------------------------------
+module "messaging" {
+  source = "../../modules/messaging"
+  count  = var.enable_messaging ? 1 : 0
+
+  name           = local.name
+  vpc_id         = module.network.vpc_id
+  instance_type  = var.mq_instance_type
+  ssh_public_key = trimspace(file(pathexpand(var.ssh_public_key_path)))
+  bastion_sg_id  = module.network.bastion_sg_id
+
+  nodes = {
+    mq1 = { az = var.azs[0], ip = "10.0.21.40", subnet_id = module.network.data_subnet_ids[var.azs[0]] }
+    mq2 = { az = var.azs[1], ip = "10.0.22.40", subnet_id = module.network.data_subnet_ids[var.azs[1]] }
+    mq3 = { az = var.azs[0], ip = "10.0.21.41", subnet_id = module.network.data_subnet_ids[var.azs[0]] }
+  }
+
+  client_sg_ids = {
+    aplicacion = module.network.app_sg_id
+  }
+
+  cloud_init_template = "${path.module}/cloud-init-mensajeria.yaml"
 
   depends_on = [module.network]
 }

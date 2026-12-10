@@ -1,0 +1,4 @@
+# Dependencias de los servicios de LogiAndes (Tarea 5). Versiones acotadas a la serie probada.
+pika>=1.3.2,<2          # cliente AMQP 0-9-1 (RabbitMQ): confirmaciones de publicacion y ack manual
+psycopg[binary]>=3.2,<4 # cliente PostgreSQL 3
+psycopg-pool>=3.2,<4    # pool de conexiones para la API de pedidos

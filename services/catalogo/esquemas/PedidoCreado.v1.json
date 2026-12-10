@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:logiandes:esquema:PedidoCreado:v1",
+  "title": "PedidoCreado v1",
+  "description": "Evento Se registro un pedido (inicio de la SAGA). Productor: pedidos. Exchange logiandes.eventos, clave pedido.creado.",
+  "type": "object",
+  "required": [
+    "id_evento",
+    "tipo",
+    "version",
+    "origen",
+    "fecha",
+    "correlacion",
+    "datos"
+  ],
+  "properties": {
+    "id_evento": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Igual al message_id AMQP; clave de idempotencia."
+    },
+    "tipo": {
+      "const": "PedidoCreado"
+    },
+    "version": {
+      "const": 1
+    },
+    "origen": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlacion": {
+      "type": "integer",
+      "description": "pedido_id: identifica la SAGA."
+    },
+    "datos": {
+      "type": "object",
+      "required": [
+        "pedido_id",
+        "cliente",
+        "destino",
+        "total"
+      ],
+      "properties": {
+        "pedido_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cliente": {
+          "type": "string"
+        },
+        "destino": {
+          "type": "string"
+        },
+        "total": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

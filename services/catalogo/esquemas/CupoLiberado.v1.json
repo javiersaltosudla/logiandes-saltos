@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:logiandes:esquema:CupoLiberado:v1",
+  "title": "CupoLiberado v1",
+  "description": "Evento C2 completada. Productor: credito. Exchange logiandes.eventos, clave credito.cupo-liberado.",
+  "type": "object",
+  "required": [
+    "id_evento",
+    "tipo",
+    "version",
+    "origen",
+    "fecha",
+    "correlacion",
+    "datos"
+  ],
+  "properties": {
+    "id_evento": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Igual al message_id AMQP; clave de idempotencia."
+    },
+    "tipo": {
+      "const": "CupoLiberado"
+    },
+    "version": {
+      "const": 1
+    },
+    "origen": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlacion": {
+      "type": "integer",
+      "description": "pedido_id: identifica la SAGA."
+    },
+    "datos": {
+      "type": "object",
+      "required": [
+        "pedido_id",
+        "cliente",
+        "monto"
+      ],
+      "properties": {
+        "pedido_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cliente": {
+          "type": "string"
+        },
+        "monto": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

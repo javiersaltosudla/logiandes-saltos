@@ -1,0 +1,26 @@
+// Despliegue de la Tarea 5 en la VPC de LogiAndes (us-east-1). Generar con dot -Tpng -Gdpi=150
+digraph despliegue {
+  rankdir=LR; compound=true; fontname="Helvetica"; nodesep=0.3; ranksep=0.7;
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", fillcolor="#ffffff"];
+  edge [fontname="Helvetica", fontsize=8, color="#555555"];
+  wsl [label="WSL (administrador)\nOpenTofu, scripts", fillcolor="#eeeeee"];
+  subgraph cluster_vpc { label="VPC 10.0.0.0/16 · us-east-1"; style=rounded; color="#1f6f8b"; fontsize=10;
+    bastion [label="Bastión\n(subred pública)", fillcolor="#eeeeee"];
+    subgraph cluster_app { label="Subredes de aplicación"; style="rounded,dashed"; color="#2e7d32";
+      app1 [label="app-1 · us-east-1a\npedidos-api, relevos, orquestador,\ncrédito, despacho, generador de carga", fillcolor="#e3f1e5"];
+      app2 [label="app-2 · us-east-1b\nrastreo ×2, facturación ×2,\nnotificaciones", fillcolor="#e3f1e5"];
+    }
+    subgraph cluster_datos { label="Subredes de datos"; style="rounded,dashed"; color="#8e1b2e";
+      mq1 [label="mq1 · 10.0.21.40 · 1a\nRabbitMQ 4.4 + Prometheus", fillcolor="#e1eef4"];
+      mq2 [label="mq2 · 10.0.22.40 · 1b\nRabbitMQ 4.4", fillcolor="#e1eef4"];
+      mq3 [label="mq3 · 10.0.21.41 · 1a\nRabbitMQ 4.4", fillcolor="#e1eef4"];
+      pgproxy [label="pgproxy · 10.0.21.10\nHAProxy 5432", fillcolor="#f4dfe3"];
+      pg [label="pg1 · pg2 · pg3\nPostgreSQL 16 + Patroni\n(6 bases svc_*)", fillcolor="#f4dfe3"];
+    }
+  }
+  wsl -> bastion [label="SSH 22 (IP del administrador)"];
+  bastion -> app1 [label="SSH"]; bastion -> mq1 [label="SSH (túnel 15671 / 9090)"];
+  app1 -> mq1 [label="AMQPS 5671"]; app1 -> mq2; app2 -> mq3 [label="AMQPS 5671"]; app2 -> mq2;
+  app1 -> pgproxy [label="PostgreSQL TLS 5432"]; app2 -> pgproxy; pgproxy -> pg;
+  mq1 -> mq2 [dir=both, label="4369 · 25672 · 35672-35682 · 15692", style=dashed]; mq2 -> mq3 [dir=both, style=dashed]; mq1 -> mq3 [dir=both, style=dashed];
+}

@@ -46,6 +46,7 @@ resource "aws_instance" "app" {
     node_name      = "nodo-${each.key}-${each.value.az}"
     app_port       = var.app_port
     ssh_public_key = var.ssh_public_key
+    app_docker     = var.app_docker
   })
   user_data_replace_on_change = true
 
@@ -78,6 +79,7 @@ resource "aws_instance" "bastion" {
     node_name      = "bastion"
     app_port       = var.app_port
     ssh_public_key = var.ssh_public_key
+    app_docker     = false
   })
   user_data_replace_on_change = true
 

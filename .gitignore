@@ -36,3 +36,10 @@ storage/compose/.env
 storage/muestras/
 openbao-init*.json
 *.bkp
+
+# --- Tarea 5: mensajeria y servicios (certificados, secretos y credenciales fuera de Git) ---
+messaging/tls/
+messaging/secretos/
+services/certs/
+services/compose/.env
+.erlang.cookie

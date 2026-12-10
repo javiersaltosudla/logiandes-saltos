@@ -1,0 +1,48 @@
+# Nodo RabbitMQ de LogiAndes (Tarea 5). Se ejecuta igual en mq1, mq2 y mq3:
+#   cd /opt/logiandes-mq && docker compose -f compose/docker-compose.yml up -d
+# En mq1 se agrega Prometheus con:  docker compose -f compose/docker-compose.yml --profile monitoreo up -d
+# La red del host conserva el nombre del nodo (rabbit@mq1...) y los puertos 5671, 15671, 15692,
+# 4369, 25672 y 35672-35682. La cookie de Erlang y las llaves TLS NO estan en Git: las copia
+# messaging/scripts/desplegar-nodos.sh desde WSL.
+name: logiandes-mq
+
+services:
+  rabbitmq:
+    image: rabbitmq:4.4.1-management
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      # Nombre corto del nodo: rabbit@<hostname de la VM>
+      RABBITMQ_USE_LONGNAME: "false"
+    volumes:
+      - ../config/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+      - ../config/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+      - ../tls:/etc/rabbitmq/tls:ro
+      - ../secretos/.erlang.cookie:/var/lib/rabbitmq/.erlang.cookie
+      - /opt/logiandes-mq-datos:/var/lib/rabbitmq/mnesia
+    ulimits:
+      nofile: { soft: 65536, hard: 65536 }
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "3" }
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    profiles: ["monitoreo"]
+    network_mode: host
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --web.listen-address=127.0.0.1:9090
+      - --storage.tsdb.retention.time=7d
+    volumes:
+      - ../prometheus:/etc/prometheus:ro
+      - prometheus-datos:/prometheus
+
+volumes:
+  prometheus-datos:

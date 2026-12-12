@@ -1,0 +1,11 @@
+Inicio 01:24:14: 15000 pedidos a 50.0/s durante 300 s
+01:24:44 t=   30s enviados=1500 creados=1498
+01:25:14 t=   60s enviados=3000 creados=2998
+01:25:44 t=   90s enviados=4500 creados=4498
+01:26:14 t=  120s enviados=6000 creados=5998
+01:26:44 t=  150s enviados=7500 creados=7498
+01:27:14 t=  180s enviados=9000 creados=8998
+01:27:44 t=  210s enviados=10500 creados=10498
+01:28:14 t=  240s enviados=12000 creados=11998
+01:28:44 t=  270s enviados=13500 creados=13498
+Fin 01:29:15: enviados=15000 creados(201)=14998 errores=2 p50=6.1 ms p95=11.2 ms duracion=300 s -> /tmp/carga.csv

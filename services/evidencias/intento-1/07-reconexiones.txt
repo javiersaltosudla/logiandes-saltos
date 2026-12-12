@@ -1,0 +1,6 @@
+despacho-relevo-1  | 2026-12-11 00:29:04,469 INFO despacho conectado a RabbitMQ 10.0.21.41
+despacho-relevo-1  | 2026-12-11 00:29:04,474 INFO despacho conectado a RabbitMQ 10.0.21.41
+pedidos-relevo-1   | 2026-12-11 00:29:04,470 INFO pedidos conectado a RabbitMQ 10.0.21.40
+credito-1          | 2026-12-11 00:29:04,446 WARNING credito conexion con RabbitMQ perdida (ConnectionClosedByBroker); reconectando
+credito-1          | 2026-12-11 00:29:06,459 INFO credito conectado a RabbitMQ 10.0.21.40
+credito-relevo-1   | 2026-12-11 00:29:04,468 INFO credito conectado a RabbitMQ 10.0.21.41

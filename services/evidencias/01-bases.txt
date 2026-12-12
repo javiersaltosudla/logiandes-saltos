@@ -1,0 +1,9 @@
+Primario actual: pg1
+== Roles y bases
+== Esquemas
+   svc_pedidos: duplicados, mensajes_procesados, outbox, pedidos, saga_pedido, saga_transiciones
+   svc_credito: cupos, duplicados, mensajes_procesados, outbox, reservas
+   svc_despacho: asignaciones, destinos, duplicados, mensajes_procesados, outbox, vehiculos
+   svc_rastreo: duplicados, eventos_seguimiento, mensajes_procesados, seguimiento
+   svc_facturacion: duplicados, facturas, mensajes_procesados
+   svc_notificaciones: duplicados, mensajes_procesados, notificaciones

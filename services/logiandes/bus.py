@@ -3,6 +3,7 @@ import json
 import logging
 import random
 import time
+import warnings
 
 import pika
 from pika.exceptions import AMQPError
@@ -11,6 +12,7 @@ from . import config
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s " + config.SERVICIO + " %(message)s")
 log = logging.getLogger("logiandes")
+warnings.filterwarnings("ignore", message="BlockingConnection is deprecated")
 
 # Versiones de esquema que entiende cada consumidor (catalogo: services/catalogo/).
 VERSIONES_SOPORTADAS = {1}
@@ -50,7 +52,7 @@ def conectar():
             nodo = getattr(getattr(conexion, "_impl", None), "params", None)
             log.info("conectado a RabbitMQ %s", getattr(nodo, "host", "?"))
             return conexion
-        except AMQPError as e:
+        except (AMQPError, OSError) as e:
             log.warning("sin conexion a RabbitMQ (%s); reintento en %s s", e.__class__.__name__, espera)
             time.sleep(espera)
             espera = min(espera * 2, 15)

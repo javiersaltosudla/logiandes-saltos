@@ -1,0 +1,32 @@
+Verificacion de la prueba de no perdida de mensajes - 2026-12-11 00:50:27 UTC (primario: pg3)
+
+Metrica                                                    Esperado         Medido  Resultado
+Pedidos registrados (svc_pedidos.pedidos)                   N=15004          15004  
+PedidoCreado publicados desde el outbox                       15004          15004  OK
+Mensajes pendientes en los tres outbox                            0              0  OK
+Procesados por el orquestador (q.saga-pedidos)                30734          30734  OK
+Procesados por credito (q.credito)                            16503          16503  OK
+Procesados por despacho (q.despacho)                          14231          14231  OK
+Procesados por rastreo (q.rastreo)                            42740          42740  OK
+Procesados por facturacion (q.facturacion)                    12732          12732  OK
+Procesados por notificaciones (q.notificaciones)              15004          15004  OK
+Facturas emitidas = pedidos confirmados                       12732          12732  OK
+Facturas duplicadas (GROUP BY pedido_id)                          0              0  OK
+Eventos de rastreo repetidos (por message_id)                     0              0  OK
+Notificaciones repetidas (pedido y tipo)                          0              0  OK
+Cupos reservados vigentes = confirmados                       12732          12732  OK
+Cupo usado = suma de pedidos confirmados (US$)           3231779.97     3231779.97  OK
+Vehiculos asignados = confirmados                             12732          12732  OK
+SAGA en estado no final                                           0              0  OK
+SAGA compensadas = cupos liberados (C2)                        1499           1499  OK
+SAGA compensadas que terminaron CANCELADO (C1)                 1499           1499  OK
+
+SAGA por estado: CANCELADO=2272  CONFIRMADO=12732
+Duplicados descartados por idempotencia: orquestador=0 credito=0 despacho=0 rastreo=5 facturacion=5 notificaciones=5
+Mensajes en las DLQ (deben corresponder solo a pruebas dirigidas, justificadas):
+   q.notificaciones.dlq	4
+   q.despacho.dlq	0
+   q.facturacion.dlq	3
+   q.credito.dlq	0
+   q.saga-pedidos.dlq	0
+   q.rastreo.dlq	4

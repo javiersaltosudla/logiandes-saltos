@@ -7,6 +7,9 @@ import os
 import socket
 import ssl
 import sys
+import warnings
+
+warnings.filterwarnings("ignore", message="BlockingConnection is deprecated")
 
 import pika
 from pika.exceptions import AMQPError, ChannelClosedByBroker, ProbableAuthenticationError
@@ -63,7 +66,7 @@ def main():
     for usuario, descripcion, accion, esperado in PRUEBAS:
         try:
             obtenido = operacion(usuario, accion)
-        except AMQPError as e:
+        except (AMQPError, OSError) as e:
             obtenido = f"ERROR {e.__class__.__name__}"
         filas.append((usuario, descripcion, esperado, obtenido, "OK" if obtenido.startswith(esperado) else "REVISAR"))
 
@@ -72,7 +75,7 @@ def main():
         r = "PERMITIDO"
     except ProbableAuthenticationError:
         r = "DENEGADO (autenticacion)"
-    except AMQPError as e:
+    except (AMQPError, OSError) as e:
         r = f"DENEGADO ({e.__class__.__name__})"
     filas.append(("guest", "conectarse con guest/guest", "DENEGADO", r, "OK" if r.startswith("DENEGADO") else "REVISAR"))
 
@@ -85,7 +88,7 @@ def main():
     try:
         conexion("svc-pedidos", clave_de("pedidos"), ssl.create_default_context()).close()  # sin la CA de LogiAndes
         r = "ACEPTADO"
-    except AMQPError as e:
+    except (AMQPError, OSError) as e:
         r = f"RECHAZADO ({e.__class__.__name__})"
     filas.append(("svc-pedidos", "TLS sin confiar en la CA de LogiAndes", "RECHAZADO", r, "OK" if r.startswith("RECHAZADO") else "REVISAR"))
 

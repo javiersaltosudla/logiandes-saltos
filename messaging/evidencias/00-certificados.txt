@@ -1,0 +1,22 @@
+== mq1
+subject=CN = mq1.mensajeria.logiandes.local
+issuer=CN = LogiAndes CA de laboratorio
+notAfter=Dec 10 04:24:37 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:mq1, DNS:mq1.mensajeria.logiandes.local, DNS:localhost, IP Address:10.0.21.40, IP Address:127.0.0.1
+/home/javier/logiandes-saltos/messaging/tls/mq1/server.crt: OK
+== mq2
+subject=CN = mq2.mensajeria.logiandes.local
+issuer=CN = LogiAndes CA de laboratorio
+notAfter=Dec 10 04:24:37 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:mq2, DNS:mq2.mensajeria.logiandes.local, DNS:localhost, IP Address:10.0.22.40, IP Address:127.0.0.1
+/home/javier/logiandes-saltos/messaging/tls/mq2/server.crt: OK
+== mq3
+subject=CN = mq3.mensajeria.logiandes.local
+issuer=CN = LogiAndes CA de laboratorio
+notAfter=Dec 10 04:24:37 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:mq3, DNS:mq3.mensajeria.logiandes.local, DNS:localhost, IP Address:10.0.21.41, IP Address:127.0.0.1
+/home/javier/logiandes-saltos/messaging/tls/mq3/server.crt: OK
+Certificados creados en /home/javier/logiandes-saltos/messaging/tls (fuera de Git).

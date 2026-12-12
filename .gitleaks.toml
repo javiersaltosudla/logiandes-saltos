@@ -1,0 +1,8 @@
+
+# gitleaks: reglas por defecto mas excepciones justificadas.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Nombres de colas de reintento en routing_key de topologia.json; no son secretos"
+regexes = ['''^q\.[a-z-]+\.reintento\.(5s|30s|2m)$''']

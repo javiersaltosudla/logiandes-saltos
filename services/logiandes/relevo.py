@@ -37,7 +37,7 @@ def hilo(numero):
                 conexion = conectar()
                 canal = conexion.channel()
                 canal.confirm_delivery()  # cada basic_publish espera el ack (o nack) del broker
-            except AMQPError as e:
+            except (AMQPError, OSError) as e:
                 log.warning("relevo %s: no se pudo abrir el canal (%s)", numero, e.__class__.__name__)
                 canal = None
                 time.sleep(2)
@@ -61,7 +61,7 @@ def hilo(numero):
                             total["rechazados"] += 1
                         log.error("publicacion no confirmada %s %s: %s", tipo, mid, e.__class__.__name__)
                         break
-                    except AMQPError as e:
+                    except (AMQPError, OSError) as e:
                         log.warning("relevo %s: conexion perdida (%s); se marcan %s confirmados", numero,
                                     e.__class__.__name__, len(enviados))
                         canal = None
@@ -85,7 +85,7 @@ def hilo(numero):
                     conexion.process_data_events(time_limit=PAUSA)
                 else:
                     time.sleep(PAUSA)
-            except AMQPError:
+            except (AMQPError, OSError):
                 canal = None
 
 

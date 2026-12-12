@@ -1,0 +1,17 @@
+Publicado 5 veces el message_id 0b23b54d-f596-4ca1-8374-358c5ef0b2f5 (pedido 2).
+facturacion-2  | 2026-12-10 23:55:24,780 INFO facturacion DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+facturacion-2  | 2026-12-10 23:55:24,790 INFO facturacion DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+facturacion-2  | 2026-12-10 23:55:24,797 INFO facturacion DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+rastreo-2      | 2026-12-10 23:55:24,781 INFO rastreo DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+rastreo-2      | 2026-12-10 23:55:24,788 INFO rastreo DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+facturacion-1     | 2026-12-10 23:55:24,781 INFO facturacion DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+facturacion-1     | 2026-12-10 23:55:24,790 INFO facturacion DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+notificaciones-1  | 2026-12-10 23:55:24,781 INFO notificaciones DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+notificaciones-1  | 2026-12-10 23:55:24,790 INFO notificaciones DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+notificaciones-1  | 2026-12-10 23:55:24,798 INFO notificaciones DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+notificaciones-1  | 2026-12-10 23:55:24,805 INFO notificaciones DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+notificaciones-1  | 2026-12-10 23:55:24,812 INFO notificaciones DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+rastreo-1         | 2026-12-10 23:55:24,782 INFO rastreo DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+rastreo-1         | 2026-12-10 23:55:24,791 INFO rastreo DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+rastreo-1         | 2026-12-10 23:55:24,799 INFO rastreo DUPLICADO descartado message_id=0b23b54d-f596-4ca1-8374-358c5ef0b2f5 tipo=PedidoConfirmado redelivered=False
+2|1

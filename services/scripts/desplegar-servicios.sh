@@ -16,7 +16,7 @@ desplegar() {  # desplegar <host> <perfil> <variables...>
   scp -q "$RAIZ/data/tls/ca.crt" "logiandes-$host:$DESTINO/certs/ca.crt"
   { for v in "$@"; do echo "$v=${!v}"; done; } \
     | ssh "logiandes-$host" "umask 077 && cat > $DESTINO/compose/.env"
-  ssh "logiandes-$host" "cd $DESTINO/compose && docker compose --profile $perfil up -d --build && docker compose --profile $perfil ps"
+  ssh "logiandes-$host" "cd $DESTINO/compose && docker build -q -t logiandes/servicios:t5 .. && docker compose --profile $perfil up -d && docker compose --profile $perfil ps"
 }
 
 if [ "$QUE" = app1 ] || [ "$QUE" = todos ]; then

@@ -133,7 +133,7 @@ class Consumidor:
                 canal.basic_qos(prefetch_count=PREFETCH)
                 canal.basic_consume(COLA, self.al_recibir, auto_ack=False)
                 canal.start_consuming()
-            except AMQPError as e:
+            except (AMQPError, OSError) as e:
                 log.warning("conexion con RabbitMQ perdida (%s); reconectando", e.__class__.__name__)
                 try:
                     conexion.close()

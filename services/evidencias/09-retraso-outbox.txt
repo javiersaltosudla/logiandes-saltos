@@ -1,0 +1,30 @@
+ mensajes | p50_s | p95_s | max_s |         ultimo_envio          
+----------+-------+-------+-------+-------------------------------
+    60742 |   0.1 |   0.2 |   0.6 | 2026-12-11 00:25:49.279125+00
+(1 row)
+
+pedidos-relevo-1  | 2026-12-11 00:52:39,501 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:52:54,502 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:53:09,502 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:53:24,502 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:53:39,503 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:53:54,503 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:54:09,503 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:54:24,503 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:54:39,504 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:54:54,504 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:55:09,504 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:55:24,505 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:55:39,505 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:55:54,505 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:56:09,506 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:56:24,506 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:56:39,506 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:56:54,507 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:57:09,507 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:57:24,507 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:57:39,507 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:57:54,508 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:58:09,508 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:58:24,508 INFO pedidos relevo publicados=60742 no_confirmados=0
+pedidos-relevo-1  | 2026-12-11 00:58:39,508 INFO pedidos relevo publicados=60742 no_confirmados=0

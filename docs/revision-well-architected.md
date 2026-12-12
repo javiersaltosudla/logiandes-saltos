@@ -47,7 +47,7 @@ Hito sugerido en AWS Well-Architected Tool: «T3 - Capa de datos».
 Hito sugerido en AWS Well-Architected Tool: «T4 - Almacenamiento de objetos».
 
 ## Actualización Tarea 5 (2026-12-14)
-Integración asíncrona con RabbitMQ y SAGA del pedido (detalle en `services/evidencias/` y en el informe de la Tarea 5). Los valores entre corchetes se completan con la verificación final.
+Integración asíncrona con RabbitMQ y SAGA del pedido (detalle en `services/evidencias/` y en el informe de la Tarea 5).
 
 | Riesgo | Pregunta | Estado tras la Tarea 5 | Evidencia |
 |---|---|---|---|
@@ -56,6 +56,6 @@ Integración asíncrona con RabbitMQ y SAGA del pedido (detalle en `services/evi
 | R-09 Credenciales compartidas | SEC 2 y 3 | Reforzado: un usuario de RabbitMQ y un rol de PostgreSQL por servicio, con permisos de tópico por dominio y pruebas de acceso denegado | `messaging/scripts/configurar-cluster.sh`, matriz de permisos |
 | R-12 Operación manual | OPS 5 y 6 | Reforzado: nodos con OpenTofu y topología, usuarios y políticas como código | `infra/modules/messaging/`, `messaging/definiciones/` |
 | R-13 Sin alertas ni observabilidad | OPS 8 | Parcial: métricas de RabbitMQ en Prometheus y alertas `MensajesEnDLQ`, `ColaDeNegocioAcumulada` y `NodoRabbitMQCaido` | `messaging/prometheus/alertas.yml` |
-| R-04 Cómputo y red sin redundancia | REL 10 | Reforzado para la mensajería: tres nodos con colas de quórum; la caída de un nodo bajo carga no perdió mensajes ([resultado medido]). Limitación: dos de los tres nodos comparten zona | Paso 5 del informe |
+| R-04 Cómputo y red sin redundancia | REL 10 | Reforzado para la mensajería: tres nodos con colas de quórum; la caída de un nodo bajo carga no perdió mensajes (mq2 detenido 47 s bajo carga: 14 998 pedidos aceptados, 0 mensajes perdidos y 0 facturas duplicadas). Limitación: dos de los tres nodos comparten zona | Paso 5 del informe |
 
 Hito sugerido en AWS Well-Architected Tool: «T5 - Integración asíncrona».

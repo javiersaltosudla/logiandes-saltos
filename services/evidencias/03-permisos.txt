@@ -1,0 +1,14 @@
+Cuenta              Prueba                                                   Esperado   Obtenido                                
+svc-pedidos         publicar pedido.prueba.permisos en logiandes.eventos     PERMITIDO  PERMITIDO                             OK
+svc-pedidos         publicar credito.cupo-reservado (clave de otro dominio)  DENEGADO   DENEGADO (403 ACCESS_REFUSED)         OK
+svc-credito         publicar en logiandes.comandos (solo el orquestador)     DENEGADO   DENEGADO (403 ACCESS_REFUSED)         OK
+svc-rastreo         publicar en logiandes.eventos (solo consume)             DENEGADO   DENEGADO (403 ACCESS_REFUSED)         OK
+svc-facturacion     leer q.facturacion (declaracion pasiva)                  PERMITIDO  PERMITIDO                             OK
+svc-facturacion     consumir q.credito (cola de otro servicio)               DENEGADO   DENEGADO (403 ACCESS_REFUSED)         OK
+svc-notificaciones  declarar una cola nueva (configure)                      DENEGADO   DENEGADO (403 ACCESS_REFUSED)         OK
+svc-despacho        borrar la cola q.despacho (configure)                    DENEGADO   DENEGADO (403 ACCESS_REFUSED)         OK
+guest               conectarse con guest/guest                               DENEGADO   DENEGADO (autenticacion)              OK
+-                   puerto 5672 sin TLS                                      CERRADO    CERRADO                               OK
+svc-pedidos         TLS sin confiar en la CA de LogiAndes                    RECHAZADO  RECHAZADO (SSLCertVerificationError)  OK
+
+11 de 11 pruebas con el resultado esperado

@@ -1,9 +1,9 @@
 {
   "configuration" : { },
-  "description" : "Plataforma logística LogiAndes - línea base de arquitectura (Tarea 1)",
+  "description" : "Plataforma logística LogiAndes - arquitectura objetivo (Tarea 1, actualizada en la Tarea 5)",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedDate" : "2026-11-27T01:10:36Z",
+  "lastModifiedDate" : "2026-12-11T02:00:39Z",
   "model" : {
     "people" : [ {
       "description" : "Crea pedidos y consulta el estado de sus envíos.",
@@ -15,15 +15,15 @@
       "relationships" : [ {
         "description" : "Crea pedidos y consulta estado",
         "destinationId" : "10",
-        "id" : "24",
+        "id" : "26",
         "sourceId" : "1",
         "tags" : "Relationship",
         "technology" : "HTTPS"
       }, {
         "description" : "Crea pedidos y consulta estado",
         "destinationId" : "9",
-        "id" : "25",
-        "linkedRelationshipId" : "24",
+        "id" : "27",
+        "linkedRelationshipId" : "26",
         "sourceId" : "1",
         "technology" : "HTTPS"
       } ],
@@ -38,14 +38,14 @@
       "relationships" : [ {
         "description" : "Registra entregas, fotos y posición",
         "destinationId" : "11",
-        "id" : "28",
+        "id" : "30",
         "sourceId" : "2",
         "tags" : "Relationship"
       }, {
         "description" : "Registra entregas, fotos y posición",
         "destinationId" : "9",
-        "id" : "29",
-        "linkedRelationshipId" : "28",
+        "id" : "31",
+        "linkedRelationshipId" : "30",
         "sourceId" : "2"
       } ],
       "tags" : "Element,Person"
@@ -59,15 +59,15 @@
       "relationships" : [ {
         "description" : "Asigna rutas y supervisa la flota",
         "destinationId" : "10",
-        "id" : "26",
+        "id" : "28",
         "sourceId" : "3",
         "tags" : "Relationship",
         "technology" : "HTTPS"
       }, {
         "description" : "Asigna rutas y supervisa la flota",
         "destinationId" : "9",
-        "id" : "27",
-        "linkedRelationshipId" : "26",
+        "id" : "29",
+        "linkedRelationshipId" : "28",
         "sourceId" : "3",
         "technology" : "HTTPS"
       } ],
@@ -84,15 +84,15 @@
       "relationships" : [ {
         "description" : "Crea pedidos y consulta seguimiento",
         "destinationId" : "12",
-        "id" : "30",
+        "id" : "32",
         "sourceId" : "4",
         "tags" : "Relationship",
         "technology" : "HTTPS/JSON (API REST)"
       }, {
         "description" : "Crea pedidos y consulta seguimiento",
         "destinationId" : "9",
-        "id" : "31",
-        "linkedRelationshipId" : "30",
+        "id" : "33",
+        "linkedRelationshipId" : "32",
         "sourceId" : "4",
         "technology" : "HTTPS/JSON (API REST)"
       } ],
@@ -145,7 +145,7 @@
         "relationships" : [ {
           "description" : "Invoca la API",
           "destinationId" : "12",
-          "id" : "32",
+          "id" : "34",
           "sourceId" : "10",
           "tags" : "Relationship",
           "technology" : "HTTPS/JSON"
@@ -163,14 +163,14 @@
         "relationships" : [ {
           "description" : "Envía lotes de posiciones y eventos de entrega",
           "destinationId" : "12",
-          "id" : "33",
+          "id" : "35",
           "sourceId" : "11",
           "tags" : "Relationship",
           "technology" : "HTTPS/JSON"
         }, {
           "description" : "Sube fotos de entrega (URL prefirmada)",
-          "destinationId" : "23",
-          "id" : "34",
+          "destinationId" : "25",
+          "id" : "36",
           "sourceId" : "11",
           "tags" : "Relationship",
           "technology" : "HTTPS"
@@ -188,14 +188,14 @@
         "relationships" : [ {
           "description" : "Enruta /pedidos y /track",
           "destinationId" : "13",
-          "id" : "35",
+          "id" : "37",
           "sourceId" : "12",
           "tags" : "Relationship",
           "technology" : "HTTPS"
         }, {
           "description" : "Enruta /telemetria",
           "destinationId" : "14",
-          "id" : "36",
+          "id" : "38",
           "sourceId" : "12",
           "tags" : "Relationship",
           "technology" : "HTTPS"
@@ -203,53 +203,53 @@
         "tags" : "Element,Container,Infra,Redundante",
         "technology" : "AWS ALB + AWS WAF (2 AZ)"
       }, {
-        "description" : "API REST de pedidos, estado y seguimiento; sin estado.",
+        "description" : "API REST de pedidos y seguimiento; orquestador de la SAGA del pedido (estado en saga_pedido) y relevo del outbox con confirmación de publicación.",
         "documentation" : { },
         "id" : "13",
-        "name" : "Servicio de pedidos y seguimiento",
+        "name" : "Servicio de pedidos y orquestador de la SAGA",
         "properties" : {
           "structurizr.dsl.identifier" : "logiandes.apiPedidos"
         },
         "relationships" : [ {
-          "description" : "Lee y escribe pedidos; registra solicitud de comprobante (outbox)",
-          "destinationId" : "21",
-          "id" : "37",
+          "description" : "Escribe pedido, estado de la SAGA y outbox en una transacción",
+          "destinationId" : "23",
+          "id" : "39",
           "sourceId" : "13",
           "tags" : "Relationship",
           "technology" : "SQL/TLS"
         }, {
+          "description" : "Publica eventos pedido.* y comandos (relevo con confirmación); consume respuestas de la SAGA",
+          "destinationId" : "15",
+          "id" : "40",
+          "sourceId" : "13",
+          "tags" : "Relationship",
+          "technology" : "AMQPS 5671"
+        }, {
           "description" : "Lee última posición y estado",
-          "destinationId" : "20",
-          "id" : "38",
+          "destinationId" : "22",
+          "id" : "41",
           "sourceId" : "13",
           "tags" : "Relationship",
           "technology" : "RESP/TLS"
         }, {
-          "description" : "Publica solicitud de comprobante",
-          "destinationId" : "17",
-          "id" : "39",
-          "sourceId" : "13",
-          "tags" : "Relationship",
-          "technology" : "HTTPS (API de SQS)"
-        }, {
           "description" : "Geocodifica direcciones y calcula rutas",
           "destinationId" : "7",
-          "id" : "40",
+          "id" : "42",
           "sourceId" : "13",
           "tags" : "Relationship",
           "technology" : "HTTPS/JSON"
         }, {
           "description" : "Registra cobros",
           "destinationId" : "6",
-          "id" : "42",
+          "id" : "44",
           "sourceId" : "13",
           "tags" : "Relationship",
           "technology" : "HTTPS/JSON"
         } ],
         "tags" : "Element,Container,Redundante",
-        "technology" : "Python/FastAPI en Docker; EC2 Auto Scaling (2 AZ)"
+        "technology" : "Python en Docker; EC2 (2 AZ)"
       }, {
-        "description" : "Recibe lotes de posiciones y eventos de entrega; responde 202 y publica en cola.",
+        "description" : "Recibe lotes de posiciones y eventos de entrega; responde 202 y publica en el bus.",
         "documentation" : { },
         "id" : "14",
         "name" : "Servicio de ingesta de telemetría",
@@ -259,131 +259,196 @@
         "relationships" : [ {
           "description" : "Publica eventos de flota",
           "destinationId" : "15",
-          "id" : "44",
+          "id" : "61",
           "sourceId" : "14",
           "tags" : "Relationship",
-          "technology" : "HTTPS (API de SQS)"
+          "technology" : "AMQPS 5671"
         } ],
         "tags" : "Element,Container,Redundante",
         "technology" : "Python/FastAPI en Docker; EC2 Auto Scaling (2 AZ)"
       }, {
-        "description" : "Absorbe ráfagas de reconexión (backpressure); cola de mensajes fallidos (DLQ).",
+        "description" : "Exchanges logiandes.eventos y logiandes.comandos, colas de quórum por servicio, colas de reintento (5 s, 30 s, 2 min) y DLQ por dominio.",
         "documentation" : { },
         "id" : "15",
-        "name" : "Cola de eventos de flota",
+        "name" : "Bus de mensajería",
         "properties" : {
-          "structurizr.dsl.identifier" : "logiandes.colaEventos"
+          "structurizr.dsl.identifier" : "logiandes.bus"
         },
         "tags" : "Element,Container,Queue,Redundante",
-        "technology" : "Amazon SQS + DLQ"
+        "technology" : "RabbitMQ 4.4, 3 nodos, TLS (ADR-0010)"
       }, {
-        "description" : "Consume eventos, actualiza la última posición y escribe el historial.",
+        "description" : "Reserva y libera (compensación) el cupo del cliente; responde con eventos vía outbox.",
         "documentation" : { },
         "id" : "16",
-        "name" : "Procesador de rastreo",
+        "name" : "Servicio de crédito",
         "properties" : {
-          "structurizr.dsl.identifier" : "logiandes.workerRastreo"
+          "structurizr.dsl.identifier" : "logiandes.credito"
         },
         "relationships" : [ {
-          "description" : "Consume eventos",
+          "description" : "Consume ReservarCupo y LiberarCupo; publica credito.* (outbox)",
           "destinationId" : "15",
-          "id" : "45",
-          "sourceId" : "16",
-          "tags" : "Relationship",
-          "technology" : "HTTPS (API de SQS)"
-        }, {
-          "description" : "Escribe historial de posiciones",
-          "destinationId" : "22",
           "id" : "46",
           "sourceId" : "16",
           "tags" : "Relationship",
-          "technology" : "SQL/TLS"
+          "technology" : "AMQPS 5671"
         }, {
-          "description" : "Actualiza última posición",
-          "destinationId" : "20",
+          "description" : "Cupos y reservas",
+          "destinationId" : "23",
           "id" : "47",
-          "sourceId" : "16",
-          "tags" : "Relationship",
-          "technology" : "RESP/TLS"
-        }, {
-          "description" : "Actualiza estado de entrega",
-          "destinationId" : "21",
-          "id" : "48",
           "sourceId" : "16",
           "tags" : "Relationship",
           "technology" : "SQL/TLS"
         } ],
         "tags" : "Element,Container,Redundante",
-        "technology" : "Python en Docker; EC2 Auto Scaling (2 AZ)"
+        "technology" : "Python en Docker; EC2"
       }, {
-        "description" : "Desacopla la emisión de comprobantes de la disponibilidad del SRI.",
+        "description" : "Asigna un vehículo con cobertura o informa que no hay disponible.",
         "documentation" : { },
         "id" : "17",
-        "name" : "Cola de comprobantes",
+        "name" : "Servicio de despacho",
         "properties" : {
-          "structurizr.dsl.identifier" : "logiandes.colaFacturas"
+          "structurizr.dsl.identifier" : "logiandes.despacho"
         },
-        "tags" : "Element,Container,Queue,Redundante",
-        "technology" : "Amazon SQS + DLQ"
+        "relationships" : [ {
+          "description" : "Consume AsignarVehiculo; publica despacho.* (outbox)",
+          "destinationId" : "15",
+          "id" : "48",
+          "sourceId" : "17",
+          "tags" : "Relationship",
+          "technology" : "AMQPS 5671"
+        }, {
+          "description" : "Vehículos y asignaciones",
+          "destinationId" : "23",
+          "id" : "49",
+          "sourceId" : "17",
+          "tags" : "Relationship",
+          "technology" : "SQL/TLS"
+        } ],
+        "tags" : "Element,Container,Redundante",
+        "technology" : "Python en Docker; EC2"
       }, {
-        "description" : "Genera, firma y envía comprobantes al SRI de forma asíncrona e idempotente.",
+        "description" : "Consumidor idempotente: estado visible del envío y última posición.",
         "documentation" : { },
         "id" : "18",
+        "name" : "Servicio de rastreo",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.workerRastreo"
+        },
+        "relationships" : [ {
+          "description" : "Consume pedido.* y despacho.vehiculo-asignado",
+          "destinationId" : "15",
+          "id" : "50",
+          "sourceId" : "18",
+          "tags" : "Relationship",
+          "technology" : "AMQPS 5671"
+        }, {
+          "description" : "Estado del envío y mensajes procesados",
+          "destinationId" : "23",
+          "id" : "51",
+          "sourceId" : "18",
+          "tags" : "Relationship",
+          "technology" : "SQL/TLS"
+        }, {
+          "description" : "Actualiza última posición",
+          "destinationId" : "22",
+          "id" : "52",
+          "sourceId" : "18",
+          "tags" : "Relationship",
+          "technology" : "RESP/TLS"
+        }, {
+          "description" : "Escribe historial de posiciones",
+          "destinationId" : "24",
+          "id" : "53",
+          "sourceId" : "18",
+          "tags" : "Relationship",
+          "technology" : "SQL/TLS"
+        } ],
+        "tags" : "Element,Container,Redundante",
+        "technology" : "Python en Docker; EC2 (2 réplicas)"
+      }, {
+        "description" : "Consumidor idempotente de PedidoConfirmado: emite el comprobante con reintentos y DLQ.",
+        "documentation" : { },
+        "id" : "19",
         "name" : "Servicio de facturación",
         "properties" : {
           "structurizr.dsl.identifier" : "logiandes.facturacion"
         },
         "relationships" : [ {
-          "description" : "Consume solicitudes de comprobante",
-          "destinationId" : "17",
-          "id" : "49",
-          "sourceId" : "18",
+          "description" : "Consume pedido.confirmado; reintentos con espera",
+          "destinationId" : "15",
+          "id" : "54",
+          "sourceId" : "19",
           "tags" : "Relationship",
-          "technology" : "HTTPS (API de SQS)"
+          "technology" : "AMQPS 5671"
         }, {
-          "description" : "Envía comprobantes y consulta autorización",
-          "destinationId" : "5",
-          "id" : "50",
-          "sourceId" : "18",
-          "tags" : "Relationship",
-          "technology" : "HTTPS/SOAP"
-        }, {
-          "description" : "Registra estado del comprobante",
-          "destinationId" : "21",
-          "id" : "52",
-          "sourceId" : "18",
+          "description" : "Facturas y mensajes procesados",
+          "destinationId" : "23",
+          "id" : "55",
+          "sourceId" : "19",
           "tags" : "Relationship",
           "technology" : "SQL/TLS"
         }, {
+          "description" : "Envía comprobantes y consulta autorización",
+          "destinationId" : "5",
+          "id" : "56",
+          "sourceId" : "19",
+          "tags" : "Relationship",
+          "technology" : "HTTPS/SOAP"
+        }, {
           "description" : "Archiva XML autorizado",
-          "destinationId" : "23",
-          "id" : "53",
-          "sourceId" : "18",
+          "destinationId" : "25",
+          "id" : "58",
+          "sourceId" : "19",
           "tags" : "Relationship",
           "technology" : "HTTPS"
         } ],
         "tags" : "Element,Container,Redundante",
-        "technology" : "Python en Docker; EC2 Auto Scaling (2 AZ)"
+        "technology" : "Python en Docker; EC2 (2 réplicas)"
+      }, {
+        "description" : "Consumidor idempotente: avisa al cliente de la confirmación o cancelación.",
+        "documentation" : { },
+        "id" : "20",
+        "name" : "Servicio de notificaciones",
+        "properties" : {
+          "structurizr.dsl.identifier" : "logiandes.notificaciones"
+        },
+        "relationships" : [ {
+          "description" : "Consume pedido.confirmado y pedido.cancelado",
+          "destinationId" : "15",
+          "id" : "59",
+          "sourceId" : "20",
+          "tags" : "Relationship",
+          "technology" : "AMQPS 5671"
+        }, {
+          "description" : "Notificaciones y mensajes procesados",
+          "destinationId" : "23",
+          "id" : "60",
+          "sourceId" : "20",
+          "tags" : "Relationship",
+          "technology" : "SQL/TLS"
+        } ],
+        "tags" : "Element,Container,Redundante",
+        "technology" : "Python en Docker; EC2"
       }, {
         "description" : "Sincroniza inventario y estados con el WMS mediante reintentos.",
         "documentation" : { },
-        "id" : "19",
+        "id" : "21",
         "name" : "Conector WMS",
         "properties" : {
           "structurizr.dsl.identifier" : "logiandes.conectorWms"
         },
         "relationships" : [ {
           "description" : "Lee y actualiza estados de despacho",
-          "destinationId" : "21",
-          "id" : "54",
-          "sourceId" : "19",
+          "destinationId" : "23",
+          "id" : "62",
+          "sourceId" : "21",
           "tags" : "Relationship",
           "technology" : "SQL/TLS"
         }, {
           "description" : "Sincroniza inventario",
           "destinationId" : "8",
-          "id" : "55",
-          "sourceId" : "19",
+          "id" : "63",
+          "sourceId" : "21",
           "tags" : "Relationship",
           "technology" : "VPN IPsec site-to-site (2 túneles)"
         } ],
@@ -392,7 +457,7 @@
       }, {
         "description" : "Última posición por vehículo y estado de pedidos; permite degradación elegante.",
         "documentation" : { },
-        "id" : "20",
+        "id" : "22",
         "name" : "Caché de última posición",
         "properties" : {
           "structurizr.dsl.identifier" : "logiandes.cache"
@@ -400,19 +465,19 @@
         "tags" : "Element,Container,Database,Redundante",
         "technology" : "Amazon ElastiCache (Redis OSS), Multi-AZ"
       }, {
-        "description" : "Pedidos, clientes y comprobantes (tabla outbox).",
+        "description" : "Una base por servicio (svc_pedidos, svc_credito, svc_despacho, svc_rastreo, svc_facturacion, svc_notificaciones) con outbox y mensajes_procesados.",
         "documentation" : { },
-        "id" : "21",
+        "id" : "23",
         "name" : "Base transaccional",
         "properties" : {
           "structurizr.dsl.identifier" : "logiandes.dbTx"
         },
         "tags" : "Element,Container,Database,Redundante",
-        "technology" : "Amazon RDS for PostgreSQL Multi-AZ + réplica en us-east-2"
+        "technology" : "PostgreSQL 16 + Patroni, 3 nodos, réplica síncrona por quórum (ADR-0006)"
       }, {
         "description" : "Historial de posiciones particionado por día.",
         "documentation" : { },
-        "id" : "22",
+        "id" : "24",
         "name" : "Base de rastreo",
         "properties" : {
           "structurizr.dsl.identifier" : "logiandes.dbRastreo"
@@ -422,7 +487,7 @@
       }, {
         "description" : "Fotos de entrega, XML de comprobantes autorizados y respaldos.",
         "documentation" : { },
-        "id" : "23",
+        "id" : "25",
         "name" : "Almacén de objetos",
         "properties" : {
           "structurizr.dsl.identifier" : "logiandes.objetos"
@@ -440,29 +505,29 @@
       "relationships" : [ {
         "description" : "Geocodifica direcciones y calcula rutas",
         "destinationId" : "7",
-        "id" : "41",
-        "linkedRelationshipId" : "40",
-        "sourceId" : "9",
-        "technology" : "HTTPS/JSON"
-      }, {
-        "description" : "Registra cobros",
-        "destinationId" : "6",
         "id" : "43",
         "linkedRelationshipId" : "42",
         "sourceId" : "9",
         "technology" : "HTTPS/JSON"
       }, {
+        "description" : "Registra cobros",
+        "destinationId" : "6",
+        "id" : "45",
+        "linkedRelationshipId" : "44",
+        "sourceId" : "9",
+        "technology" : "HTTPS/JSON"
+      }, {
         "description" : "Envía comprobantes y consulta autorización",
         "destinationId" : "5",
-        "id" : "51",
-        "linkedRelationshipId" : "50",
+        "id" : "57",
+        "linkedRelationshipId" : "56",
         "sourceId" : "9",
         "technology" : "HTTPS/SOAP"
       }, {
         "description" : "Sincroniza inventario",
         "destinationId" : "8",
-        "id" : "56",
-        "linkedRelationshipId" : "55",
+        "id" : "64",
+        "linkedRelationshipId" : "63",
         "sourceId" : "9",
         "technology" : "VPN IPsec site-to-site (2 túneles)"
       } ],
@@ -472,7 +537,7 @@
   "name" : "LogiAndes",
   "properties" : {
     "structurizr.inspection.error" : "5",
-    "structurizr.dsl" : "d29ya3NwYWNlICJMb2dpQW5kZXMiICJQbGF0YWZvcm1hIGxvZ8Otc3RpY2EgTG9naUFuZGVzIC0gbMOtbmVhIGJhc2UgZGUgYXJxdWl0ZWN0dXJhIChUYXJlYSAxKSIgewoKICAgICFpZGVudGlmaWVycyBoaWVyYXJjaGljYWwKCiAgICBtb2RlbCB7CiAgICAgICAgY2xpZW50ZSA9IHBlcnNvbiAiQ2xpZW50ZSBjb3Jwb3JhdGl2byIgIkNyZWEgcGVkaWRvcyB5IGNvbnN1bHRhIGVsIGVzdGFkbyBkZSBzdXMgZW52w61vcy4iCiAgICAgICAgY29uZHVjdG9yID0gcGVyc29uICJDb25kdWN0b3IiICJSZWdpc3RyYSBlbnRyZWdhcywgZm90b3MgeSBwb3NpY2nDs24gZGVzZGUgbGEgYXBwIG3Ds3ZpbC4iCiAgICAgICAgb3BlcmFkb3IgPSBwZXJzb24gIk9wZXJhZG9yIGRlIGRlc3BhY2hvIiAiQXNpZ25hIHJ1dGFzIHkgc3VwZXJ2aXNhIGxhIGZsb3RhLiIKCiAgICAgICAgZWNvbW1lcmNlID0gc29mdHdhcmVTeXN0ZW0gIlBsYXRhZm9ybWFzIGUtY29tbWVyY2UgYWxpYWRhcyIgIjEyMCB0aWVuZGFzIHF1ZSBpbnRlZ3JhbiBwZWRpZG9zIHkgc2VndWltaWVudG8gcG9yIEFQSS4iICJFeHRlcm5vIgogICAgICAgIHNyaSA9IHNvZnR3YXJlU3lzdGVtICJTUkkgLSBGYWN0dXJhY2nDs24gZWxlY3Ryw7NuaWNhIiAiUmVjZXBjacOzbiB5IGF1dG9yaXphY2nDs24gZGUgY29tcHJvYmFudGVzIGVsZWN0csOzbmljb3MuIiAiRXh0ZXJubyIKICAgICAgICBwYWdvcyA9IHNvZnR3YXJlU3lzdGVtICJQYXNhcmVsYSBkZSBwYWdvcyIgIlByb2Nlc2EgY29icm9zIGEgY2xpZW50ZXMgY29ycG9yYXRpdm9zLiIgIkV4dGVybm8iCiAgICAgICAgbWFwYXMgPSBzb2Z0d2FyZVN5c3RlbSAiUHJvdmVlZG9yIGRlIG1hcGFzIHkgZ2VvY29kaWZpY2FjacOzbiIgIkdlb2NvZGlmaWNhIGRpcmVjY2lvbmVzIHkgY2FsY3VsYSBydXRhcy4iICJFeHRlcm5vIgogICAgICAgIHdtcyA9IHNvZnR3YXJlU3lzdGVtICJXTVMgT3JhY2xlIG9uLXByZW1pc2UiICJJbnZlbnRhcmlvIGRlIGxvcyAxOCBjZW50cm9zIGRlIGRpc3RyaWJ1Y2nDs24gKGNlbnRybyBkZSBkYXRvcyBlbiBRdWl0bykuIiAiRXh0ZXJubyxTUE9GIgoKICAgICAgICBsb2dpYW5kZXMgPSBzb2Z0d2FyZVN5c3RlbSAiUGxhdGFmb3JtYSBsb2fDrXN0aWNhIExvZ2lBbmRlcyIgIlBlZGlkb3MsIHNlZ3VpbWllbnRvLCByYXN0cmVvIGRlIGZsb3RhIHkgZmFjdHVyYWNpw7NuLiIgewogICAgICAgICAgICB3ZWJhcHAgPSBjb250YWluZXIgIkFwbGljYWNpw7NuIHdlYiIgIlBvcnRhbCBkZSBjbGllbnRlcyB5IGNvbnNvbGEgZGUgZGVzcGFjaG8gKFNQQSkuIiAiUmVhY3Q7IEFtYXpvbiBTMyArIENsb3VkRnJvbnQiICJXZWIsUmVkdW5kYW50ZSIKICAgICAgICAgICAgYXBwbW92aWwgPSBjb250YWluZXIgIkFwcCBkZSBjb25kdWN0b3JlcyIgIlJlZ2lzdHJhIGVudHJlZ2FzIHkgcG9zaWNpb25lczsgZ3VhcmRhIGV2ZW50b3MgZW4gY29sYSBsb2NhbCBzaSBubyBoYXkgY29uZXhpw7NuLiIgIkZsdXR0ZXIgKEFuZHJvaWQpIiAiTW9iaWxlIgogICAgICAgICAgICBhbGIgPSBjb250YWluZXIgIkJhbGFuY2VhZG9yIGRlIGFwbGljYWNpb25lcyIgIlRlcm1pbmEgVExTLCBmaWx0cmEgY29uIFdBRiwgZW5ydXRhIHkgcmV0aXJhIHLDqXBsaWNhcyBubyBzYWx1ZGFibGVzLiIgIkFXUyBBTEIgKyBBV1MgV0FGICgyIEFaKSIgIkluZnJhLFJlZHVuZGFudGUiCiAgICAgICAgICAgIGFwaVBlZGlkb3MgPSBjb250YWluZXIgIlNlcnZpY2lvIGRlIHBlZGlkb3MgeSBzZWd1aW1pZW50byIgIkFQSSBSRVNUIGRlIHBlZGlkb3MsIGVzdGFkbyB5IHNlZ3VpbWllbnRvOyBzaW4gZXN0YWRvLiIgIlB5dGhvbi9GYXN0QVBJIGVuIERvY2tlcjsgRUMyIEF1dG8gU2NhbGluZyAoMiBBWikiICJSZWR1bmRhbnRlIgogICAgICAgICAgICBhcGlJbmdlc3RhID0gY29udGFpbmVyICJTZXJ2aWNpbyBkZSBpbmdlc3RhIGRlIHRlbGVtZXRyw61hIiAiUmVjaWJlIGxvdGVzIGRlIHBvc2ljaW9uZXMgeSBldmVudG9zIGRlIGVudHJlZ2E7IHJlc3BvbmRlIDIwMiB5IHB1YmxpY2EgZW4gY29sYS4iICJQeXRob24vRmFzdEFQSSBlbiBEb2NrZXI7IEVDMiBBdXRvIFNjYWxpbmcgKDIgQVopIiAiUmVkdW5kYW50ZSIKICAgICAgICAgICAgY29sYUV2ZW50b3MgPSBjb250YWluZXIgIkNvbGEgZGUgZXZlbnRvcyBkZSBmbG90YSIgIkFic29yYmUgcsOhZmFnYXMgZGUgcmVjb25leGnDs24gKGJhY2twcmVzc3VyZSk7IGNvbGEgZGUgbWVuc2FqZXMgZmFsbGlkb3MgKERMUSkuIiAiQW1hem9uIFNRUyArIERMUSIgIlF1ZXVlLFJlZHVuZGFudGUiCiAgICAgICAgICAgIHdvcmtlclJhc3RyZW8gPSBjb250YWluZXIgIlByb2Nlc2Fkb3IgZGUgcmFzdHJlbyIgIkNvbnN1bWUgZXZlbnRvcywgYWN0dWFsaXphIGxhIMO6bHRpbWEgcG9zaWNpw7NuIHkgZXNjcmliZSBlbCBoaXN0b3JpYWwuIiAiUHl0aG9uIGVuIERvY2tlcjsgRUMyIEF1dG8gU2NhbGluZyAoMiBBWikiICJSZWR1bmRhbnRlIgogICAgICAgICAgICBjb2xhRmFjdHVyYXMgPSBjb250YWluZXIgIkNvbGEgZGUgY29tcHJvYmFudGVzIiAiRGVzYWNvcGxhIGxhIGVtaXNpw7NuIGRlIGNvbXByb2JhbnRlcyBkZSBsYSBkaXNwb25pYmlsaWRhZCBkZWwgU1JJLiIgIkFtYXpvbiBTUVMgKyBETFEiICJRdWV1ZSxSZWR1bmRhbnRlIgogICAgICAgICAgICBmYWN0dXJhY2lvbiA9IGNvbnRhaW5lciAiU2VydmljaW8gZGUgZmFjdHVyYWNpw7NuIiAiR2VuZXJhLCBmaXJtYSB5IGVudsOtYSBjb21wcm9iYW50ZXMgYWwgU1JJIGRlIGZvcm1hIGFzw61uY3JvbmEgZSBpZGVtcG90ZW50ZS4iICJQeXRob24gZW4gRG9ja2VyOyBFQzIgQXV0byBTY2FsaW5nICgyIEFaKSIgIlJlZHVuZGFudGUiCiAgICAgICAgICAgIGNvbmVjdG9yV21zID0gY29udGFpbmVyICJDb25lY3RvciBXTVMiICJTaW5jcm9uaXphIGludmVudGFyaW8geSBlc3RhZG9zIGNvbiBlbCBXTVMgbWVkaWFudGUgcmVpbnRlbnRvcy4iICJQeXRob24gZW4gRG9ja2VyOyBFQzIgKDEgaW5zdGFuY2lhKSIgIlNQT0YiCiAgICAgICAgICAgIGNhY2hlID0gY29udGFpbmVyICJDYWNow6kgZGUgw7psdGltYSBwb3NpY2nDs24iICLDmmx0aW1hIHBvc2ljacOzbiBwb3IgdmVow61jdWxvIHkgZXN0YWRvIGRlIHBlZGlkb3M7IHBlcm1pdGUgZGVncmFkYWNpw7NuIGVsZWdhbnRlLiIgIkFtYXpvbiBFbGFzdGlDYWNoZSAoUmVkaXMgT1NTKSwgTXVsdGktQVoiICJEYXRhYmFzZSxSZWR1bmRhbnRlIgogICAgICAgICAgICBkYlR4ID0gY29udGFpbmVyICJCYXNlIHRyYW5zYWNjaW9uYWwiICJQZWRpZG9zLCBjbGllbnRlcyB5IGNvbXByb2JhbnRlcyAodGFibGEgb3V0Ym94KS4iICJBbWF6b24gUkRTIGZvciBQb3N0Z3JlU1FMIE11bHRpLUFaICsgcsOpcGxpY2EgZW4gdXMtZWFzdC0yIiAiRGF0YWJhc2UsUmVkdW5kYW50ZSIKICAgICAgICAgICAgZGJSYXN0cmVvID0gY29udGFpbmVyICJCYXNlIGRlIHJhc3RyZW8iICJIaXN0b3JpYWwgZGUgcG9zaWNpb25lcyBwYXJ0aWNpb25hZG8gcG9yIGTDrWEuIiAiQW1hem9uIFJEUyBmb3IgUG9zdGdyZVNRTCBTaW5nbGUtQVogKyByw6lwbGljYSBlbiB1cy1lYXN0LTIiICJEYXRhYmFzZSxTUE9GIgogICAgICAgICAgICBvYmpldG9zID0gY29udGFpbmVyICJBbG1hY8OpbiBkZSBvYmpldG9zIiAiRm90b3MgZGUgZW50cmVnYSwgWE1MIGRlIGNvbXByb2JhbnRlcyBhdXRvcml6YWRvcyB5IHJlc3BhbGRvcy4iICJBbWF6b24gUzMgdmVyc2lvbmFkbyArIHJlcGxpY2FjacOzbiBhIHVzLWVhc3QtMiIgIkJ1Y2tldCxSZWR1bmRhbnRlIgogICAgICAgIH0KCiAgICAgICAgIyBQZXJzb25hcyB5IHNpc3RlbWFzIGV4dGVybm9zCiAgICAgICAgY2xpZW50ZSAtPiBsb2dpYW5kZXMud2ViYXBwICJDcmVhIHBlZGlkb3MgeSBjb25zdWx0YSBlc3RhZG8iICJIVFRQUyIKICAgICAgICBvcGVyYWRvciAtPiBsb2dpYW5kZXMud2ViYXBwICJBc2lnbmEgcnV0YXMgeSBzdXBlcnZpc2EgbGEgZmxvdGEiICJIVFRQUyIKICAgICAgICBjb25kdWN0b3IgLT4gbG9naWFuZGVzLmFwcG1vdmlsICJSZWdpc3RyYSBlbnRyZWdhcywgZm90b3MgeSBwb3NpY2nDs24iCiAgICAgICAgZWNvbW1lcmNlIC0+IGxvZ2lhbmRlcy5hbGIgIkNyZWEgcGVkaWRvcyB5IGNvbnN1bHRhIHNlZ3VpbWllbnRvIiAiSFRUUFMvSlNPTiAoQVBJIFJFU1QpIgoKICAgICAgICAjIEJvcmRlCiAgICAgICAgbG9naWFuZGVzLndlYmFwcCAtPiBsb2dpYW5kZXMuYWxiICJJbnZvY2EgbGEgQVBJIiAiSFRUUFMvSlNPTiIKICAgICAgICBsb2dpYW5kZXMuYXBwbW92aWwgLT4gbG9naWFuZGVzLmFsYiAiRW52w61hIGxvdGVzIGRlIHBvc2ljaW9uZXMgeSBldmVudG9zIGRlIGVudHJlZ2EiICJIVFRQUy9KU09OIgogICAgICAgIGxvZ2lhbmRlcy5hcHBtb3ZpbCAtPiBsb2dpYW5kZXMub2JqZXRvcyAiU3ViZSBmb3RvcyBkZSBlbnRyZWdhIChVUkwgcHJlZmlybWFkYSkiICJIVFRQUyIKICAgICAgICBsb2dpYW5kZXMuYWxiIC0+IGxvZ2lhbmRlcy5hcGlQZWRpZG9zICJFbnJ1dGEgL3BlZGlkb3MgeSAvdHJhY2siICJIVFRQUyIKICAgICAgICBsb2dpYW5kZXMuYWxiIC0+IGxvZ2lhbmRlcy5hcGlJbmdlc3RhICJFbnJ1dGEgL3RlbGVtZXRyaWEiICJIVFRQUyIKCiAgICAgICAgIyBQZWRpZG9zIHkgc2VndWltaWVudG8KICAgICAgICBsb2dpYW5kZXMuYXBpUGVkaWRvcyAtPiBsb2dpYW5kZXMuZGJUeCAiTGVlIHkgZXNjcmliZSBwZWRpZG9zOyByZWdpc3RyYSBzb2xpY2l0dWQgZGUgY29tcHJvYmFudGUgKG91dGJveCkiICJTUUwvVExTIgogICAgICAgIGxvZ2lhbmRlcy5hcGlQZWRpZG9zIC0+IGxvZ2lhbmRlcy5jYWNoZSAiTGVlIMO6bHRpbWEgcG9zaWNpw7NuIHkgZXN0YWRvIiAiUkVTUC9UTFMiCiAgICAgICAgbG9naWFuZGVzLmFwaVBlZGlkb3MgLT4gbG9naWFuZGVzLmNvbGFGYWN0dXJhcyAiUHVibGljYSBzb2xpY2l0dWQgZGUgY29tcHJvYmFudGUiICJIVFRQUyAoQVBJIGRlIFNRUykiCiAgICAgICAgbG9naWFuZGVzLmFwaVBlZGlkb3MgLT4gbWFwYXMgIkdlb2NvZGlmaWNhIGRpcmVjY2lvbmVzIHkgY2FsY3VsYSBydXRhcyIgIkhUVFBTL0pTT04iCiAgICAgICAgbG9naWFuZGVzLmFwaVBlZGlkb3MgLT4gcGFnb3MgIlJlZ2lzdHJhIGNvYnJvcyIgIkhUVFBTL0pTT04iCgogICAgICAgICMgUmFzdHJlbwogICAgICAgIGxvZ2lhbmRlcy5hcGlJbmdlc3RhIC0+IGxvZ2lhbmRlcy5jb2xhRXZlbnRvcyAiUHVibGljYSBldmVudG9zIGRlIGZsb3RhIiAiSFRUUFMgKEFQSSBkZSBTUVMpIgogICAgICAgIGxvZ2lhbmRlcy53b3JrZXJSYXN0cmVvIC0+IGxvZ2lhbmRlcy5jb2xhRXZlbnRvcyAiQ29uc3VtZSBldmVudG9zIiAiSFRUUFMgKEFQSSBkZSBTUVMpIgogICAgICAgIGxvZ2lhbmRlcy53b3JrZXJSYXN0cmVvIC0+IGxvZ2lhbmRlcy5kYlJhc3RyZW8gIkVzY3JpYmUgaGlzdG9yaWFsIGRlIHBvc2ljaW9uZXMiICJTUUwvVExTIgogICAgICAgIGxvZ2lhbmRlcy53b3JrZXJSYXN0cmVvIC0+IGxvZ2lhbmRlcy5jYWNoZSAiQWN0dWFsaXphIMO6bHRpbWEgcG9zaWNpw7NuIiAiUkVTUC9UTFMiCiAgICAgICAgbG9naWFuZGVzLndvcmtlclJhc3RyZW8gLT4gbG9naWFuZGVzLmRiVHggIkFjdHVhbGl6YSBlc3RhZG8gZGUgZW50cmVnYSIgIlNRTC9UTFMiCgogICAgICAgICMgRmFjdHVyYWNpw7NuCiAgICAgICAgbG9naWFuZGVzLmZhY3R1cmFjaW9uIC0+IGxvZ2lhbmRlcy5jb2xhRmFjdHVyYXMgIkNvbnN1bWUgc29saWNpdHVkZXMgZGUgY29tcHJvYmFudGUiICJIVFRQUyAoQVBJIGRlIFNRUykiCiAgICAgICAgbG9naWFuZGVzLmZhY3R1cmFjaW9uIC0+IHNyaSAiRW52w61hIGNvbXByb2JhbnRlcyB5IGNvbnN1bHRhIGF1dG9yaXphY2nDs24iICJIVFRQUy9TT0FQIgogICAgICAgIGxvZ2lhbmRlcy5mYWN0dXJhY2lvbiAtPiBsb2dpYW5kZXMuZGJUeCAiUmVnaXN0cmEgZXN0YWRvIGRlbCBjb21wcm9iYW50ZSIgIlNRTC9UTFMiCiAgICAgICAgbG9naWFuZGVzLmZhY3R1cmFjaW9uIC0+IGxvZ2lhbmRlcy5vYmpldG9zICJBcmNoaXZhIFhNTCBhdXRvcml6YWRvIiAiSFRUUFMiCgogICAgICAgICMgSW50ZWdyYWNpw7NuIGjDrWJyaWRhCiAgICAgICAgbG9naWFuZGVzLmNvbmVjdG9yV21zIC0+IGxvZ2lhbmRlcy5kYlR4ICJMZWUgeSBhY3R1YWxpemEgZXN0YWRvcyBkZSBkZXNwYWNobyIgIlNRTC9UTFMiCiAgICAgICAgbG9naWFuZGVzLmNvbmVjdG9yV21zIC0+IHdtcyAiU2luY3Jvbml6YSBpbnZlbnRhcmlvIiAiVlBOIElQc2VjIHNpdGUtdG8tc2l0ZSAoMiB0w7puZWxlcykiCiAgICB9CgogICAgdmlld3MgewogICAgICAgIHN5c3RlbUNvbnRleHQgbG9naWFuZGVzICJDb250ZXh0byIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b0xheW91dCB0YgogICAgICAgICAgICB0aXRsZSAiTG9naUFuZGVzIC0gRGlhZ3JhbWEgZGUgY29udGV4dG8gKEM0IG5pdmVsIDEpIgogICAgICAgICAgICBkZXNjcmlwdGlvbiAiVXN1YXJpb3MgeSBzaXN0ZW1hcyBleHRlcm5vcyBkZSBsYSBwbGF0YWZvcm1hIGxvZ8Otc3RpY2EgTG9naUFuZGVzLiIKICAgICAgICB9CgogICAgICAgIGNvbnRhaW5lciBsb2dpYW5kZXMgIkNvbnRlbmVkb3JlcyIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgYXV0b0xheW91dCBscgogICAgICAgICAgICB0aXRsZSAiTG9naUFuZGVzIC0gRGlhZ3JhbWEgZGUgY29udGVuZWRvcmVzIChDNCBuaXZlbCAyKSIKICAgICAgICAgICAgZGVzY3JpcHRpb24gIkJvcmRlIHZlcmRlIGNvbnRpbnVvOiBjb21wb25lbnRlIHJlZHVuZGFudGUuIEJvcmRlIHJvam8gZGlzY29udGludW86IHB1bnRvIMO6bmljbyBkZSBmYWxsYSBxdWUgcGVybWFuZWNlLiIKICAgICAgICB9CgogICAgICAgIHN0eWxlcyB7CiAgICAgICAgICAgIGVsZW1lbnQgIkVsZW1lbnQiIHsKICAgICAgICAgICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJQZXJzb24iIHsKICAgICAgICAgICAgICAgIHNoYXBlIFBlcnNvbgogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMDg0MjdiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiU29mdHdhcmUgU3lzdGVtIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMxMTY4YmQKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJFeHRlcm5vIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM4YThhOGEKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJDb250YWluZXIiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzQzOGRkNQogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIldlYiIgewogICAgICAgICAgICAgICAgc2hhcGUgV2ViQnJvd3NlcgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIk1vYmlsZSIgewogICAgICAgICAgICAgICAgc2hhcGUgTW9iaWxlRGV2aWNlUG9ydHJhaXQKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJEYXRhYmFzZSIgewogICAgICAgICAgICAgICAgc2hhcGUgQ3lsaW5kZXIKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJRdWV1ZSIgewogICAgICAgICAgICAgICAgc2hhcGUgUGlwZQogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkJ1Y2tldCIgewogICAgICAgICAgICAgICAgc2hhcGUgQnVja2V0CiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiUmVkdW5kYW50ZSIgewogICAgICAgICAgICAgICAgc3Ryb2tlICMyZTdkMzIKICAgICAgICAgICAgICAgIHN0cm9rZVdpZHRoIDYKICAgICAgICAgICAgICAgIGJvcmRlciBzb2xpZAogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIlNQT0YiIHsKICAgICAgICAgICAgICAgIHN0cm9rZSAjYzYyODI4CiAgICAgICAgICAgICAgICBzdHJva2VXaWR0aCA2CiAgICAgICAgICAgICAgICBib3JkZXIgZGFzaGVkCiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJSZWxhdGlvbnNoaXAiIHsKICAgICAgICAgICAgICAgIGNvbG9yICM1NTU1NTUKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KfQ==",
+    "structurizr.dsl" : "d29ya3NwYWNlICJMb2dpQW5kZXMiICJQbGF0YWZvcm1hIGxvZ8Otc3RpY2EgTG9naUFuZGVzIC0gYXJxdWl0ZWN0dXJhIG9iamV0aXZvIChUYXJlYSAxLCBhY3R1YWxpemFkYSBlbiBsYSBUYXJlYSA1KSIgewoKICAgICFpZGVudGlmaWVycyBoaWVyYXJjaGljYWwKCiAgICBtb2RlbCB7CiAgICAgICAgY2xpZW50ZSA9IHBlcnNvbiAiQ2xpZW50ZSBjb3Jwb3JhdGl2byIgIkNyZWEgcGVkaWRvcyB5IGNvbnN1bHRhIGVsIGVzdGFkbyBkZSBzdXMgZW52w61vcy4iCiAgICAgICAgY29uZHVjdG9yID0gcGVyc29uICJDb25kdWN0b3IiICJSZWdpc3RyYSBlbnRyZWdhcywgZm90b3MgeSBwb3NpY2nDs24gZGVzZGUgbGEgYXBwIG3Ds3ZpbC4iCiAgICAgICAgb3BlcmFkb3IgPSBwZXJzb24gIk9wZXJhZG9yIGRlIGRlc3BhY2hvIiAiQXNpZ25hIHJ1dGFzIHkgc3VwZXJ2aXNhIGxhIGZsb3RhLiIKCiAgICAgICAgZWNvbW1lcmNlID0gc29mdHdhcmVTeXN0ZW0gIlBsYXRhZm9ybWFzIGUtY29tbWVyY2UgYWxpYWRhcyIgIjEyMCB0aWVuZGFzIHF1ZSBpbnRlZ3JhbiBwZWRpZG9zIHkgc2VndWltaWVudG8gcG9yIEFQSS4iICJFeHRlcm5vIgogICAgICAgIHNyaSA9IHNvZnR3YXJlU3lzdGVtICJTUkkgLSBGYWN0dXJhY2nDs24gZWxlY3Ryw7NuaWNhIiAiUmVjZXBjacOzbiB5IGF1dG9yaXphY2nDs24gZGUgY29tcHJvYmFudGVzIGVsZWN0csOzbmljb3MuIiAiRXh0ZXJubyIKICAgICAgICBwYWdvcyA9IHNvZnR3YXJlU3lzdGVtICJQYXNhcmVsYSBkZSBwYWdvcyIgIlByb2Nlc2EgY29icm9zIGEgY2xpZW50ZXMgY29ycG9yYXRpdm9zLiIgIkV4dGVybm8iCiAgICAgICAgbWFwYXMgPSBzb2Z0d2FyZVN5c3RlbSAiUHJvdmVlZG9yIGRlIG1hcGFzIHkgZ2VvY29kaWZpY2FjacOzbiIgIkdlb2NvZGlmaWNhIGRpcmVjY2lvbmVzIHkgY2FsY3VsYSBydXRhcy4iICJFeHRlcm5vIgogICAgICAgIHdtcyA9IHNvZnR3YXJlU3lzdGVtICJXTVMgT3JhY2xlIG9uLXByZW1pc2UiICJJbnZlbnRhcmlvIGRlIGxvcyAxOCBjZW50cm9zIGRlIGRpc3RyaWJ1Y2nDs24gKGNlbnRybyBkZSBkYXRvcyBlbiBRdWl0bykuIiAiRXh0ZXJubyxTUE9GIgoKICAgICAgICBsb2dpYW5kZXMgPSBzb2Z0d2FyZVN5c3RlbSAiUGxhdGFmb3JtYSBsb2fDrXN0aWNhIExvZ2lBbmRlcyIgIlBlZGlkb3MsIHNlZ3VpbWllbnRvLCByYXN0cmVvIGRlIGZsb3RhIHkgZmFjdHVyYWNpw7NuLiIgewogICAgICAgICAgICB3ZWJhcHAgPSBjb250YWluZXIgIkFwbGljYWNpw7NuIHdlYiIgIlBvcnRhbCBkZSBjbGllbnRlcyB5IGNvbnNvbGEgZGUgZGVzcGFjaG8gKFNQQSkuIiAiUmVhY3Q7IEFtYXpvbiBTMyArIENsb3VkRnJvbnQiICJXZWIsUmVkdW5kYW50ZSIKICAgICAgICAgICAgYXBwbW92aWwgPSBjb250YWluZXIgIkFwcCBkZSBjb25kdWN0b3JlcyIgIlJlZ2lzdHJhIGVudHJlZ2FzIHkgcG9zaWNpb25lczsgZ3VhcmRhIGV2ZW50b3MgZW4gY29sYSBsb2NhbCBzaSBubyBoYXkgY29uZXhpw7NuLiIgIkZsdXR0ZXIgKEFuZHJvaWQpIiAiTW9iaWxlIgogICAgICAgICAgICBhbGIgPSBjb250YWluZXIgIkJhbGFuY2VhZG9yIGRlIGFwbGljYWNpb25lcyIgIlRlcm1pbmEgVExTLCBmaWx0cmEgY29uIFdBRiwgZW5ydXRhIHkgcmV0aXJhIHLDqXBsaWNhcyBubyBzYWx1ZGFibGVzLiIgIkFXUyBBTEIgKyBBV1MgV0FGICgyIEFaKSIgIkluZnJhLFJlZHVuZGFudGUiCiAgICAgICAgICAgIGFwaVBlZGlkb3MgPSBjb250YWluZXIgIlNlcnZpY2lvIGRlIHBlZGlkb3MgeSBvcnF1ZXN0YWRvciBkZSBsYSBTQUdBIiAiQVBJIFJFU1QgZGUgcGVkaWRvcyB5IHNlZ3VpbWllbnRvOyBvcnF1ZXN0YWRvciBkZSBsYSBTQUdBIGRlbCBwZWRpZG8gKGVzdGFkbyBlbiBzYWdhX3BlZGlkbykgeSByZWxldm8gZGVsIG91dGJveCBjb24gY29uZmlybWFjacOzbiBkZSBwdWJsaWNhY2nDs24uIiAiUHl0aG9uIGVuIERvY2tlcjsgRUMyICgyIEFaKSIgIlJlZHVuZGFudGUiCiAgICAgICAgICAgIGFwaUluZ2VzdGEgPSBjb250YWluZXIgIlNlcnZpY2lvIGRlIGluZ2VzdGEgZGUgdGVsZW1ldHLDrWEiICJSZWNpYmUgbG90ZXMgZGUgcG9zaWNpb25lcyB5IGV2ZW50b3MgZGUgZW50cmVnYTsgcmVzcG9uZGUgMjAyIHkgcHVibGljYSBlbiBlbCBidXMuIiAiUHl0aG9uL0Zhc3RBUEkgZW4gRG9ja2VyOyBFQzIgQXV0byBTY2FsaW5nICgyIEFaKSIgIlJlZHVuZGFudGUiCiAgICAgICAgICAgIGJ1cyA9IGNvbnRhaW5lciAiQnVzIGRlIG1lbnNhamVyw61hIiAiRXhjaGFuZ2VzIGxvZ2lhbmRlcy5ldmVudG9zIHkgbG9naWFuZGVzLmNvbWFuZG9zLCBjb2xhcyBkZSBxdcOzcnVtIHBvciBzZXJ2aWNpbywgY29sYXMgZGUgcmVpbnRlbnRvICg1IHMsIDMwIHMsIDIgbWluKSB5IERMUSBwb3IgZG9taW5pby4iICJSYWJiaXRNUSA0LjQsIDMgbm9kb3MsIFRMUyAoQURSLTAwMTApIiAiUXVldWUsUmVkdW5kYW50ZSIKICAgICAgICAgICAgY3JlZGl0byA9IGNvbnRhaW5lciAiU2VydmljaW8gZGUgY3LDqWRpdG8iICJSZXNlcnZhIHkgbGliZXJhIChjb21wZW5zYWNpw7NuKSBlbCBjdXBvIGRlbCBjbGllbnRlOyByZXNwb25kZSBjb24gZXZlbnRvcyB2w61hIG91dGJveC4iICJQeXRob24gZW4gRG9ja2VyOyBFQzIiICJSZWR1bmRhbnRlIgogICAgICAgICAgICBkZXNwYWNobyA9IGNvbnRhaW5lciAiU2VydmljaW8gZGUgZGVzcGFjaG8iICJBc2lnbmEgdW4gdmVow61jdWxvIGNvbiBjb2JlcnR1cmEgbyBpbmZvcm1hIHF1ZSBubyBoYXkgZGlzcG9uaWJsZS4iICJQeXRob24gZW4gRG9ja2VyOyBFQzIiICJSZWR1bmRhbnRlIgogICAgICAgICAgICB3b3JrZXJSYXN0cmVvID0gY29udGFpbmVyICJTZXJ2aWNpbyBkZSByYXN0cmVvIiAiQ29uc3VtaWRvciBpZGVtcG90ZW50ZTogZXN0YWRvIHZpc2libGUgZGVsIGVudsOtbyB5IMO6bHRpbWEgcG9zaWNpw7NuLiIgIlB5dGhvbiBlbiBEb2NrZXI7IEVDMiAoMiByw6lwbGljYXMpIiAiUmVkdW5kYW50ZSIKICAgICAgICAgICAgZmFjdHVyYWNpb24gPSBjb250YWluZXIgIlNlcnZpY2lvIGRlIGZhY3R1cmFjacOzbiIgIkNvbnN1bWlkb3IgaWRlbXBvdGVudGUgZGUgUGVkaWRvQ29uZmlybWFkbzogZW1pdGUgZWwgY29tcHJvYmFudGUgY29uIHJlaW50ZW50b3MgeSBETFEuIiAiUHl0aG9uIGVuIERvY2tlcjsgRUMyICgyIHLDqXBsaWNhcykiICJSZWR1bmRhbnRlIgogICAgICAgICAgICBub3RpZmljYWNpb25lcyA9IGNvbnRhaW5lciAiU2VydmljaW8gZGUgbm90aWZpY2FjaW9uZXMiICJDb25zdW1pZG9yIGlkZW1wb3RlbnRlOiBhdmlzYSBhbCBjbGllbnRlIGRlIGxhIGNvbmZpcm1hY2nDs24gbyBjYW5jZWxhY2nDs24uIiAiUHl0aG9uIGVuIERvY2tlcjsgRUMyIiAiUmVkdW5kYW50ZSIKICAgICAgICAgICAgY29uZWN0b3JXbXMgPSBjb250YWluZXIgIkNvbmVjdG9yIFdNUyIgIlNpbmNyb25pemEgaW52ZW50YXJpbyB5IGVzdGFkb3MgY29uIGVsIFdNUyBtZWRpYW50ZSByZWludGVudG9zLiIgIlB5dGhvbiBlbiBEb2NrZXI7IEVDMiAoMSBpbnN0YW5jaWEpIiAiU1BPRiIKICAgICAgICAgICAgY2FjaGUgPSBjb250YWluZXIgIkNhY2jDqSBkZSDDumx0aW1hIHBvc2ljacOzbiIgIsOabHRpbWEgcG9zaWNpw7NuIHBvciB2ZWjDrWN1bG8geSBlc3RhZG8gZGUgcGVkaWRvczsgcGVybWl0ZSBkZWdyYWRhY2nDs24gZWxlZ2FudGUuIiAiQW1hem9uIEVsYXN0aUNhY2hlIChSZWRpcyBPU1MpLCBNdWx0aS1BWiIgIkRhdGFiYXNlLFJlZHVuZGFudGUiCiAgICAgICAgICAgIGRiVHggPSBjb250YWluZXIgIkJhc2UgdHJhbnNhY2Npb25hbCIgIlVuYSBiYXNlIHBvciBzZXJ2aWNpbyAoc3ZjX3BlZGlkb3MsIHN2Y19jcmVkaXRvLCBzdmNfZGVzcGFjaG8sIHN2Y19yYXN0cmVvLCBzdmNfZmFjdHVyYWNpb24sIHN2Y19ub3RpZmljYWNpb25lcykgY29uIG91dGJveCB5IG1lbnNhamVzX3Byb2Nlc2Fkb3MuIiAiUG9zdGdyZVNRTCAxNiArIFBhdHJvbmksIDMgbm9kb3MsIHLDqXBsaWNhIHPDrW5jcm9uYSBwb3IgcXXDs3J1bSAoQURSLTAwMDYpIiAiRGF0YWJhc2UsUmVkdW5kYW50ZSIKICAgICAgICAgICAgZGJSYXN0cmVvID0gY29udGFpbmVyICJCYXNlIGRlIHJhc3RyZW8iICJIaXN0b3JpYWwgZGUgcG9zaWNpb25lcyBwYXJ0aWNpb25hZG8gcG9yIGTDrWEuIiAiQW1hem9uIFJEUyBmb3IgUG9zdGdyZVNRTCBTaW5nbGUtQVogKyByw6lwbGljYSBlbiB1cy1lYXN0LTIiICJEYXRhYmFzZSxTUE9GIgogICAgICAgICAgICBvYmpldG9zID0gY29udGFpbmVyICJBbG1hY8OpbiBkZSBvYmpldG9zIiAiRm90b3MgZGUgZW50cmVnYSwgWE1MIGRlIGNvbXByb2JhbnRlcyBhdXRvcml6YWRvcyB5IHJlc3BhbGRvcy4iICJBbWF6b24gUzMgdmVyc2lvbmFkbyArIHJlcGxpY2FjacOzbiBhIHVzLWVhc3QtMiIgIkJ1Y2tldCxSZWR1bmRhbnRlIgogICAgICAgIH0KCiAgICAgICAgIyBQZXJzb25hcyB5IHNpc3RlbWFzIGV4dGVybm9zCiAgICAgICAgY2xpZW50ZSAtPiBsb2dpYW5kZXMud2ViYXBwICJDcmVhIHBlZGlkb3MgeSBjb25zdWx0YSBlc3RhZG8iICJIVFRQUyIKICAgICAgICBvcGVyYWRvciAtPiBsb2dpYW5kZXMud2ViYXBwICJBc2lnbmEgcnV0YXMgeSBzdXBlcnZpc2EgbGEgZmxvdGEiICJIVFRQUyIKICAgICAgICBjb25kdWN0b3IgLT4gbG9naWFuZGVzLmFwcG1vdmlsICJSZWdpc3RyYSBlbnRyZWdhcywgZm90b3MgeSBwb3NpY2nDs24iCiAgICAgICAgZWNvbW1lcmNlIC0+IGxvZ2lhbmRlcy5hbGIgIkNyZWEgcGVkaWRvcyB5IGNvbnN1bHRhIHNlZ3VpbWllbnRvIiAiSFRUUFMvSlNPTiAoQVBJIFJFU1QpIgoKICAgICAgICAjIEJvcmRlCiAgICAgICAgbG9naWFuZGVzLndlYmFwcCAtPiBsb2dpYW5kZXMuYWxiICJJbnZvY2EgbGEgQVBJIiAiSFRUUFMvSlNPTiIKICAgICAgICBsb2dpYW5kZXMuYXBwbW92aWwgLT4gbG9naWFuZGVzLmFsYiAiRW52w61hIGxvdGVzIGRlIHBvc2ljaW9uZXMgeSBldmVudG9zIGRlIGVudHJlZ2EiICJIVFRQUy9KU09OIgogICAgICAgIGxvZ2lhbmRlcy5hcHBtb3ZpbCAtPiBsb2dpYW5kZXMub2JqZXRvcyAiU3ViZSBmb3RvcyBkZSBlbnRyZWdhIChVUkwgcHJlZmlybWFkYSkiICJIVFRQUyIKICAgICAgICBsb2dpYW5kZXMuYWxiIC0+IGxvZ2lhbmRlcy5hcGlQZWRpZG9zICJFbnJ1dGEgL3BlZGlkb3MgeSAvdHJhY2siICJIVFRQUyIKICAgICAgICBsb2dpYW5kZXMuYWxiIC0+IGxvZ2lhbmRlcy5hcGlJbmdlc3RhICJFbnJ1dGEgL3RlbGVtZXRyaWEiICJIVFRQUyIKCiAgICAgICAgIyBQZWRpZG9zLCBTQUdBIHkgb3V0Ym94IChUYXJlYSA1KQogICAgICAgIGxvZ2lhbmRlcy5hcGlQZWRpZG9zIC0+IGxvZ2lhbmRlcy5kYlR4ICJFc2NyaWJlIHBlZGlkbywgZXN0YWRvIGRlIGxhIFNBR0EgeSBvdXRib3ggZW4gdW5hIHRyYW5zYWNjacOzbiIgIlNRTC9UTFMiCiAgICAgICAgbG9naWFuZGVzLmFwaVBlZGlkb3MgLT4gbG9naWFuZGVzLmJ1cyAiUHVibGljYSBldmVudG9zIHBlZGlkby4qIHkgY29tYW5kb3MgKHJlbGV2byBjb24gY29uZmlybWFjacOzbik7IGNvbnN1bWUgcmVzcHVlc3RhcyBkZSBsYSBTQUdBIiAiQU1RUFMgNTY3MSIKICAgICAgICBsb2dpYW5kZXMuYXBpUGVkaWRvcyAtPiBsb2dpYW5kZXMuY2FjaGUgIkxlZSDDumx0aW1hIHBvc2ljacOzbiB5IGVzdGFkbyIgIlJFU1AvVExTIgogICAgICAgIGxvZ2lhbmRlcy5hcGlQZWRpZG9zIC0+IG1hcGFzICJHZW9jb2RpZmljYSBkaXJlY2Npb25lcyB5IGNhbGN1bGEgcnV0YXMiICJIVFRQUy9KU09OIgogICAgICAgIGxvZ2lhbmRlcy5hcGlQZWRpZG9zIC0+IHBhZ29zICJSZWdpc3RyYSBjb2Jyb3MiICJIVFRQUy9KU09OIgogICAgICAgIGxvZ2lhbmRlcy5jcmVkaXRvIC0+IGxvZ2lhbmRlcy5idXMgIkNvbnN1bWUgUmVzZXJ2YXJDdXBvIHkgTGliZXJhckN1cG87IHB1YmxpY2EgY3JlZGl0by4qIChvdXRib3gpIiAiQU1RUFMgNTY3MSIKICAgICAgICBsb2dpYW5kZXMuY3JlZGl0byAtPiBsb2dpYW5kZXMuZGJUeCAiQ3Vwb3MgeSByZXNlcnZhcyIgIlNRTC9UTFMiCiAgICAgICAgbG9naWFuZGVzLmRlc3BhY2hvIC0+IGxvZ2lhbmRlcy5idXMgIkNvbnN1bWUgQXNpZ25hclZlaGljdWxvOyBwdWJsaWNhIGRlc3BhY2hvLiogKG91dGJveCkiICJBTVFQUyA1NjcxIgogICAgICAgIGxvZ2lhbmRlcy5kZXNwYWNobyAtPiBsb2dpYW5kZXMuZGJUeCAiVmVow61jdWxvcyB5IGFzaWduYWNpb25lcyIgIlNRTC9UTFMiCgogICAgICAgICMgQ29uc3VtaWRvcmVzIGlkZW1wb3RlbnRlcwogICAgICAgIGxvZ2lhbmRlcy53b3JrZXJSYXN0cmVvIC0+IGxvZ2lhbmRlcy5idXMgIkNvbnN1bWUgcGVkaWRvLiogeSBkZXNwYWNoby52ZWhpY3Vsby1hc2lnbmFkbyIgIkFNUVBTIDU2NzEiCiAgICAgICAgbG9naWFuZGVzLndvcmtlclJhc3RyZW8gLT4gbG9naWFuZGVzLmRiVHggIkVzdGFkbyBkZWwgZW52w61vIHkgbWVuc2FqZXMgcHJvY2VzYWRvcyIgIlNRTC9UTFMiCiAgICAgICAgbG9naWFuZGVzLndvcmtlclJhc3RyZW8gLT4gbG9naWFuZGVzLmNhY2hlICJBY3R1YWxpemEgw7psdGltYSBwb3NpY2nDs24iICJSRVNQL1RMUyIKICAgICAgICBsb2dpYW5kZXMud29ya2VyUmFzdHJlbyAtPiBsb2dpYW5kZXMuZGJSYXN0cmVvICJFc2NyaWJlIGhpc3RvcmlhbCBkZSBwb3NpY2lvbmVzIiAiU1FML1RMUyIKICAgICAgICBsb2dpYW5kZXMuZmFjdHVyYWNpb24gLT4gbG9naWFuZGVzLmJ1cyAiQ29uc3VtZSBwZWRpZG8uY29uZmlybWFkbzsgcmVpbnRlbnRvcyBjb24gZXNwZXJhIiAiQU1RUFMgNTY3MSIKICAgICAgICBsb2dpYW5kZXMuZmFjdHVyYWNpb24gLT4gbG9naWFuZGVzLmRiVHggIkZhY3R1cmFzIHkgbWVuc2FqZXMgcHJvY2VzYWRvcyIgIlNRTC9UTFMiCiAgICAgICAgbG9naWFuZGVzLmZhY3R1cmFjaW9uIC0+IHNyaSAiRW52w61hIGNvbXByb2JhbnRlcyB5IGNvbnN1bHRhIGF1dG9yaXphY2nDs24iICJIVFRQUy9TT0FQIgogICAgICAgIGxvZ2lhbmRlcy5mYWN0dXJhY2lvbiAtPiBsb2dpYW5kZXMub2JqZXRvcyAiQXJjaGl2YSBYTUwgYXV0b3JpemFkbyIgIkhUVFBTIgogICAgICAgIGxvZ2lhbmRlcy5ub3RpZmljYWNpb25lcyAtPiBsb2dpYW5kZXMuYnVzICJDb25zdW1lIHBlZGlkby5jb25maXJtYWRvIHkgcGVkaWRvLmNhbmNlbGFkbyIgIkFNUVBTIDU2NzEiCiAgICAgICAgbG9naWFuZGVzLm5vdGlmaWNhY2lvbmVzIC0+IGxvZ2lhbmRlcy5kYlR4ICJOb3RpZmljYWNpb25lcyB5IG1lbnNhamVzIHByb2Nlc2Fkb3MiICJTUUwvVExTIgoKICAgICAgICAjIFRlbGVtZXRyw61hCiAgICAgICAgbG9naWFuZGVzLmFwaUluZ2VzdGEgLT4gbG9naWFuZGVzLmJ1cyAiUHVibGljYSBldmVudG9zIGRlIGZsb3RhIiAiQU1RUFMgNTY3MSIKCiAgICAgICAgIyBJbnRlZ3JhY2nDs24gaMOtYnJpZGEKICAgICAgICBsb2dpYW5kZXMuY29uZWN0b3JXbXMgLT4gbG9naWFuZGVzLmRiVHggIkxlZSB5IGFjdHVhbGl6YSBlc3RhZG9zIGRlIGRlc3BhY2hvIiAiU1FML1RMUyIKICAgICAgICBsb2dpYW5kZXMuY29uZWN0b3JXbXMgLT4gd21zICJTaW5jcm9uaXphIGludmVudGFyaW8iICJWUE4gSVBzZWMgc2l0ZS10by1zaXRlICgyIHTDum5lbGVzKSIKICAgIH0KCiAgICB2aWV3cyB7CiAgICAgICAgc3lzdGVtQ29udGV4dCBsb2dpYW5kZXMgIkNvbnRleHRvIiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBhdXRvTGF5b3V0IHRiCiAgICAgICAgICAgIHRpdGxlICJMb2dpQW5kZXMgLSBEaWFncmFtYSBkZSBjb250ZXh0byAoQzQgbml2ZWwgMSkiCiAgICAgICAgICAgIGRlc2NyaXB0aW9uICJVc3VhcmlvcyB5IHNpc3RlbWFzIGV4dGVybm9zIGRlIGxhIHBsYXRhZm9ybWEgbG9nw61zdGljYSBMb2dpQW5kZXMuIgogICAgICAgIH0KCiAgICAgICAgY29udGFpbmVyIGxvZ2lhbmRlcyAiQ29udGVuZWRvcmVzIiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBhdXRvTGF5b3V0IGxyCiAgICAgICAgICAgIHRpdGxlICJMb2dpQW5kZXMgLSBEaWFncmFtYSBkZSBjb250ZW5lZG9yZXMgKEM0IG5pdmVsIDIpIgogICAgICAgICAgICBkZXNjcmlwdGlvbiAiQm9yZGUgdmVyZGUgY29udGludW86IGNvbXBvbmVudGUgcmVkdW5kYW50ZS4gQm9yZGUgcm9qbyBkaXNjb250aW51bzogcHVudG8gw7puaWNvIGRlIGZhbGxhIHF1ZSBwZXJtYW5lY2UuIgogICAgICAgIH0KCiAgICAgICAgc3R5bGVzIHsKICAgICAgICAgICAgZWxlbWVudCAiRWxlbWVudCIgewogICAgICAgICAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIlBlcnNvbiIgewogICAgICAgICAgICAgICAgc2hhcGUgUGVyc29uCiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMwODQyN2IKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJTb2Z0d2FyZSBTeXN0ZW0iIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzExNjhiZAogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkV4dGVybm8iIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzhhOGE4YQogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkNvbnRhaW5lciIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjNDM4ZGQ1CiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiV2ViIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBXZWJCcm93c2VyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiTW9iaWxlIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBNb2JpbGVEZXZpY2VQb3J0cmFpdAogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkRhdGFiYXNlIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBDeWxpbmRlcgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIlF1ZXVlIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBQaXBlCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQnVja2V0IiB7CiAgICAgICAgICAgICAgICBzaGFwZSBCdWNrZXQKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJSZWR1bmRhbnRlIiB7CiAgICAgICAgICAgICAgICBzdHJva2UgIzJlN2QzMgogICAgICAgICAgICAgICAgc3Ryb2tlV2lkdGggNgogICAgICAgICAgICAgICAgYm9yZGVyIHNvbGlkCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiU1BPRiIgewogICAgICAgICAgICAgICAgc3Ryb2tlICNjNjI4MjgKICAgICAgICAgICAgICAgIHN0cm9rZVdpZHRoIDYKICAgICAgICAgICAgICAgIGJvcmRlciBkYXNoZWQKICAgICAgICAgICAgfQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIlJlbGF0aW9uc2hpcCIgewogICAgICAgICAgICAgICAgY29sb3IgIzU1NTU1NQogICAgICAgICAgICB9CiAgICAgICAgfQogICAgfQp9",
     "structurizr.inspection.info" : "0",
     "structurizr.inspection.ignore" : "0",
     "structurizr.inspection.warning" : "0"
@@ -626,14 +691,20 @@
         "id" : "23",
         "x" : 0,
         "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "25",
+        "x" : 0,
+        "y" : 0
       } ],
       "externalSoftwareSystemBoundariesVisible" : false,
       "key" : "Contenedores",
       "name" : "Container View: Plataforma logística LogiAndes",
       "order" : 2,
       "relationships" : [ {
-        "id" : "24"
-      }, {
         "id" : "26"
       }, {
         "id" : "28"
@@ -641,8 +712,6 @@
         "id" : "30"
       }, {
         "id" : "32"
-      }, {
-        "id" : "33"
       }, {
         "id" : "34"
       }, {
@@ -658,11 +727,11 @@
       }, {
         "id" : "40"
       }, {
+        "id" : "41"
+      }, {
         "id" : "42"
       }, {
         "id" : "44"
-      }, {
-        "id" : "45"
       }, {
         "id" : "46"
       }, {
@@ -674,6 +743,8 @@
       }, {
         "id" : "50"
       }, {
+        "id" : "51"
+      }, {
         "id" : "52"
       }, {
         "id" : "53"
@@ -681,6 +752,20 @@
         "id" : "54"
       }, {
         "id" : "55"
+      }, {
+        "id" : "56"
+      }, {
+        "id" : "58"
+      }, {
+        "id" : "59"
+      }, {
+        "id" : "60"
+      }, {
+        "id" : "61"
+      }, {
+        "id" : "62"
+      }, {
+        "id" : "63"
       } ],
       "softwareSystemId" : "9",
       "title" : "LogiAndes - Diagrama de contenedores (C4 nivel 2)"
@@ -736,21 +821,21 @@
       "name" : "System Context View: Plataforma logística LogiAndes",
       "order" : 1,
       "relationships" : [ {
-        "id" : "25"
-      }, {
         "id" : "27"
       }, {
         "id" : "29"
       }, {
         "id" : "31"
       }, {
-        "id" : "41"
+        "id" : "33"
       }, {
         "id" : "43"
       }, {
-        "id" : "51"
+        "id" : "45"
       }, {
-        "id" : "56"
+        "id" : "57"
+      }, {
+        "id" : "64"
       } ],
       "softwareSystemId" : "9",
       "title" : "LogiAndes - Diagrama de contexto (C4 nivel 1)"

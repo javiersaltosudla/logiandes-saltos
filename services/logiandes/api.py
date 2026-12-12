@@ -16,7 +16,9 @@ from . import config
 from .bus import log
 
 pool = ConnectionPool(config.conninfo_pg(), min_size=2, max_size=int(config.env("API_POOL", "12")),
-                      kwargs={"autocommit": True}, open=True)
+                      kwargs={"autocommit": True}, open=True,
+                      # Prueba cada conexion antes de entregarla: HAProxy cierra las inactivas a los 30 min
+                      check=ConnectionPool.check_connection)
 
 
 class Manejador(BaseHTTPRequestHandler):
@@ -59,7 +61,7 @@ class Manejador(BaseHTTPRequestHandler):
             return self.responder(400, {"error": f"solicitud invalida: {e}"})
         try:
             with pool.connection() as c:
-                pedido = c.execute("SELECT crear_pedido(%s, %s, %s)", (cliente, destino, total)).fetchone()[0]
+                pedido = c.execute("SELECT crear_pedido(%s, %s, %s::numeric)", (cliente, destino, total)).fetchone()[0]
         except Exception as e:  # noqa: BLE001 - base no disponible: el cliente puede reintentar
             log.warning("no se pudo registrar el pedido: %s", str(e).splitlines()[0])
             return self.responder(503, {"error": "base de datos no disponible"})

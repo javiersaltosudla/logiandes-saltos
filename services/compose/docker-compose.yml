@@ -7,7 +7,7 @@
 name: logiandes-services
 
 x-base: &base
-  build: { context: .., dockerfile: Dockerfile }
+  pull_policy: never  # la imagen la construye desplegar-servicios.sh una sola vez
   image: logiandes/servicios:t5
   restart: unless-stopped
   volumes:

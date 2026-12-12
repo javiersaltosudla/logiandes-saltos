@@ -1,0 +1,46 @@
+Pedidos creados: feliz=2 sin_cupo=3 sin_cobertura=4
+== Pedido 2
+{
+  "pedido_id": 2,
+  "cliente": "CLI-0001",
+  "destino": "Loja",
+  "estado": "CONFIRMADO",
+  "motivo": null,
+  "saga": "CONFIRMADO",
+  "vehiculo": "VH-AUS-02",
+  "transiciones": [
+    "- -> PENDIENTE (CrearPedido)",
+    "PENDIENTE -> CUPO_RESERVADO (CupoReservado)",
+    "CUPO_RESERVADO -> CONFIRMADO (VehiculoAsignado)"
+  ]
+}
+== Pedido 3
+{
+  "pedido_id": 3,
+  "cliente": "CLI-RIESGO-01",
+  "destino": "Quito",
+  "estado": "CANCELADO",
+  "motivo": "cupo de credito insuficiente",
+  "saga": "CANCELADO",
+  "vehiculo": null,
+  "transiciones": [
+    "- -> PENDIENTE (CrearPedido)",
+    "PENDIENTE -> CANCELADO (CupoRechazado)"
+  ]
+}
+== Pedido 4
+{
+  "pedido_id": 4,
+  "cliente": "CLI-0002",
+  "destino": "Galapagos",
+  "estado": "CANCELADO",
+  "motivo": "sin cobertura en Galapagos",
+  "saga": "CANCELADO",
+  "vehiculo": null,
+  "transiciones": [
+    "- -> PENDIENTE (CrearPedido)",
+    "PENDIENTE -> CUPO_RESERVADO (CupoReservado)",
+    "CUPO_RESERVADO -> COMPENSANDO (VehiculoNoDisponible)",
+    "COMPENSANDO -> CANCELADO (CupoLiberado)"
+  ]
+}

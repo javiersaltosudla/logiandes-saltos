@@ -1,0 +1,15 @@
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+name	type	leader	members	online	messages_ready	messages_unacknowledged
+q.saga-pedidos	quorum	rabbit@mq1	[rabbit@mq1, rabbit@mq2, rabbit@mq3]	[rabbit@mq1, rabbit@mq3]	0	0
+q.credito.dlq	quorum	rabbit@mq3	[rabbit@mq3, rabbit@mq1, rabbit@mq2]	[rabbit@mq3, rabbit@mq1]	0	0
+q.credito	quorum	rabbit@mq3	[rabbit@mq3, rabbit@mq1, rabbit@mq2]	[rabbit@mq3, rabbit@mq1]	0	0
+q.saga-pedidos.dlq	quorum	rabbit@mq3	[rabbit@mq3, rabbit@mq1, rabbit@mq2]	[rabbit@mq3, rabbit@mq1]	0	0
+q.despacho	quorum	rabbit@mq3	[rabbit@mq3, rabbit@mq1, rabbit@mq2]	[rabbit@mq3, rabbit@mq1]	0	0
+q.notificaciones.dlq	quorum	rabbit@mq1	[rabbit@mq1, rabbit@mq2, rabbit@mq3]	[rabbit@mq1, rabbit@mq3]	4	0
+q.rastreo	quorum	rabbit@mq1	[rabbit@mq1, rabbit@mq2, rabbit@mq3]	[rabbit@mq1, rabbit@mq3]	0	0
+q.rastreo.dlq	quorum	rabbit@mq3	[rabbit@mq3, rabbit@mq1, rabbit@mq2]	[rabbit@mq3, rabbit@mq1]	4	0
+q.notificaciones	quorum	rabbit@mq1	[rabbit@mq1, rabbit@mq2, rabbit@mq3]	[rabbit@mq1, rabbit@mq3]	0	0
+q.facturacion	quorum	rabbit@mq3	[rabbit@mq3, rabbit@mq1, rabbit@mq2]	[rabbit@mq3, rabbit@mq1]	0	0
+q.despacho.dlq	quorum	rabbit@mq1	[rabbit@mq1, rabbit@mq2, rabbit@mq3]	[rabbit@mq1, rabbit@mq3]	0	0
+q.facturacion.dlq	quorum	rabbit@mq1	[rabbit@mq1, rabbit@mq2, rabbit@mq3]	[rabbit@mq1, rabbit@mq3]	3	0

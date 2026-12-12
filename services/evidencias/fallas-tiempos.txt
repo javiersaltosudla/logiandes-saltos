@@ -1,0 +1,10 @@
+01:24:27 t=12s  INICIO de la carga: 50 pedidos/s durante 300 s (app-1: Inicio 01:24:14: 15000 pedidos a 50.0/s durante 300 s)
+01:25:15 t=60s  FALLA 1: se detienen los consumidores de facturacion
+01:26:22 t=127s  foto de las colas con facturacion detenido (q.facturacion acumula)
+01:26:40 t=145s  RECUPERACION 1: consumidores de facturacion iniciados
+01:27:00 t=165s  FALLA 2: se detiene el nodo RabbitMQ mq2
+01:27:38 t=203s  foto del cluster y las colas con mq2 detenido (miembros online 2/3)
+01:28:11 t=236s  RECUPERACION 2: nodo mq2 iniciado
+01:28:50 t=275s  foto de las colas con mq2 reincorporado
+01:29:26 t=311s  FIN de la carga: Fin 01:29:15: enviados=15000 creados(201)=14998 errores=2 p50=6.1 ms p95=11.2 ms duracion=300 s -> /tmp/carga.csv
+01:29:34 t=319s  DRENAJE terminado (mensajes en colas de negocio y de espera: 0)

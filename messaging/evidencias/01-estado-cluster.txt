@@ -1,0 +1,283 @@
+######## Nodos del cluster
+Cluster status of node rabbit@mq1 ...
+Basics
+
+Cluster name: rabbit@mq1
+Total CPU cores available cluster-wide: 6
+
+Cluster Tags
+
+(none)
+
+Disk Nodes
+
+rabbit@mq1
+rabbit@mq2
+rabbit@mq3
+
+Running Nodes
+
+rabbit@mq1
+rabbit@mq2
+rabbit@mq3
+
+Versions
+
+rabbit@mq1: RabbitMQ 4.4.1 on Erlang 29.2
+rabbit@mq2: RabbitMQ 4.4.1 on Erlang 29.2
+rabbit@mq3: RabbitMQ 4.4.1 on Erlang 29.2
+
+CPU Cores
+
+Node: rabbit@mq1, available CPU cores: 2
+Node: rabbit@mq2, available CPU cores: 2
+Node: rabbit@mq3, available CPU cores: 2
+
+Maintenance status
+
+Node: rabbit@mq1, status: not under maintenance
+Node: rabbit@mq2, status: not under maintenance
+Node: rabbit@mq3, status: not under maintenance
+
+Alarms
+
+(none)
+
+Network Partitions
+
+(none)
+
+Listeners
+
+Node: rabbit@mq1, interface: [::], port: 15692, protocol: http/prometheus, purpose: Prometheus exporter API over HTTP
+Node: rabbit@mq1, interface: [::], port: 15671, protocol: https, purpose: HTTP API over TLS (HTTPS)
+Node: rabbit@mq1, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@mq1, interface: [::], port: 5671, protocol: amqp/ssl, purpose: AMQP 0-9-1 and AMQP 1.0 over TLS
+Node: rabbit@mq2, interface: [::], port: 15692, protocol: http/prometheus, purpose: Prometheus exporter API over HTTP
+Node: rabbit@mq2, interface: [::], port: 15671, protocol: https, purpose: HTTP API over TLS (HTTPS)
+Node: rabbit@mq2, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@mq2, interface: [::], port: 5671, protocol: amqp/ssl, purpose: AMQP 0-9-1 and AMQP 1.0 over TLS
+Node: rabbit@mq3, interface: [::], port: 15692, protocol: http/prometheus, purpose: Prometheus exporter API over HTTP
+Node: rabbit@mq3, interface: [::], port: 15671, protocol: https, purpose: HTTP API over TLS (HTTPS)
+Node: rabbit@mq3, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@mq3, interface: [::], port: 5671, protocol: amqp/ssl, purpose: AMQP 0-9-1 and AMQP 1.0 over TLS
+
+Feature flags
+
+Flag: classic_mirrored_queue_version, state: enabled
+Flag: classic_queue_type_delivery_support, state: enabled
+Flag: detailed_queues_endpoint, state: enabled
+Flag: direct_exchange_routing_v2, state: enabled
+Flag: drop_unroutable_metric, state: enabled
+Flag: empty_basic_get_metric, state: enabled
+Flag: feature_flags_v2, state: enabled
+Flag: implicit_default_bindings, state: enabled
+Flag: khepri_db, state: enabled
+Flag: listener_records_in_ets, state: enabled
+Flag: maintenance_mode_status, state: enabled
+Flag: message_containers, state: enabled
+Flag: message_containers_deaths_v2, state: enabled
+Flag: quorum_queue, state: enabled
+Flag: quorum_queue_non_voters, state: enabled
+Flag: rabbit_exchange_type_local_random, state: enabled
+Flag: rabbitmq_4.0.0, state: enabled
+Flag: rabbitmq_4.1.0, state: enabled
+Flag: rabbitmq_4.2.0, state: enabled
+Flag: rabbitmq_4.3.0, state: enabled
+Flag: rabbitmq_4.4.0, state: enabled
+Flag: restart_streams, state: enabled
+Flag: stream_filtering, state: enabled
+Flag: stream_queue, state: enabled
+Flag: stream_sac_coordinator_unblock_group, state: enabled
+Flag: stream_single_active_consumer, state: enabled
+Flag: stream_update_config_command, state: enabled
+Flag: tie_binding_to_dest_with_keep_while_cond, state: enabled
+Flag: topic_binding_projection_v4, state: enabled
+Flag: topic_binding_projection_v5, state: enabled
+Flag: track_qq_members_uids, state: enabled
+Flag: tracking_records_in_ets, state: enabled
+Flag: user_limits, state: enabled
+Flag: virtual_host_metadata, state: enabled
+
+######## Listeners (AMQPS 5671 y HTTPS 15671; sin 5672)
+Interface: [::], port: 15692, protocol: http/prometheus, purpose: Prometheus exporter API over HTTP
+Interface: [::], port: 15671, protocol: https, purpose: HTTP API over TLS (HTTPS)
+Interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Interface: [::], port: 5671, protocol: amqp/ssl, purpose: AMQP 0-9-1 and AMQP 1.0 over TLS
+
+######## Colas (tipo, lider, miembros, mensajes)
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+(0lqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqwqqqqqqqqwqqqqqqqqqqqqwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqwqqqqqqqqqqk(B
+(0x(B [1mname[0m                           (0x(B [1mtype[0m   (0x(B [1mleader[0m     (0x(B [1mmembers[0m                        (0x(B [1monline[0m                         (0x(B [1mmessages[0m (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.notificaciones.reintento.5s  (0x(B quorum (0x(B rabbit@mq1 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.notificaciones.reintento.2m  (0x(B quorum (0x(B rabbit@mq1 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.credito.reintento.30s        (0x(B quorum (0x(B rabbit@mq1 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.despacho.reintento.2m        (0x(B quorum (0x(B rabbit@mq1 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.credito.reintento.5s         (0x(B quorum (0x(B rabbit@mq1 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.facturacion.reintento.30s    (0x(B quorum (0x(B rabbit@mq1 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.credito.dlq                  (0x(B quorum (0x(B rabbit@mq3 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.saga-pedidos.reintento.2m    (0x(B quorum (0x(B rabbit@mq3 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.credito                      (0x(B quorum (0x(B rabbit@mq3 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.saga-pedidos.dlq             (0x(B quorum (0x(B rabbit@mq3 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.rastreo.reintento.5s         (0x(B quorum (0x(B rabbit@mq3 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.despacho.reintento.30s       (0x(B quorum (0x(B rabbit@mq3 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.notificaciones.reintento.30s (0x(B quorum (0x(B rabbit@mq3 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.rastreo.dlq                  (0x(B quorum (0x(B rabbit@mq3 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.saga-pedidos                 (0x(B quorum (0x(B rabbit@mq1 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.notificaciones.dlq           (0x(B quorum (0x(B rabbit@mq2 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.notificaciones               (0x(B quorum (0x(B rabbit@mq2 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.despacho.dlq                 (0x(B quorum (0x(B rabbit@mq2 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.despacho                     (0x(B quorum (0x(B rabbit@mq2 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.saga-pedidos.reintento.5s    (0x(B quorum (0x(B rabbit@mq2 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.credito.reintento.2m         (0x(B quorum (0x(B rabbit@mq2 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.facturacion                  (0x(B quorum (0x(B rabbit@mq3 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.saga-pedidos.reintento.30s   (0x(B quorum (0x(B rabbit@mq2 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.rastreo.reintento.2m         (0x(B quorum (0x(B rabbit@mq1 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.despacho.reintento.5s        (0x(B quorum (0x(B rabbit@mq3 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B rabbit@mq3rabbit@mq1rabbit@mq2 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.rastreo.reintento.30s        (0x(B quorum (0x(B rabbit@mq2 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.facturacion.reintento.2m     (0x(B quorum (0x(B rabbit@mq1 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.rastreo                      (0x(B quorum (0x(B rabbit@mq1 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B rabbit@mq1rabbit@mq2rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.facturacion.dlq              (0x(B quorum (0x(B rabbit@mq2 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B 0        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqnqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B q.facturacion.reintento.5s     (0x(B quorum (0x(B rabbit@mq2 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B rabbit@mq2rabbit@mq1rabbit@mq3 (0x(B 0        (0x(B
+(0mqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqvqqqqqqqqvqqqqqqqqqqqqvqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqvqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqvqqqqqqqqqqj(B
+
+######## Politicas
+Listing policies for vhost "logiandes" ...
+(0lqqqqqqqqqqqwqqqqqqqqqqqqqqqqqqqqqqqqwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqwqqqqqqqqqqqqqqqwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqwqqqqqqqqqqk(B
+(0x(B [1mvhost[0m     (0x(B [1mname[0m                   (0x(B [1mpattern[0m                      (0x(B [1mapply-to[0m      (0x(B [1mdefinition[0m                                                                                                                                                                                      (0x(B [1mpriority[0m (0x(B
+(0tqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B logiandes (0x(B dlq                    (0x(B ^q\.[a-z-]+\.dlq$            (0x(B quorum_queues (0x(B {"max-length":200000,"overflow":"reject-publish"}                                                                                                                                               (0x(B 10       (0x(B
+(0tqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B logiandes (0x(B reintento-30s          (0x(B ^q\.[a-z-]+\.reintento\.30s$ (0x(B quorum_queues (0x(B {"dead-letter-exchange":"logiandes.reentrega","dead-letter-strategy":"at-least-once","max-length":200000,"message-ttl":30000,"overflow":"reject-publish"}                                       (0x(B 10       (0x(B
+(0tqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B logiandes (0x(B negocio-notificaciones (0x(B ^q\.notificaciones$          (0x(B quorum_queues (0x(B {"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"q.notificaciones","dead-letter-strategy":"at-least-once","delivery-limit":5,"max-length":200000,"overflow":"reject-publish"} (0x(B 10       (0x(B
+(0tqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B logiandes (0x(B reintento-5s           (0x(B ^q\.[a-z-]+\.reintento\.5s$  (0x(B quorum_queues (0x(B {"dead-letter-exchange":"logiandes.reentrega","dead-letter-strategy":"at-least-once","max-length":200000,"message-ttl":5000,"overflow":"reject-publish"}                                        (0x(B 10       (0x(B
+(0tqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B logiandes (0x(B negocio-rastreo        (0x(B ^q\.rastreo$                 (0x(B quorum_queues (0x(B {"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"q.rastreo","dead-letter-strategy":"at-least-once","delivery-limit":5,"max-length":200000,"overflow":"reject-publish"}        (0x(B 10       (0x(B
+(0tqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B logiandes (0x(B negocio-credito        (0x(B ^q\.credito$                 (0x(B quorum_queues (0x(B {"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"q.credito","dead-letter-strategy":"at-least-once","delivery-limit":5,"max-length":200000,"overflow":"reject-publish"}        (0x(B 10       (0x(B
+(0tqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B logiandes (0x(B negocio-facturacion    (0x(B ^q\.facturacion$             (0x(B quorum_queues (0x(B {"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"q.facturacion","dead-letter-strategy":"at-least-once","delivery-limit":5,"max-length":200000,"overflow":"reject-publish"}    (0x(B 10       (0x(B
+(0tqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B logiandes (0x(B reintento-2m           (0x(B ^q\.[a-z-]+\.reintento\.2m$  (0x(B quorum_queues (0x(B {"dead-letter-exchange":"logiandes.reentrega","dead-letter-strategy":"at-least-once","max-length":200000,"message-ttl":120000,"overflow":"reject-publish"}                                      (0x(B 10       (0x(B
+(0tqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B logiandes (0x(B negocio-saga-pedidos   (0x(B ^q\.saga-pedidos$            (0x(B quorum_queues (0x(B {"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"q.saga-pedidos","dead-letter-strategy":"at-least-once","delivery-limit":5,"max-length":200000,"overflow":"reject-publish"}   (0x(B 10       (0x(B
+(0tqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqu(B
+(0x(B logiandes (0x(B negocio-despacho       (0x(B ^q\.despacho$                (0x(B quorum_queues (0x(B {"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"q.despacho","dead-letter-strategy":"at-least-once","delivery-limit":5,"max-length":200000,"overflow":"reject-publish"}       (0x(B 10       (0x(B
+(0mqqqqqqqqqqqvqqqqqqqqqqqqqqqqqqqqqqqqvqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqvqqqqqqqqqqqqqqqvqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqvqqqqqqqqqqj(B
+
+######## Exchanges
+Listing exchanges for vhost logiandes ...
+(0lqqqqqqqqqqqqqqqqqqqqqqwqqqqqqqqqk(B
+(0x(B [1mname[0m                 (0x(B [1mtype[0m    (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqu(B
+(0x(B                      (0x(B direct  (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqu(B
+(0x(B amq.direct           (0x(B direct  (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqu(B
+(0x(B amq.fanout           (0x(B fanout  (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqu(B
+(0x(B amq.headers          (0x(B headers (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqu(B
+(0x(B amq.match            (0x(B headers (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqu(B
+(0x(B amq.rabbitmq.trace   (0x(B topic   (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqu(B
+(0x(B amq.topic            (0x(B topic   (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqu(B
+(0x(B logiandes.comandos   (0x(B topic   (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqu(B
+(0x(B logiandes.dlx        (0x(B direct  (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqu(B
+(0x(B logiandes.eventos    (0x(B topic   (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqu(B
+(0x(B logiandes.reentrega  (0x(B direct  (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqu(B
+(0x(B logiandes.reintentos (0x(B direct  (0x(B
+(0mqqqqqqqqqqqqqqqqqqqqqqvqqqqqqqqqj(B
+
+######## Usuarios
+Listing users ...
+(0lqqqqqqqqqqqqqqqqqqqqwqqqqqqqqqqqqqqqk(B
+(0x(B [1muser[0m               (0x(B [1mtags[0m          (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqu(B
+(0x(B admin              (0x(B administrator (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqu(B
+(0x(B svc-credito        (0x(B               (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqu(B
+(0x(B svc-despacho       (0x(B               (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqu(B
+(0x(B svc-facturacion    (0x(B               (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqu(B
+(0x(B svc-notificaciones (0x(B               (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqu(B
+(0x(B svc-pedidos        (0x(B               (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqu(B
+(0x(B svc-rastreo        (0x(B               (0x(B
+(0mqqqqqqqqqqqqqqqqqqqqvqqqqqqqqqqqqqqqj(B
+
+######## Permisos (configure / write / read)
+Listing permissions for vhost "logiandes" ...
+(0lqqqqqqqqqqqqqqqqqqqqwqqqqqqqqqqqwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqwqqqqqqqqqqqqqqqqqqqqqk(B
+(0x(B [1muser[0m               (0x(B [1mconfigure[0m (0x(B [1mwrite[0m                                      (0x(B [1mread[0m                (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqu(B
+(0x(B admin              (0x(B .*        (0x(B .*                                         (0x(B .*                  (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqu(B
+(0x(B svc-credito        (0x(B ^$        (0x(B ^logiandes\.(eventos|reintentos)$          (0x(B ^q\.credito$        (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqu(B
+(0x(B svc-despacho       (0x(B ^$        (0x(B ^logiandes\.(eventos|reintentos)$          (0x(B ^q\.despacho$       (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqu(B
+(0x(B svc-facturacion    (0x(B ^$        (0x(B ^logiandes\.reintentos$                    (0x(B ^q\.facturacion$    (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqu(B
+(0x(B svc-notificaciones (0x(B ^$        (0x(B ^logiandes\.reintentos$                    (0x(B ^q\.notificaciones$ (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqu(B
+(0x(B svc-pedidos        (0x(B ^$        (0x(B ^logiandes\.(eventos|comandos|reintentos)$ (0x(B ^q\.saga-pedidos$   (0x(B
+(0tqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqu(B
+(0x(B svc-rastreo        (0x(B ^$        (0x(B ^logiandes\.reintentos$                    (0x(B ^q\.rastreo$        (0x(B
+(0mqqqqqqqqqqqqqqqqqqqqvqqqqqqqqqqqvqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqvqqqqqqqqqqqqqqqqqqqqqj(B
+
+######## Permisos de topico
+Listing topic permissions for vhost "logiandes" ...
+(0lqqqqqqqqqqqqqqwqqqqqqqqqqqqqqqqqqqqwqqqqqqqqqqqqqqqqqqqqqqqwqqqqqqk(B
+(0x(B [1muser[0m         (0x(B [1mexchange[0m           (0x(B [1mwrite[0m                 (0x(B [1mread[0m (0x(B
+(0tqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqu(B
+(0x(B svc-pedidos  (0x(B logiandes.comandos (0x(B ^(credito|despacho)\. (0x(B .*   (0x(B
+(0tqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqu(B
+(0x(B svc-credito  (0x(B logiandes.eventos  (0x(B ^credito\.            (0x(B .*   (0x(B
+(0tqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqu(B
+(0x(B svc-despacho (0x(B logiandes.eventos  (0x(B ^despacho\.           (0x(B .*   (0x(B
+(0tqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqnqqqqqqqqqqqqqqqqqqqqqqqnqqqqqqu(B
+(0x(B svc-pedidos  (0x(B logiandes.eventos  (0x(B ^pedido\.             (0x(B .*   (0x(B
+(0mqqqqqqqqqqqqqqvqqqqqqqqqqqqqqqqqqqqvqqqqqqqqqqqqqqqqqqqqqqqvqqqqqqj(B

@@ -1,0 +1,7 @@
+(0x(B [1mname[0m                           (0x(B [1mmessages[0m (0x(B
+(0x(B q.credito.dlq                  (0x(B 0        (0x(B
+(0x(B q.saga-pedidos.dlq             (0x(B 0        (0x(B
+(0x(B q.rastreo.dlq                  (0x(B 4        (0x(B
+(0x(B q.notificaciones.dlq           (0x(B 4        (0x(B
+(0x(B q.despacho.dlq                 (0x(B 0        (0x(B
+(0x(B q.facturacion.dlq              (0x(B 3        (0x(B

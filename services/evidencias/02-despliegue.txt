@@ -1,0 +1,116 @@
+== app-1 (app1)
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+sha256:9ad043a3b58be79b4b053a2481ea6ec32bfa2b87235cd22968beb5ea941072d1
+ Container logiandes-services-credito-1  Recreate
+ Container logiandes-services-despacho-relevo-1  Recreate
+ Container logiandes-services-pedidos-api-1  Recreate
+ Container logiandes-services-credito-relevo-1  Recreate
+ Container logiandes-services-orquestador-1  Recreate
+ Container logiandes-services-pedidos-relevo-1  Recreate
+ Container logiandes-services-despacho-1  Recreate
+ Container logiandes-services-despacho-1  Recreated
+ Container logiandes-services-credito-relevo-1  Recreated
+ Container logiandes-services-orquestador-1  Recreated
+ Container logiandes-services-credito-1  Recreated
+ Container logiandes-services-pedidos-api-1  Recreated
+ Container logiandes-services-despacho-relevo-1  Recreated
+ Container logiandes-services-pedidos-relevo-1  Recreated
+ Container logiandes-services-credito-relevo-1  Starting
+ Container logiandes-services-pedidos-relevo-1  Starting
+ Container logiandes-services-despacho-relevo-1  Starting
+ Container logiandes-services-orquestador-1  Starting
+ Container logiandes-services-pedidos-api-1  Starting
+ Container logiandes-services-despacho-1  Starting
+ Container logiandes-services-credito-1  Starting
+ Container logiandes-services-pedidos-api-1  Started
+ Container logiandes-services-despacho-relevo-1  Started
+ Container logiandes-services-credito-relevo-1  Started
+ Container logiandes-services-pedidos-relevo-1  Started
+ Container logiandes-services-orquestador-1  Started
+ Container logiandes-services-despacho-1  Started
+ Container logiandes-services-credito-1  Started
+NAME                                   IMAGE                    COMMAND                  SERVICE           CREATED          STATUS        PORTS
+logiandes-services-credito-1           logiandes/servicios:t5   "python -m logiandes…"   credito           13 seconds ago   Up 1 second   
+logiandes-services-credito-relevo-1    logiandes/servicios:t5   "python -m logiandes…"   credito-relevo    13 seconds ago   Up 1 second   
+logiandes-services-despacho-1          logiandes/servicios:t5   "python -m logiandes…"   despacho          13 seconds ago   Up 1 second   
+logiandes-services-despacho-relevo-1   logiandes/servicios:t5   "python -m logiandes…"   despacho-relevo   13 seconds ago   Up 1 second   
+logiandes-services-orquestador-1       logiandes/servicios:t5   "python -m logiandes…"   orquestador       13 seconds ago   Up 1 second   
+logiandes-services-pedidos-api-1       logiandes/servicios:t5   "python -m logiandes…"   pedidos-api       13 seconds ago   Up 1 second   127.0.0.1:8000->8000/tcp
+logiandes-services-pedidos-relevo-1    logiandes/servicios:t5   "python -m logiandes…"   pedidos-relevo    13 seconds ago   Up 1 second   
+== app-2 (app2)
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+sha256:ad70a306a24aa4a8580a9098956ae9a19b45104aa2257826f0b0fa076ef98c40
+ Container logiandes-services-notificaciones-1  Recreate
+ Container logiandes-services-facturacion-2  Recreate
+ Container logiandes-services-facturacion-1  Recreate
+ Container logiandes-services-rastreo-1  Recreate
+ Container logiandes-services-rastreo-2  Recreate
+ Container logiandes-services-facturacion-2  Recreated
+ Container logiandes-services-rastreo-2  Recreated
+ Container logiandes-services-notificaciones-1  Recreated
+ Container logiandes-services-rastreo-1  Recreated
+ Container logiandes-services-facturacion-1  Recreated
+ Container logiandes-services-facturacion-2  Starting
+ Container logiandes-services-rastreo-1  Starting
+ Container logiandes-services-notificaciones-1  Starting
+ Container logiandes-services-notificaciones-1  Started
+ Container logiandes-services-facturacion-2  Started
+ Container logiandes-services-facturacion-1  Starting
+ Container logiandes-services-rastreo-1  Started
+ Container logiandes-services-rastreo-2  Starting
+ Container logiandes-services-rastreo-2  Started
+ Container logiandes-services-facturacion-1  Started
+NAME                                  IMAGE                    COMMAND                  SERVICE          CREATED          STATUS                  PORTS
+logiandes-services-facturacion-1      logiandes/servicios:t5   "python -m logiandes…"   facturacion      12 seconds ago   Up Less than a second   
+logiandes-services-facturacion-2      logiandes/servicios:t5   "python -m logiandes…"   facturacion      12 seconds ago   Up 1 second             
+logiandes-services-notificaciones-1   logiandes/servicios:t5   "python -m logiandes…"   notificaciones   12 seconds ago   Up 1 second             
+logiandes-services-rastreo-1          logiandes/servicios:t5   "python -m logiandes…"   rastreo          12 seconds ago   Up 1 second             
+logiandes-services-rastreo-2          logiandes/servicios:t5   "python -m logiandes…"   rastreo          12 seconds ago   Up Less than a second   
+== app-1 (app1)
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+sha256:31fdb3cacb63de7e93f821d98e9496a174d948608bc22e6916e07dfc20d0b173
+ Container logiandes-services-despacho-relevo-1  Recreate
+ Container logiandes-services-credito-relevo-1  Recreate
+ Container logiandes-services-pedidos-api-1  Recreate
+ Container logiandes-services-despacho-1  Recreate
+ Container logiandes-services-pedidos-relevo-1  Recreate
+ Container logiandes-services-orquestador-1  Recreate
+ Container logiandes-services-credito-1  Recreate
+ Container logiandes-services-pedidos-api-1  Recreated
+ Container logiandes-services-orquestador-1  Recreated
+ Container logiandes-services-credito-relevo-1  Recreated
+ Container logiandes-services-pedidos-relevo-1  Recreated
+ Container logiandes-services-credito-1  Recreated
+ Container logiandes-services-despacho-1  Recreated
+ Container logiandes-services-despacho-relevo-1  Recreated
+ Container logiandes-services-pedidos-relevo-1  Starting
+ Container logiandes-services-pedidos-api-1  Starting
+ Container logiandes-services-orquestador-1  Starting
+ Container logiandes-services-credito-1  Starting
+ Container logiandes-services-despacho-relevo-1  Starting
+ Container logiandes-services-despacho-1  Starting
+ Container logiandes-services-credito-relevo-1  Starting
+ Container logiandes-services-orquestador-1  Started
+ Container logiandes-services-despacho-1  Started
+ Container logiandes-services-despacho-relevo-1  Started
+ Container logiandes-services-credito-relevo-1  Started
+ Container logiandes-services-pedidos-relevo-1  Started
+ Container logiandes-services-credito-1  Started
+ Container logiandes-services-pedidos-api-1  Started
+NAME                                   IMAGE                    COMMAND                  SERVICE           CREATED          STATUS        PORTS
+logiandes-services-credito-1           logiandes/servicios:t5   "python -m logiandes…"   credito           13 seconds ago   Up 1 second   
+logiandes-services-credito-relevo-1    logiandes/servicios:t5   "python -m logiandes…"   credito-relevo    13 seconds ago   Up 1 second   
+logiandes-services-despacho-1          logiandes/servicios:t5   "python -m logiandes…"   despacho          13 seconds ago   Up 1 second   
+logiandes-services-despacho-relevo-1   logiandes/servicios:t5   "python -m logiandes…"   despacho-relevo   13 seconds ago   Up 1 second   
+logiandes-services-orquestador-1       logiandes/servicios:t5   "python -m logiandes…"   orquestador       13 seconds ago   Up 1 second   
+logiandes-services-pedidos-api-1       logiandes/servicios:t5   "python -m logiandes…"   pedidos-api       13 seconds ago   Up 1 second   127.0.0.1:8000->8000/tcp
+logiandes-services-pedidos-relevo-1    logiandes/servicios:t5   "python -m logiandes…"   pedidos-relevo    13 seconds ago   Up 1 second   

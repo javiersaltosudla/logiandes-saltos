@@ -46,7 +46,7 @@ Hito sugerido en AWS Well-Architected Tool: «T3 - Capa de datos».
 
 Hito sugerido en AWS Well-Architected Tool: «T4 - Almacenamiento de objetos».
 
-## Actualización Tarea 5 (2026-12-14)
+## Actualización Tarea 5 (2026-12-12)
 Integración asíncrona con RabbitMQ y SAGA del pedido (detalle en `services/evidencias/` y en el informe de la Tarea 5).
 
 | Riesgo | Pregunta | Estado tras la Tarea 5 | Evidencia |

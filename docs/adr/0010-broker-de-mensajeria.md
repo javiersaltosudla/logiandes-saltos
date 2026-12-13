@@ -1,7 +1,7 @@
 # ADR-0010: Broker de mensajería: RabbitMQ 4.x con colas de quórum
 
 Estado: Aceptado (reemplaza la elección de Amazon SQS del ADR-0004; se mantienen la DLQ, el outbox y los consumidores idempotentes)
-Fecha: 2026-12-14
+Fecha: 2026-12-12
 
 ## Contexto
 El ADR-0004 eligió Amazon SQS para desacoplar la ingesta y la facturación. La Tarea 5 implementa la integración entre servicios con publicación/suscripción, comandos dirigidos, reintentos con espera, colas de mensajes fallidos por dominio y una SAGA. Los mismos servicios se desplegarán en Kubernetes con malla de servicios (Tarea 6) y se escalarán por longitud de cola con KEDA (Tarea 7).

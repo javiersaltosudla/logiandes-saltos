@@ -1,7 +1,7 @@
 # ADR-0009: Coordinación de la SAGA del pedido mediante orquestación
 
 Estado: Aceptado
-Fecha: 2026-12-14
+Fecha: 2026-12-12
 
 > El enunciado de la Tarea 5 nombra este registro `0006-coordinacion-saga.md`; en este repositorio el número 0006 ya corresponde al modo de replicación (Tarea 3), por lo que se usa el siguiente número libre.
 

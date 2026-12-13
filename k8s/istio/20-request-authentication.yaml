@@ -1,0 +1,27 @@
+# Validacion del JWT de Keycloak en el proxy de pedidos-api (ADR-0012): firma con las claves del
+# JWKS, emisor (iss), audiencia (aud = api-pedidos) y caducidad (exp). Un token alterado, de otro
+# emisor, para otra audiencia o caducado recibe 401 del proxy y nunca llega a la aplicacion.
+# Ademas copia la identidad del llamante a cabeceras que la API registra (control de repudio).
+# istiod descarga el JWKS por la URL interna de Keycloak; el emisor es la URL publica del borde.
+apiVersion: security.istio.io/v1
+kind: RequestAuthentication
+metadata:
+  name: jwt-keycloak
+  namespace: logiandes
+spec:
+  selector:
+    matchLabels:
+      app: pedidos-api
+  jwtRules:
+    - issuer: "https://auth.logiandes.local:8443/realms/logiandes"
+      jwksUri: "http://keycloak.identidad.svc.cluster.local:8080/realms/logiandes/protocol/openid-connect/certs"
+      audiences:
+        - api-pedidos
+      forwardOriginalToken: false
+      outputClaimToHeaders:
+        - header: x-jwt-sub
+          claim: sub
+        - header: x-jwt-cliente
+          claim: azp
+        - header: x-jwt-usuario
+          claim: preferred_username

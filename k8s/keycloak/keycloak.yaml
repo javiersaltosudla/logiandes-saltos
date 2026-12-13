@@ -1,0 +1,161 @@
+# Keycloak 26.8 (proveedor OIDC) en el espacio de nombres identidad, FUERA de la malla (como en la
+# arquitectura de referencia del enunciado). Base persistente: base y rol keycloak en el cluster
+# PostgreSQL de la Tarea 3 (TLS verificado con la CA de laboratorio, a traves del HAProxy).
+#   - hostname: URL publica por el borde (el emisor "iss" de los tokens).
+#   - hostname-admin: la consola de administracion NO se publica en el borde; se usa con
+#     kubectl port-forward en http://localhost:8081 (el borde responde 403 a /admin).
+#   - el realm logiandes se importa al primer arranque desde la ConfigMap keycloak-realm (sin secretos;
+#     las contrasenas y secretos de cliente los fija k8s/scripts/configurar-keycloak.sh).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: keycloak
+  namespace: identidad
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keycloak
+  namespace: identidad
+  labels:
+    app: keycloak
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: keycloak
+  template:
+    metadata:
+      labels:
+        app: keycloak
+    spec:
+      serviceAccountName: keycloak
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: keycloak
+          image: quay.io/keycloak/keycloak:26.8.2
+          args:
+            - start
+            - --import-realm
+            - --hostname=https://auth.logiandes.local:8443
+            - --hostname-admin=http://localhost:8081
+            - --proxy-headers=xforwarded
+            - --http-enabled=true
+            - --health-enabled=true
+          env:
+            - name: KC_DB
+              value: postgres
+            - name: KC_DB_URL
+              value: "jdbc:postgresql://10.0.21.10:5432/keycloak?sslmode=verify-ca&sslrootcert=/certs/ca.crt"
+            - name: KC_DB_USERNAME
+              value: keycloak
+            - name: KC_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak
+                  key: PG_PASS_KEYCLOAK
+            - name: KC_BOOTSTRAP_ADMIN_USERNAME
+              value: admin-temporal
+            - name: KC_BOOTSTRAP_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak
+                  key: KC_ADMIN_PASSWORD
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: gestion
+              containerPort: 9000
+          startupProbe:
+            httpGet:
+              path: /health/started
+              port: 9000
+            periodSeconds: 10
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 9000
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 9000
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 250m
+              memory: 768Mi
+            limits:
+              cpu: 1500m
+              memory: 1280Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: realm
+              mountPath: /opt/keycloak/data/import
+              readOnly: true
+            - name: ca
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: realm
+          configMap:
+            name: keycloak-realm
+        - name: ca
+          secret:
+            secretName: logiandes-ca
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: keycloak
+  namespace: identidad
+  labels:
+    app: keycloak
+spec:
+  selector:
+    app: keycloak
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+---
+# Solo el borde (Nginx) e istiod (descarga del JWKS) pueden abrir conexiones a Keycloak.
+# El nodo (10.0.11.50 y la interfaz cni0 10.42.0.1 de k3s) se permite para las sondas del kubelet.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: keycloak-solo-borde-e-istiod
+  namespace: identidad
+spec:
+  podSelector:
+    matchLabels:
+      app: keycloak
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: borde
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: istio-system
+      ports:
+        - port: 8080
+    - from:
+        - ipBlock:
+            cidr: 10.0.11.50/32
+        - ipBlock:
+            cidr: 10.42.0.1/32
+      ports:
+        - port: 8080
+        - port: 9000

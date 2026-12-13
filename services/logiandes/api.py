@@ -1,19 +1,32 @@
 """API HTTP del servicio de pedidos (productor). Uso:  SERVICIO=pedidos python -m logiandes.api
 
-POST /pedidos {"cliente": "CLI-0001", "destino": "Quito", "total": 120.5}
+POST /pedidos {"cliente": "CLI-0001", "destino": "Quito", "total": 120.5,
+               "direccion": "...", "observaciones": "..."}       (direccion y observaciones: opcionales)
   -> una sola transaccion (funcion crear_pedido): pedido PENDIENTE + SAGA + PedidoCreado + ReservarCupo
      en el outbox. No hay escritura dual: la API nunca publica directamente en RabbitMQ.
-GET  /pedidos/<id>  -> estado del pedido y de su SAGA
+GET  /pedidos/<id>          -> estado del pedido y de su SAGA
+GET  /pedidos/<id>/factura  -> facturas del pedido, consultadas al servicio de facturacion (Tarea 6)
 GET  /healthz
+
+Tarea 6: la API no valida el JWT. Lo valida el proxy de Istio que corre junto a ella
+(RequestAuthentication + AuthorizationPolicy), que ademas copia en cabeceras la identidad del
+llamante (x-jwt-sub, x-jwt-cliente, x-jwt-usuario). La API las registra en cada operacion y las
+guarda en pedidos.creado_por (control de repudio). La llamada a facturacion sale por el proxy con
+mTLS y la identidad de la cuenta de servicio pedidos-api.
 """
 import json
 import re
+import urllib.error
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from psycopg_pool import ConnectionPool
 
 from . import config
 from .bus import log
+
+FACTURACION_URL = config.env("FACTURACION_URL", "http://facturacion.logiandes.svc.cluster.local:8080")
+MAX_TEXTO = 500  # direccion y observaciones: texto libre acotado
 
 pool = ConnectionPool(config.conninfo_pg(), min_size=2, max_size=int(config.env("API_POOL", "12")),
                       kwargs={"autocommit": True}, open=True,
@@ -32,9 +45,17 @@ class Manejador(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(cuerpo)
 
+    def identidad(self):
+        """Identidad del llamante que el proxy de Istio extrajo del JWT ya validado."""
+        return {"sub": self.headers.get("x-jwt-sub", "-"), "cliente": self.headers.get("x-jwt-cliente", "-"),
+                "usuario": self.headers.get("x-jwt-usuario", "-")}
+
     def do_GET(self):
         if self.path == "/healthz":
             return self.responder(200, {"estado": "ok"})
+        m = re.fullmatch(r"/pedidos/(\d+)/factura", self.path)
+        if m:
+            return self.factura(int(m.group(1)))
         m = re.fullmatch(r"/pedidos/(\d+)", self.path)
         if not m:
             return self.responder(404, {"error": "no encontrado"})
@@ -49,22 +70,40 @@ class Manejador(BaseHTTPRequestHandler):
         claves = ["pedido_id", "cliente", "destino", "total", "estado", "motivo", "saga", "vehiculo"]
         return self.responder(200, {**dict(zip(claves, fila)), "transiciones": [p[0] for p in pasos]})
 
+    def factura(self, pedido):
+        """Llamada sincrona pedidos -> facturacion: la unica que la malla permite hacia facturacion."""
+        try:
+            with urllib.request.urlopen(f"{FACTURACION_URL}/facturas/{pedido}", timeout=3) as r:
+                return self.responder(200, json.loads(r.read()))
+        except urllib.error.HTTPError as e:
+            return self.responder(e.code, {"error": f"facturacion respondio {e.code}"})
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            log.warning("facturacion no disponible: %s", e)
+            return self.responder(503, {"error": "facturacion no disponible"})
+
     def do_POST(self):
         if self.path != "/pedidos":
             return self.responder(404, {"error": "no encontrado"})
         try:
             datos = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
             cliente, destino, total = str(datos["cliente"]), str(datos["destino"]), float(datos["total"])
+            direccion = str(datos.get("direccion", ""))[:MAX_TEXTO]
+            observaciones = str(datos.get("observaciones", ""))[:MAX_TEXTO]
             if total <= 0:
                 raise ValueError("total debe ser positivo")
         except (KeyError, ValueError, TypeError) as e:
             return self.responder(400, {"error": f"solicitud invalida: {e}"})
+        quien = self.identidad()
         try:
-            with pool.connection() as c:
+            with pool.connection() as c, c.transaction():
                 pedido = c.execute("SELECT crear_pedido(%s, %s, %s::numeric)", (cliente, destino, total)).fetchone()[0]
+                c.execute("UPDATE pedidos SET direccion = %s, observaciones = %s, creado_por = %s WHERE id = %s",
+                          (direccion, observaciones, f"{quien['usuario']}|{quien['cliente']}|{quien['sub']}", pedido))
         except Exception as e:  # noqa: BLE001 - base no disponible: el cliente puede reintentar
             log.warning("no se pudo registrar el pedido: %s", str(e).splitlines()[0])
             return self.responder(503, {"error": "base de datos no disponible"})
+        log.info("pedido %s creado por usuario=%s cliente_oidc=%s sub=%s", pedido, quien["usuario"],
+                 quien["cliente"], quien["sub"])
         return self.responder(201, {"pedido_id": pedido, "estado": "PENDIENTE"})
 
     def log_message(self, formato, *args):

@@ -1,0 +1,18 @@
+# Parametros comunes de los servicios (los mismos de docker-compose.yml de la Tarea 5).
+# PostgreSQL: HAProxy de la Tarea 3 (5432 = primario). RabbitMQ: los tres nodos de la Tarea 5 (AMQPS).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: logiandes-comun
+  namespace: logiandes
+data:
+  MQ_HOSTS: "10.0.21.40,10.0.22.40,10.0.21.41"
+  MQ_PORT: "5671"
+  MQ_VHOST: "logiandes"
+  MQ_CA: "/certs/ca.crt"
+  PG_HOST: "10.0.21.10"
+  PG_PORT: "5432"
+  PG_SSLMODE: "verify-ca"
+  PG_SSLROOTCERT: "/certs/ca.crt"
+  FACTURACION_URL: "http://facturacion.logiandes.svc.cluster.local:8080"
+  PYTHONUNBUFFERED: "1"

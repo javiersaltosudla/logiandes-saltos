@@ -1,0 +1,40 @@
+# Despliegue completo de la Tarea 6:  kubectl apply -k k8s/
+# Antes: Istio instalado (k8s/scripts/instalar-istio.sh), imagen importada en el nodo
+# (k8s/scripts/construir-imagen.sh) y secretos creados (k8s/scripts/crear-secretos.sh).
+# Los secretos NO estan aqui: se crean desde ~/.logiandes-servicios.env, fuera de Git.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - base/00-namespaces.yaml
+  - base/01-cuentas-servicio.yaml
+  - base/10-configmap.yaml
+  - base/11-servicios.yaml
+  - base/12-services.yaml
+  - keycloak/keycloak.yaml
+  - borde/gateway.yaml
+  - istio/10-peer-authentication.yaml
+  - istio/20-request-authentication.yaml
+  - istio/30-authorization-policies.yaml
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+  - name: keycloak-realm
+    namespace: identidad
+    files:
+      - keycloak/realm-logiandes.json
+  - name: borde-nginx
+    namespace: borde
+    files:
+      - borde/default.conf.template
+  - name: borde-exclusiones
+    namespace: borde
+    files:
+      - borde/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
+      - borde/RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf
+  - name: borde-modo
+    namespace: borde
+    envs:
+      - borde/modo-waf.env

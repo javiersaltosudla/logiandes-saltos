@@ -1,0 +1,795 @@
+# Servicios de LogiAndes (Tarea 5) en Kubernetes. Misma imagen, un comando por servicio.
+# La imagen se construye en WSL y se importa en el nodo (k8s/scripts/construir-imagen.sh): no hay registro.
+# Cada despliegue lee solo SUS contrasenas del secreto logiandes-servicios (minimo privilegio).
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pedidos-api
+  namespace: logiandes
+  labels:
+    app: pedidos-api
+    servicio: pedidos
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pedidos-api
+  template:
+    metadata:
+      labels:
+        app: pedidos-api
+        servicio: pedidos
+        version: t6
+    spec:
+      serviceAccountName: pedidos-api
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: servicio
+          image: docker.io/logiandes/servicios:t6
+          imagePullPolicy: Never
+          command: ["python", "-m", "logiandes.api"]
+          envFrom:
+            - configMapRef:
+                name: logiandes-comun
+          env:
+            - name: SERVICIO
+              value: "pedidos"
+            - name: PG_DB
+              value: "svc_pedidos"
+            - name: PG_USER
+              value: "svc_pedidos"
+            - name: MQ_USER
+              value: "svc-pedidos"
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: PG_PASS_PEDIDOS
+            - name: MQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: MQ_PASS_PEDIDOS
+          ports:
+            - name: http
+              containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 30m
+              memory: 80Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: ca
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: ca
+          secret:
+            secretName: logiandes-ca
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pedidos-relevo
+  namespace: logiandes
+  labels:
+    app: pedidos-relevo
+    servicio: pedidos
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pedidos-relevo
+  template:
+    metadata:
+      labels:
+        app: pedidos-relevo
+        servicio: pedidos
+        version: t6
+    spec:
+      serviceAccountName: pedidos-relevo
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: servicio
+          image: docker.io/logiandes/servicios:t6
+          imagePullPolicy: Never
+          command: ["python", "-m", "logiandes.relevo"]
+          envFrom:
+            - configMapRef:
+                name: logiandes-comun
+          env:
+            - name: SERVICIO
+              value: "pedidos"
+            - name: PG_DB
+              value: "svc_pedidos"
+            - name: PG_USER
+              value: "svc_pedidos"
+            - name: MQ_USER
+              value: "svc-pedidos"
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: PG_PASS_PEDIDOS
+            - name: MQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: MQ_PASS_PEDIDOS
+          resources:
+            requests:
+              cpu: 30m
+              memory: 80Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: ca
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: ca
+          secret:
+            secretName: logiandes-ca
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orquestador
+  namespace: logiandes
+  labels:
+    app: orquestador
+    servicio: pedidos
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orquestador
+  template:
+    metadata:
+      labels:
+        app: orquestador
+        servicio: pedidos
+        version: t6
+    spec:
+      serviceAccountName: orquestador
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: servicio
+          image: docker.io/logiandes/servicios:t6
+          imagePullPolicy: Never
+          command: ["python", "-m", "logiandes.consumidor"]
+          envFrom:
+            - configMapRef:
+                name: logiandes-comun
+          env:
+            - name: SERVICIO
+              value: "pedidos"
+            - name: PG_DB
+              value: "svc_pedidos"
+            - name: PG_USER
+              value: "svc_pedidos"
+            - name: MQ_USER
+              value: "svc-pedidos"
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: PG_PASS_PEDIDOS
+            - name: MQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: MQ_PASS_PEDIDOS
+          resources:
+            requests:
+              cpu: 30m
+              memory: 80Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: ca
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: ca
+          secret:
+            secretName: logiandes-ca
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: credito
+  namespace: logiandes
+  labels:
+    app: credito
+    servicio: credito
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: credito
+  template:
+    metadata:
+      labels:
+        app: credito
+        servicio: credito
+        version: t6
+    spec:
+      serviceAccountName: credito
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: servicio
+          image: docker.io/logiandes/servicios:t6
+          imagePullPolicy: Never
+          command: ["python", "-m", "logiandes.consumidor"]
+          envFrom:
+            - configMapRef:
+                name: logiandes-comun
+          env:
+            - name: SERVICIO
+              value: "credito"
+            - name: PG_DB
+              value: "svc_credito"
+            - name: PG_USER
+              value: "svc_credito"
+            - name: MQ_USER
+              value: "svc-credito"
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: PG_PASS_CREDITO
+            - name: MQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: MQ_PASS_CREDITO
+          resources:
+            requests:
+              cpu: 30m
+              memory: 80Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: ca
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: ca
+          secret:
+            secretName: logiandes-ca
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: credito-relevo
+  namespace: logiandes
+  labels:
+    app: credito-relevo
+    servicio: credito
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: credito-relevo
+  template:
+    metadata:
+      labels:
+        app: credito-relevo
+        servicio: credito
+        version: t6
+    spec:
+      serviceAccountName: credito-relevo
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: servicio
+          image: docker.io/logiandes/servicios:t6
+          imagePullPolicy: Never
+          command: ["python", "-m", "logiandes.relevo"]
+          envFrom:
+            - configMapRef:
+                name: logiandes-comun
+          env:
+            - name: SERVICIO
+              value: "credito"
+            - name: PG_DB
+              value: "svc_credito"
+            - name: PG_USER
+              value: "svc_credito"
+            - name: MQ_USER
+              value: "svc-credito"
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: PG_PASS_CREDITO
+            - name: MQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: MQ_PASS_CREDITO
+          resources:
+            requests:
+              cpu: 30m
+              memory: 80Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: ca
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: ca
+          secret:
+            secretName: logiandes-ca
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: despacho
+  namespace: logiandes
+  labels:
+    app: despacho
+    servicio: despacho
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: despacho
+  template:
+    metadata:
+      labels:
+        app: despacho
+        servicio: despacho
+        version: t6
+    spec:
+      serviceAccountName: despacho
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: servicio
+          image: docker.io/logiandes/servicios:t6
+          imagePullPolicy: Never
+          command: ["python", "-m", "logiandes.consumidor"]
+          envFrom:
+            - configMapRef:
+                name: logiandes-comun
+          env:
+            - name: SERVICIO
+              value: "despacho"
+            - name: PG_DB
+              value: "svc_despacho"
+            - name: PG_USER
+              value: "svc_despacho"
+            - name: MQ_USER
+              value: "svc-despacho"
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: PG_PASS_DESPACHO
+            - name: MQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: MQ_PASS_DESPACHO
+          resources:
+            requests:
+              cpu: 30m
+              memory: 80Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: ca
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: ca
+          secret:
+            secretName: logiandes-ca
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: despacho-relevo
+  namespace: logiandes
+  labels:
+    app: despacho-relevo
+    servicio: despacho
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: despacho-relevo
+  template:
+    metadata:
+      labels:
+        app: despacho-relevo
+        servicio: despacho
+        version: t6
+    spec:
+      serviceAccountName: despacho-relevo
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: servicio
+          image: docker.io/logiandes/servicios:t6
+          imagePullPolicy: Never
+          command: ["python", "-m", "logiandes.relevo"]
+          envFrom:
+            - configMapRef:
+                name: logiandes-comun
+          env:
+            - name: SERVICIO
+              value: "despacho"
+            - name: PG_DB
+              value: "svc_despacho"
+            - name: PG_USER
+              value: "svc_despacho"
+            - name: MQ_USER
+              value: "svc-despacho"
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: PG_PASS_DESPACHO
+            - name: MQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: MQ_PASS_DESPACHO
+          resources:
+            requests:
+              cpu: 30m
+              memory: 80Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: ca
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: ca
+          secret:
+            secretName: logiandes-ca
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rastreo
+  namespace: logiandes
+  labels:
+    app: rastreo
+    servicio: rastreo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: rastreo
+  template:
+    metadata:
+      labels:
+        app: rastreo
+        servicio: rastreo
+        version: t6
+    spec:
+      serviceAccountName: rastreo
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: servicio
+          image: docker.io/logiandes/servicios:t6
+          imagePullPolicy: Never
+          command: ["python", "-m", "logiandes.consumidor"]
+          envFrom:
+            - configMapRef:
+                name: logiandes-comun
+          env:
+            - name: SERVICIO
+              value: "rastreo"
+            - name: PG_DB
+              value: "svc_rastreo"
+            - name: PG_USER
+              value: "svc_rastreo"
+            - name: MQ_USER
+              value: "svc-rastreo"
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: PG_PASS_RASTREO
+            - name: MQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: MQ_PASS_RASTREO
+          resources:
+            requests:
+              cpu: 30m
+              memory: 80Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: ca
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: ca
+          secret:
+            secretName: logiandes-ca
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: facturacion
+  namespace: logiandes
+  labels:
+    app: facturacion
+    servicio: facturacion
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: facturacion
+  template:
+    metadata:
+      labels:
+        app: facturacion
+        servicio: facturacion
+        version: t6
+    spec:
+      serviceAccountName: facturacion
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: servicio
+          image: docker.io/logiandes/servicios:t6
+          imagePullPolicy: Never
+          command: ["python", "-m", "logiandes.consumidor"]
+          envFrom:
+            - configMapRef:
+                name: logiandes-comun
+          env:
+            - name: SERVICIO
+              value: "facturacion"
+            - name: PG_DB
+              value: "svc_facturacion"
+            - name: PG_USER
+              value: "svc_facturacion"
+            - name: MQ_USER
+              value: "svc-facturacion"
+            - name: FALLA_TRANSITORIA_PCT
+              value: "2"
+            - name: PUERTO_CONSULTA
+              value: "8080"
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: PG_PASS_FACTURACION
+            - name: MQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: MQ_PASS_FACTURACION
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 30m
+              memory: 80Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: ca
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: ca
+          secret:
+            secretName: logiandes-ca
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notificaciones
+  namespace: logiandes
+  labels:
+    app: notificaciones
+    servicio: notificaciones
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notificaciones
+  template:
+    metadata:
+      labels:
+        app: notificaciones
+        servicio: notificaciones
+        version: t6
+    spec:
+      serviceAccountName: notificaciones
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: servicio
+          image: docker.io/logiandes/servicios:t6
+          imagePullPolicy: Never
+          command: ["python", "-m", "logiandes.consumidor"]
+          envFrom:
+            - configMapRef:
+                name: logiandes-comun
+          env:
+            - name: SERVICIO
+              value: "notificaciones"
+            - name: PG_DB
+              value: "svc_notificaciones"
+            - name: PG_USER
+              value: "svc_notificaciones"
+            - name: MQ_USER
+              value: "svc-notificaciones"
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: PG_PASS_NOTIFICACIONES
+            - name: MQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: logiandes-servicios
+                  key: MQ_PASS_NOTIFICACIONES
+          resources:
+            requests:
+              cpu: 30m
+              memory: 80Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: ca
+              mountPath: /certs
+              readOnly: true
+      volumes:
+        - name: ca
+          secret:
+            secretName: logiandes-ca

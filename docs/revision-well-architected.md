@@ -46,7 +46,7 @@ Hito sugerido en AWS Well-Architected Tool: «T3 - Capa de datos».
 
 Hito sugerido en AWS Well-Architected Tool: «T4 - Almacenamiento de objetos».
 
-## Actualización Tarea 5 (2026-12-12)
+## Actualización Tarea 5 (2026-12-14)
 Integración asíncrona con RabbitMQ y SAGA del pedido (detalle en `services/evidencias/` y en el informe de la Tarea 5).
 
 | Riesgo | Pregunta | Estado tras la Tarea 5 | Evidencia |
@@ -59,3 +59,15 @@ Integración asíncrona con RabbitMQ y SAGA del pedido (detalle en `services/evi
 | R-04 Cómputo y red sin redundancia | REL 10 | Reforzado para la mensajería: tres nodos con colas de quórum; la caída de un nodo bajo carga no perdió mensajes (mq2 detenido 47 s bajo carga: 14 998 pedidos aceptados, 0 mensajes perdidos y 0 facturas duplicadas). Limitación: dos de los tres nodos comparten zona | Paso 5 del informe |
 
 Hito sugerido en AWS Well-Architected Tool: «T5 - Integración asíncrona».
+
+## Actualización Tarea 6 (2026-12-19)
+Borde seguro y comunicación Zero Trust: k3s con Istio (mTLS estricto y autorización por identidad), Keycloak (OIDC) y Nginx con ModSecurity y OWASP CRS (detalle en `k8s/evidencias/`, en `docs/seguridad/modelo-amenazas.md` y en el informe de la Tarea 6). Pilar de seguridad.
+
+| Riesgo | Pregunta | Estado tras la Tarea 6 | Evidencia |
+|---|---|---|---|
+| R-11 Red y cómputo sin protección | SEC 5 y 6 | Mitigado en dev: un único borde con WAF en bloqueo (CRS 4.25, PL1) y limitación de tasa por IP; nodo k3s privado (API y borde solo desde el bastión); NetworkPolicy en Keycloak; pods sin root, sin escalada de privilegios y sin token de la API de Kubernetes. Pendiente: escaneo de imágenes (Trivy) | ADR-0013, pruebas P1 a P3 y P9 |
+| R-09 Credenciales compartidas, sin MFA ni identidades nominales | SEC 2 y 3 | Reforzado: identidades nominales en Keycloak (usuarios y clientes por integración), roles cliente-corporativo, despachador y auditor, tokens de 2 a 5 minutos, identidad SPIFFE por servicio. Pendiente: MFA para usuarios | `k8s/evidencias/03-keycloak-realm.txt`, pruebas P4 y P5 |
+| R-10 Cifrado en tránsito | SEC 9 | Reforzado: mTLS estricto entre todos los pods de LogiAndes con certificados de corta vida; TLS 1.2/1.3 en el borde. El tráfico a PostgreSQL y RabbitMQ conserva su TLS propio | `k8s/evidencias/02-malla.txt`, prueba P6 |
+| R-19 Sin detección de eventos de seguridad | SEC 4 y 10 | Parcial: registro de auditoría de ModSecurity con el ID de regla, registro de acceso de los proxies con la decisión de autorización y autor de cada pedido. Pendiente: retención central y alertas (tablero del Proyecto Final) | `k8s/evidencias/04-*.txt` |
+
+Hito sugerido en AWS Well-Architected Tool: «T6 - Borde seguro y Zero Trust».

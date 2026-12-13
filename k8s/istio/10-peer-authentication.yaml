@@ -1,0 +1,19 @@
+# mTLS en modo ESTRICTO: los proxies solo aceptan conexiones con certificado emitido por la CA de
+# la malla (istiod). El texto plano se rechaza. Se aplica en los dos espacios de nombres con sidecar.
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: logiandes
+spec:
+  mtls:
+    mode: STRICT
+---
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: borde
+spec:
+  mtls:
+    mode: STRICT

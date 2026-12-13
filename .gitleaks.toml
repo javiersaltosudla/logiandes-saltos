@@ -1,4 +1,3 @@
-
 # gitleaks: reglas por defecto mas excepciones justificadas.
 [extend]
 useDefault = true

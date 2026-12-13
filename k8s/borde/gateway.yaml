@@ -1,0 +1,147 @@
+# Gateway del borde: Nginx + ModSecurity + OWASP CRS 4.25 LTS en el espacio de nombres borde.
+#   - El puerto 8443 (TLS publico) se EXCLUYE del sidecar: el cliente habla TLS con Nginx y Nginx
+#     ve la IP real del cliente (necesaria para la limitacion de tasa por IP).
+#   - El trafico de salida (hacia pedidos-api y Keycloak) si pasa por el sidecar: llega a la malla
+#     con mTLS y la identidad spiffe://cluster.local/ns/borde/sa/gateway.
+#   - El modo del WAF (DetectionOnly u On) vive en k8s/borde/modo-waf.env, versionado en Git; la
+#     ConfigMap borde-modo se genera desde ese archivo (k8s/scripts/modo-waf.sh lo cambia y
+#     reinicia el gateway). El nivel de paranoia de bloqueo es 1 (ADR-0013).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: gateway
+  namespace: borde
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: borde
+  labels:
+    app: gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+      annotations:
+        traffic.sidecar.istio.io/excludeInboundPorts: "8443"
+    spec:
+      serviceAccountName: gateway
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: nginx
+          image: owasp/modsecurity-crs:4.25.2-nginx-202612090212-lts
+          envFrom:
+            - configMapRef:
+                name: borde-modo
+          env:
+            - name: PORT
+              value: "8080"
+            - name: SSL_PORT
+              value: "8443"
+            - name: BACKEND
+              value: "http://pedidos-api.logiandes.svc.cluster.local:8000"
+            - name: BLOCKING_PARANOIA
+              value: "1"
+            - name: DETECTION_PARANOIA
+              value: "2"
+            - name: ANOMALY_INBOUND
+              value: "5"
+            - name: ANOMALY_OUTBOUND
+              value: "4"
+            - name: MODSEC_AUDIT_ENGINE
+              value: "RelevantOnly"
+            - name: MODSEC_AUDIT_LOG
+              value: "/dev/stdout"
+            - name: MODSEC_AUDIT_LOG_FORMAT
+              value: "JSON"
+            - name: MODSEC_AUDIT_LOG_PARTS
+              value: "ABHZ"
+          ports:
+            - name: https
+              containerPort: 8443
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 384Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: plantilla
+              mountPath: /etc/nginx/templates/conf.d/default.conf.template
+              subPath: default.conf.template
+              readOnly: true
+            - name: exclusiones
+              mountPath: /etc/modsecurity.d/owasp-crs/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
+              subPath: REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
+              readOnly: true
+            - name: exclusiones
+              mountPath: /etc/modsecurity.d/owasp-crs/rules/RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf
+              subPath: RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf
+              readOnly: true
+            - name: tls
+              mountPath: /etc/nginx/conf/server.crt
+              subPath: tls.crt
+              readOnly: true
+            - name: tls
+              mountPath: /etc/nginx/conf/server.key
+              subPath: tls.key
+              readOnly: true
+      volumes:
+        - name: plantilla
+          configMap:
+            name: borde-nginx
+        - name: exclusiones
+          configMap:
+            name: borde-exclusiones
+        - name: tls
+          secret:
+            secretName: borde-tls
+            defaultMode: 0444
+---
+# Publicacion del borde: NodePort 30443 en el nodo. externalTrafficPolicy Local conserva la IP de
+# origen (la del bastion cuando se usa el tunel SSH). El security group solo deja llegar al bastion.
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  namespace: borde
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local
+  selector:
+    app: gateway
+  ports:
+    - name: https
+      port: 8443
+      targetPort: 8443
+      nodePort: 30443

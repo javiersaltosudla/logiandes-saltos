@@ -1,0 +1,36 @@
+# Instalacion de Istio (Tarea 6):  istioctl install -y -f k8s/istio/instalacion.yaml
+# Perfil minimal: solo istiod (plano de control y autoridad de certificacion de la malla). No hay
+# ingress gateway de Istio: el borde es Nginx con ModSecurity (ADR-0011).
+# Recursos reducidos para un nodo de 2 vCPU y 8 GiB; registro de acceso de los proxies en stdout
+# (evidencia de cada solicitud permitida o denegada).
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+metadata:
+  name: logiandes
+  namespace: istio-system
+spec:
+  profile: minimal
+  meshConfig:
+    accessLogFile: /dev/stdout
+    accessLogEncoding: TEXT
+    outboundTrafficPolicy:
+      mode: ALLOW_ANY   # los pods llegan a PostgreSQL y RabbitMQ fuera del cluster (riesgo residual, ADR-0011)
+  components:
+    pilot:
+      k8s:
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+  values:
+    pilot:
+      autoscaleEnabled: false
+    global:
+      proxy:
+        resources:
+          requests:
+            cpu: 10m
+            memory: 40Mi
+          limits:
+            cpu: 500m
+            memory: 192Mi

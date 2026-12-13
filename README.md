@@ -91,3 +91,12 @@ messaging/scripts/desplegar-nodos.sh && messaging/scripts/configurar-cluster.sh
 services/scripts/preparar-bases.sh && services/scripts/desplegar-servicios.sh
 services/scripts/prueba-fallas.sh && services/scripts/verificar.sh services/evidencias/verificacion.txt
 ```
+
+## Tarea 6: borde seguro y comunicación Zero Trust
+
+- `infra/modules/kubernetes/`: nodo k3s (m7i-flex.large) en la subred de aplicación; API y borde solo desde el bastión.
+- `k8s/`: Istio 1.32 (mTLS STRICT, autorización por identidad, validación JWT), Keycloak 26.8 (realm `logiandes`) y borde Nginx + ModSecurity + OWASP CRS 4.25 LTS. Ver `k8s/README.md`.
+- `services/`: consulta interna de facturas (única llamada síncrona permitida: pedidos-api → facturación) y registro del autor de cada pedido.
+- `docs/adr/0011` a `0013`: malla de servicios, ubicación de la validación del JWT y nivel de paranoia del CRS.
+- `docs/seguridad/modelo-amenazas.md`: modelo STRIDE inicial y actualizado.
+- `docs/diagramas/seguridad-tarea6.png`: arquitectura de seguridad (borde, identidad y malla).

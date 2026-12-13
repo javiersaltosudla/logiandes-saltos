@@ -123,3 +123,24 @@ variable "mq_instance_type" {
   type        = string
   default     = "t3.small"
 }
+
+# ---------------------------------------------------------------------------
+# Tarea 6: Kubernetes (k3s), Istio, Keycloak y borde con WAF
+# ---------------------------------------------------------------------------
+variable "enable_kubernetes" {
+  description = "Crea el nodo k3s de la Tarea 6."
+  type        = bool
+  default     = false
+}
+
+variable "k8s_instance_type" {
+  description = "Tipo de instancia del nodo k3s (elegible en la capa gratuita de la cuenta)."
+  type        = string
+  default     = "m7i-flex.large"
+}
+
+variable "k3s_version" {
+  description = "Version fija de k3s (canal estable; compatible con Istio 1.32)."
+  type        = string
+  default     = "v1.34.13+k3s1"
+}

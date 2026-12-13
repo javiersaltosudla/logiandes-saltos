@@ -1,0 +1,122 @@
+# Borde de LogiAndes (Tarea 6): Nginx + ModSecurity v3 + OWASP CRS 4 (imagen oficial
+# owasp/modsecurity-crs, variante nginx). Reemplaza la plantilla conf.d/default.conf de la imagen;
+# ModSecurity ya queda activo para todo el servidor por conf.d/modsecurity.conf de la imagen
+# (motor y paranoia segun MODSEC_RULE_ENGINE, BLOCKING_PARANOIA y DETECTION_PARANOIA).
+#
+# Orden de los controles en cada solicitud a /api/ (fases de Nginx):
+#   1. TLS 1.2/1.3 con el certificado del borde (CA de laboratorio).
+#   2. preaccess: limitacion de tasa por IP (10 solicitudes/s, rafaga de 20) -> 429, y
+#      ModSecurity + CRS sobre cabeceras, argumentos y cuerpo -> 403 en modo de bloqueo.
+#   3. access: auth_request comprueba que llegue un "Authorization: Bearer ..." -> 401 si falta.
+#   4. proxy hacia pedidos-api por el sidecar de Istio (mTLS con la identidad borde/gateway), donde
+#      el proxy de pedidos-api valida firma, emisor, audiencia, caducidad y rol del JWT (ADR-0012).
+
+limit_req_zone $binary_remote_addr zone=por_ip:10m rate=10r/s;
+limit_req_status 429;
+limit_req_log_level warn;
+
+map $http_authorization $token_bearer {
+    default 0;
+    "~*^Bearer\s+[A-Za-z0-9._~+/=-]+$" 1;
+}
+
+log_format borde '$remote_addr [$time_iso8601] "$request" $status $body_bytes_sent '
+                 'rt=$request_time host=$host id=$request_id limite=$limit_req_status prueba=$http_x_prueba';
+
+# Sondas del kubelet (Istio las redirige por su agente) y nada mas en texto plano.
+server {
+    listen 8080 default_server;
+    access_log off;
+    location = /healthz { return 200 "ok\n"; }
+    location / { return 404; }
+}
+
+# Nombre desconocido: se cierra la conexion sin responder.
+server {
+    listen 8443 ssl default_server;
+    server_name _;
+    ssl_certificate     /etc/nginx/conf/server.crt;
+    ssl_certificate_key /etc/nginx/conf/server.key;
+    return 444;
+}
+
+# API publica de pedidos.
+server {
+    listen 8443 ssl;
+    http2 on;
+    server_name api.logiandes.local;
+    access_log /dev/stdout borde;
+    server_tokens off;
+
+    ssl_certificate     /etc/nginx/conf/server.crt;
+    ssl_certificate_key /etc/nginx/conf/server.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_session_cache   shared:SSL:10m;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    client_max_body_size 64k;
+
+    location /api/ {
+        limit_req zone=por_ip burst=20 nodelay;
+        auth_request /_token_presente;
+        error_page 401 = @falta_token;
+
+        proxy_pass http://pedidos-api.logiandes.svc.cluster.local:8000/;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header X-Request-Id      $request_id;
+        proxy_set_header X-Forwarded-For   $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        # La identidad del llamante solo la puede poner el proxy de Istio despues de validar el JWT.
+        proxy_set_header x-jwt-sub     "";
+        proxy_set_header x-jwt-cliente "";
+        proxy_set_header x-jwt-usuario "";
+        proxy_connect_timeout 3s;
+        proxy_read_timeout    15s;
+    }
+
+    location = /_token_presente {
+        internal;
+        if ($token_bearer = 0) { return 401; }
+        return 204;
+    }
+
+    location @falta_token {
+        default_type application/json;
+        add_header WWW-Authenticate 'Bearer realm="logiandes"' always;
+        return 401 '{"error":"falta el token Bearer"}\n';
+    }
+
+    location / { return 404; }
+}
+
+# Keycloak (OIDC). La consola de administracion no se publica en el borde.
+server {
+    listen 8443 ssl;
+    http2 on;
+    server_name auth.logiandes.local;
+    access_log /dev/stdout borde;
+    server_tokens off;
+
+    ssl_certificate     /etc/nginx/conf/server.crt;
+    ssl_certificate_key /etc/nginx/conf/server.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    client_max_body_size 64k;
+
+    # Consola de administracion y realm master solo por kubectl port-forward (ADR-0012, STRIDE I2).
+    location /admin { return 403; }
+    location /realms/master { return 403; }
+
+    location / {
+        limit_req zone=por_ip burst=40 nodelay;
+        proxy_pass http://keycloak.identidad.svc.cluster.local:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header X-Forwarded-For   $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Host  $host;
+        proxy_set_header X-Forwarded-Port  8443;
+        proxy_buffer_size 16k;
+        proxy_buffers 8 16k;
+    }
+}

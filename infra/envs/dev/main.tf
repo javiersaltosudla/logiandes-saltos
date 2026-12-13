@@ -152,3 +152,28 @@ module "messaging" {
 
   depends_on = [module.network]
 }
+
+# ---------------------------------------------------------------------------
+# Tarea 6: borde seguro y Zero Trust. Un nodo k3s en la subred de aplicacion de la zona A
+# (m7i-flex.large, 8 GiB) con Istio (mTLS estricto), Keycloak (OIDC) y el borde Nginx con
+# ModSecurity y OWASP CRS. Los servicios de la Tarea 5 pasan de Docker Compose a pods; siguen
+# usando el PostgreSQL de la Tarea 3 y el RabbitMQ de la Tarea 5. El borde se usa por tunel SSH.
+# ---------------------------------------------------------------------------
+module "kubernetes" {
+  source = "../../modules/kubernetes"
+  count  = var.enable_kubernetes ? 1 : 0
+
+  name                = local.name
+  vpc_id              = module.network.vpc_id
+  az                  = var.azs[0]
+  subnet_id           = module.network.app_subnet_ids[var.azs[0]]
+  private_ip          = "10.0.11.50"
+  instance_type       = var.k8s_instance_type
+  k3s_version         = var.k3s_version
+  ssh_public_key      = trimspace(file(pathexpand(var.ssh_public_key_path)))
+  app_sg_id           = module.network.app_sg_id
+  bastion_sg_id       = module.network.bastion_sg_id
+  cloud_init_template = "${path.module}/cloud-init-kubernetes.yaml"
+
+  depends_on = [module.network]
+}

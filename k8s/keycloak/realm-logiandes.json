@@ -1,0 +1,177 @@
+{
+  "realm": "logiandes",
+  "displayName": "LogiAndes",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": false,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "roles": {
+    "realm": [
+      {
+        "name": "cliente-corporativo",
+        "description": "Cliente que crea y consulta sus pedidos"
+      },
+      {
+        "name": "despachador",
+        "description": "Operador que consulta y gestiona pedidos"
+      },
+      {
+        "name": "auditor",
+        "description": "Solo lectura"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "portal-clientes",
+      "name": "Portal de clientes (SPA)",
+      "description": "Cliente publico: codigo de autorizacion con PKCE S256",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8765/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:8765"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8765/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "audiencia-api-pedidos",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "api-pedidos",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "integracion-farmasur",
+      "name": "Integracion del cliente corporativo FarmaSur",
+      "description": "Cliente confidencial: credenciales de cliente (sin usuario)",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "protocol": "openid-connect",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "attributes": {
+        "access.token.lifespan": "120"
+      },
+      "protocolMappers": [
+        {
+          "name": "audiencia-api-pedidos",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "api-pedidos",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "integracion-auditoria",
+      "name": "Integracion de auditoria (solo lectura)",
+      "description": "Cliente confidencial: credenciales de cliente con rol auditor",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "protocol": "openid-connect",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "attributes": {
+        "access.token.lifespan": "300"
+      },
+      "protocolMappers": [
+        {
+          "name": "audiencia-api-pedidos",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "api-pedidos",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-integracion-farmasur",
+      "enabled": true,
+      "serviceAccountClientId": "integracion-farmasur",
+      "realmRoles": [
+        "cliente-corporativo"
+      ]
+    },
+    {
+      "username": "service-account-integracion-auditoria",
+      "enabled": true,
+      "serviceAccountClientId": "integracion-auditoria",
+      "realmRoles": [
+        "auditor"
+      ]
+    },
+    {
+      "username": "cliente1",
+      "enabled": true,
+      "firstName": "Cliente",
+      "lastName": "Corporativo",
+      "email": "cliente1@logiandes.local",
+      "emailVerified": true,
+      "realmRoles": [
+        "cliente-corporativo"
+      ]
+    },
+    {
+      "username": "despachador1",
+      "enabled": true,
+      "firstName": "Despachador",
+      "lastName": "Turno",
+      "email": "despachador1@logiandes.local",
+      "emailVerified": true,
+      "realmRoles": [
+        "despachador"
+      ]
+    },
+    {
+      "username": "auditor1",
+      "enabled": true,
+      "firstName": "Auditor",
+      "lastName": "Interno",
+      "email": "auditor1@logiandes.local",
+      "emailVerified": true,
+      "realmRoles": [
+        "auditor"
+      ]
+    }
+  ]
+}

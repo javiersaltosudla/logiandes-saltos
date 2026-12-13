@@ -1,4 +1,4 @@
-workspace "LogiAndes" "Plataforma logística LogiAndes - arquitectura objetivo (Tarea 1, actualizada en la Tarea 5)" {
+workspace "LogiAndes" "Plataforma logística LogiAndes - arquitectura objetivo (Tarea 1, actualizada en las Tareas 5 y 6)" {
 
     !identifiers hierarchical
 
@@ -16,15 +16,16 @@ workspace "LogiAndes" "Plataforma logística LogiAndes - arquitectura objetivo (
         logiandes = softwareSystem "Plataforma logística LogiAndes" "Pedidos, seguimiento, rastreo de flota y facturación." {
             webapp = container "Aplicación web" "Portal de clientes y consola de despacho (SPA)." "React; Amazon S3 + CloudFront" "Web,Redundante"
             appmovil = container "App de conductores" "Registra entregas y posiciones; guarda eventos en cola local si no hay conexión." "Flutter (Android)" "Mobile"
-            alb = container "Balanceador de aplicaciones" "Termina TLS, filtra con WAF, enruta y retira réplicas no saludables." "AWS ALB + AWS WAF (2 AZ)" "Infra,Redundante"
-            apiPedidos = container "Servicio de pedidos y orquestador de la SAGA" "API REST de pedidos y seguimiento; orquestador de la SAGA del pedido (estado en saga_pedido) y relevo del outbox con confirmación de publicación." "Python en Docker; EC2 (2 AZ)" "Redundante"
+            borde = container "Borde (API Gateway)" "Único punto expuesto: termina TLS, WAF OWASP CRS en bloqueo, limitación de tasa por IP (429) y exige token Bearer (401). Sale hacia la malla con mTLS y la identidad borde/gateway." "Nginx + ModSecurity v3 + OWASP CRS 4.25 LTS en Kubernetes (Tarea 6, ADR-0013)" "Infra,Borde"
+            keycloak = container "Proveedor de identidad" "Realm logiandes: portal-clientes (código + PKCE), integraciones (credenciales de cliente); roles cliente-corporativo, despachador y auditor; emite JWT firmados (JWKS)." "Keycloak 26.8, fuera de la malla con NetworkPolicy (Tarea 6)" "Identidad"
+            apiPedidos = container "Servicio de pedidos y orquestador de la SAGA" "API REST de pedidos (JWT validado por su proxy de Istio: firma, iss, aud, exp y rol); orquestador de la SAGA del pedido (estado en saga_pedido) y relevo del outbox con confirmación de publicación." "Python en Kubernetes (k3s) con sidecar Istio" "Redundante,Malla"
             apiIngesta = container "Servicio de ingesta de telemetría" "Recibe lotes de posiciones y eventos de entrega; responde 202 y publica en el bus." "Python/FastAPI en Docker; EC2 Auto Scaling (2 AZ)" "Redundante"
             bus = container "Bus de mensajería" "Exchanges logiandes.eventos y logiandes.comandos, colas de quórum por servicio, colas de reintento (5 s, 30 s, 2 min) y DLQ por dominio." "RabbitMQ 4.4, 3 nodos, TLS (ADR-0010)" "Queue,Redundante"
-            credito = container "Servicio de crédito" "Reserva y libera (compensación) el cupo del cliente; responde con eventos vía outbox." "Python en Docker; EC2" "Redundante"
-            despacho = container "Servicio de despacho" "Asigna un vehículo con cobertura o informa que no hay disponible." "Python en Docker; EC2" "Redundante"
-            workerRastreo = container "Servicio de rastreo" "Consumidor idempotente: estado visible del envío y última posición." "Python en Docker; EC2 (2 réplicas)" "Redundante"
-            facturacion = container "Servicio de facturación" "Consumidor idempotente de PedidoConfirmado: emite el comprobante con reintentos y DLQ." "Python en Docker; EC2 (2 réplicas)" "Redundante"
-            notificaciones = container "Servicio de notificaciones" "Consumidor idempotente: avisa al cliente de la confirmación o cancelación." "Python en Docker; EC2" "Redundante"
+            credito = container "Servicio de crédito" "Reserva y libera (compensación) el cupo del cliente; responde con eventos vía outbox." "Python en Kubernetes (k3s) con sidecar Istio" "Redundante,Malla"
+            despacho = container "Servicio de despacho" "Asigna un vehículo con cobertura o informa que no hay disponible." "Python en Kubernetes (k3s) con sidecar Istio" "Redundante,Malla"
+            workerRastreo = container "Servicio de rastreo" "Consumidor idempotente: estado visible del envío y última posición." "Python en Kubernetes (k3s), 2 réplicas con sidecar Istio" "Redundante,Malla"
+            facturacion = container "Servicio de facturación" "Consumidor idempotente de PedidoConfirmado: emite el comprobante con reintentos y DLQ; consulta interna de facturas solo para pedidos-api (AuthorizationPolicy)." "Python en Kubernetes (k3s), 2 réplicas con sidecar Istio" "Redundante,Malla"
+            notificaciones = container "Servicio de notificaciones" "Consumidor idempotente: avisa al cliente de la confirmación o cancelación." "Python en Kubernetes (k3s) con sidecar Istio" "Redundante,Malla"
             conectorWms = container "Conector WMS" "Sincroniza inventario y estados con el WMS mediante reintentos." "Python en Docker; EC2 (1 instancia)" "SPOF"
             cache = container "Caché de última posición" "Última posición por vehículo y estado de pedidos; permite degradación elegante." "Amazon ElastiCache (Redis OSS), Multi-AZ" "Database,Redundante"
             dbTx = container "Base transaccional" "Una base por servicio (svc_pedidos, svc_credito, svc_despacho, svc_rastreo, svc_facturacion, svc_notificaciones) con outbox y mensajes_procesados." "PostgreSQL 16 + Patroni, 3 nodos, réplica síncrona por quórum (ADR-0006)" "Database,Redundante"
@@ -36,14 +37,19 @@ workspace "LogiAndes" "Plataforma logística LogiAndes - arquitectura objetivo (
         cliente -> logiandes.webapp "Crea pedidos y consulta estado" "HTTPS"
         operador -> logiandes.webapp "Asigna rutas y supervisa la flota" "HTTPS"
         conductor -> logiandes.appmovil "Registra entregas, fotos y posición"
-        ecommerce -> logiandes.alb "Crea pedidos y consulta seguimiento" "HTTPS/JSON (API REST)"
+        ecommerce -> logiandes.borde "Crea pedidos y consulta seguimiento con su token" "HTTPS/JSON (API REST)"
+        ecommerce -> logiandes.borde "Obtiene un token (credenciales de cliente)" "OIDC/HTTPS"
 
-        # Borde
-        logiandes.webapp -> logiandes.alb "Invoca la API" "HTTPS/JSON"
-        logiandes.appmovil -> logiandes.alb "Envía lotes de posiciones y eventos de entrega" "HTTPS/JSON"
+        # Borde e identidad (Tarea 6)
+        logiandes.webapp -> logiandes.borde "Inicia sesión (código + PKCE) e invoca la API con el token" "HTTPS/JSON"
+        logiandes.appmovil -> logiandes.borde "Envía lotes de posiciones y eventos de entrega" "HTTPS/JSON"
         logiandes.appmovil -> logiandes.objetos "Sube fotos de entrega (URL prefirmada)" "HTTPS"
-        logiandes.alb -> logiandes.apiPedidos "Enruta /pedidos y /track" "HTTPS"
-        logiandes.alb -> logiandes.apiIngesta "Enruta /telemetria" "HTTPS"
+        logiandes.borde -> logiandes.apiPedidos "Enruta /api/pedidos con el token del llamante" "HTTP sobre mTLS (identidad borde/gateway)"
+        logiandes.borde -> logiandes.keycloak "Publica /realms/logiandes (OIDC); bloquea /admin" "HTTP interno (NetworkPolicy)"
+        logiandes.borde -> logiandes.apiIngesta "Enruta /telemetria" "HTTP sobre mTLS"
+        logiandes.apiPedidos -> logiandes.keycloak "Su proxy valida el JWT con las claves públicas (JWKS, vía istiod)" "HTTP interno"
+        logiandes.apiPedidos -> logiandes.facturacion "Consulta las facturas de un pedido (única llamada permitida a facturación)" "HTTP sobre mTLS"
+        logiandes.keycloak -> logiandes.dbTx "Realm, usuarios y sesiones (base keycloak)" "SQL/TLS"
 
         # Pedidos, SAGA y outbox (Tarea 5)
         logiandes.apiPedidos -> logiandes.dbTx "Escribe pedido, estado de la SAGA y outbox en una transacción" "SQL/TLS"
@@ -88,7 +94,7 @@ workspace "LogiAndes" "Plataforma logística LogiAndes - arquitectura objetivo (
             include *
             autoLayout lr
             title "LogiAndes - Diagrama de contenedores (C4 nivel 2)"
-            description "Borde verde continuo: componente redundante. Borde rojo discontinuo: punto único de falla que permanece."
+            description "Borde verde continuo: componente redundante. Borde rojo discontinuo: punto único de falla. Caja redondeada: servicio en la malla Istio con mTLS estricto (Tarea 6)."
         }
 
         styles {
@@ -122,6 +128,16 @@ workspace "LogiAndes" "Plataforma logística LogiAndes - arquitectura objetivo (
             }
             element "Bucket" {
                 shape Bucket
+            }
+            element "Borde" {
+                background #8e24aa
+            }
+            element "Identidad" {
+                background #f9a825
+                color #000000
+            }
+            element "Malla" {
+                shape RoundedBox
             }
             element "Redundante" {
                 stroke #2e7d32

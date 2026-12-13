@@ -1,0 +1,94 @@
+# Una cuenta de servicio por despliegue: es la identidad SPIFFE que Istio pone en el certificado
+# del pod (spiffe://cluster.local/ns/logiandes/sa/<nombre>) y la que usan las AuthorizationPolicy.
+# automountServiceAccountToken: false -> los pods no reciben un token de la API de Kubernetes
+# (no lo necesitan); el sidecar usa su propio token proyectado (istio-token).
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: pedidos-api
+  namespace: logiandes
+  labels:
+    app: pedidos-api
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: pedidos-relevo
+  namespace: logiandes
+  labels:
+    app: pedidos-relevo
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: orquestador
+  namespace: logiandes
+  labels:
+    app: orquestador
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: credito
+  namespace: logiandes
+  labels:
+    app: credito
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: credito-relevo
+  namespace: logiandes
+  labels:
+    app: credito-relevo
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: despacho
+  namespace: logiandes
+  labels:
+    app: despacho
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: despacho-relevo
+  namespace: logiandes
+  labels:
+    app: despacho-relevo
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: rastreo
+  namespace: logiandes
+  labels:
+    app: rastreo
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: facturacion
+  namespace: logiandes
+  labels:
+    app: facturacion
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: notificaciones
+  namespace: logiandes
+  labels:
+    app: notificaciones
+automountServiceAccountToken: false

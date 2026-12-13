@@ -43,3 +43,10 @@ messaging/secretos/
 services/certs/
 services/compose/.env
 .erlang.cookie
+
+# --- Tarea 6: Kubernetes, borde y Zero Trust (certificados, kubeconfig y evidencias con datos) ---
+k8s/tls/
+kubeconfig.yaml
+*.kubeconfig
+# El modo del WAF SI se versiona (no es un secreto, aunque termine en .env).
+!k8s/borde/modo-waf.env

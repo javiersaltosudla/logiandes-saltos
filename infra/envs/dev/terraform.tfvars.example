@@ -33,3 +33,10 @@ enable_messaging = true
 # enable_storage = false
 # Ruta nueva del repo1 de pgBackRest (el cluster de datos se vuelve a crear).
 # pgbackrest_repo_path = "/logiandes/dev-t5"
+
+# --- Tarea 6: borde seguro y Zero Trust ---
+# Nodo k3s (m7i-flex.large) con Istio, Keycloak y el borde Nginx con ModSecurity.
+# Necesita la capa de datos (Tarea 3), la mensajeria (enable_messaging = true, arriba) y el
+# NAT Gateway (enable_nat_gateway = true). El almacenamiento de la Tarea 4 no se usa: deje
+# enable_storage = false. Ruta nueva del repo1 de pgBackRest: pgbackrest_repo_path = "/logiandes/dev-t6".
+enable_kubernetes = true

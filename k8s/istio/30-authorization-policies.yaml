@@ -1,0 +1,66 @@
+# Autorizacion por identidad, alineada con el diagrama de contenedores (C4):
+#   1. denegar-todo: nada entra a los pods de logiandes salvo lo que se permite abajo.
+#   2. pedidos-api: solo el gateway (cuenta borde/gateway) y solo con un JWT valido de Keycloak;
+#      GET para cliente-corporativo, despachador y auditor; POST solo para cliente-corporativo y
+#      despachador (un token de auditor recibe 403 al escribir).
+#   3. facturacion: solo pedidos-api, solo GET /facturas/* (notificaciones u otro servicio: 403).
+# Los consumidores y relevos no reciben trafico: quedan cubiertos por denegar-todo.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: denegar-todo
+  namespace: logiandes
+spec: {}
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: pedidos-api
+  namespace: logiandes
+spec:
+  selector:
+    matchLabels:
+      app: pedidos-api
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/borde/sa/gateway"]
+            requestPrincipals: ["https://auth.logiandes.local:8443/realms/logiandes/*"]
+      to:
+        - operation:
+            methods: ["GET"]
+            paths: ["/pedidos/*"]
+      when:
+        - key: request.auth.claims[realm_access][roles]
+          values: ["cliente-corporativo", "despachador", "auditor"]
+    - from:
+        - source:
+            principals: ["cluster.local/ns/borde/sa/gateway"]
+            requestPrincipals: ["https://auth.logiandes.local:8443/realms/logiandes/*"]
+      to:
+        - operation:
+            methods: ["POST"]
+            paths: ["/pedidos"]
+      when:
+        - key: request.auth.claims[realm_access][roles]
+          values: ["cliente-corporativo", "despachador"]
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: facturacion
+  namespace: logiandes
+spec:
+  selector:
+    matchLabels:
+      app: facturacion
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/logiandes/sa/pedidos-api"]
+      to:
+        - operation:
+            methods: ["GET"]
+            paths: ["/facturas/*"]

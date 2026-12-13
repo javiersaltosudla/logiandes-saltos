@@ -1,0 +1,47 @@
+// Arquitectura de seguridad de la Tarea 6: borde, identidad y malla. Generar con dot -Tpng -Gdpi=150
+// Cada caja indica el contenedor C4 al que corresponde (docs/diagramas/workspace.dsl).
+digraph seguridad {
+  rankdir=LR; compound=true; fontname="Helvetica"; nodesep=0.28; ranksep=0.55; newrank=true;
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", fillcolor="#ffffff"];
+  edge [fontname="Helvetica", fontsize=8, color="#555555"];
+
+  cliente [label="Cliente corporativo /\nportal (navegador)\n[C4: Plataformas e-commerce,\nAplicación web]", fillcolor="#eeeeee"];
+  atacante [label="Pruebas de ataque\n(inyección, XSS, ráfaga,\ntokens falsos)", fillcolor="#f8d7d7", color="#c0392b"];
+  bastion [label="Bastión\n(túnel SSH 8443 → 30443)", fillcolor="#eeeeee"];
+
+  subgraph cluster_k3s { label="Nodo k3s · 10.0.11.50 · subred privada us-east-1a"; style=rounded; color="#1f6f8b"; fontsize=10;
+    subgraph cluster_borde { label="ns borde (sidecar solo para la salida)"; style="rounded,dashed"; color="#8e24aa";
+      borde [label="Gateway · Nginx + ModSecurity v3\n① TLS 1.2/1.3\n② limit_req 10 r/s, ráfaga 20 → 429\n③ OWASP CRS 4.25, PL1, bloqueo → 403\n④ auth_request: sin Bearer → 401\n[C4: Borde (API Gateway)]", fillcolor="#f3e5f5"];
+    }
+    subgraph cluster_identidad { label="ns identidad (fuera de la malla, NetworkPolicy)"; style="rounded,dashed"; color="#f9a825";
+      keycloak [label="Keycloak 26.8 · realm logiandes\nportal-clientes: código + PKCE S256\nintegracion-*: credenciales de cliente\nroles: cliente-corporativo, despachador, auditor\n[C4: Proveedor de identidad]", fillcolor="#fff8e1"];
+    }
+    subgraph cluster_istio { label="ns istio-system"; style="rounded,dashed"; color="#466bb0";
+      istiod [label="istiod\nCA de la malla (SVID X.509, ~24 h)\ndistribuye políticas y JWKS", fillcolor="#e3eaf6"];
+    }
+    subgraph cluster_malla { label="ns logiandes · malla Istio · PeerAuthentication STRICT · AuthorizationPolicy denegar-todo"; style="rounded"; color="#2e7d32"; penwidth=2;
+      pedidos [label="pedidos-api + proxy Envoy\nRequestAuthentication: firma, iss, aud, exp\nAuthorizationPolicy: solo borde/gateway\nGET: 3 roles · POST: cliente y despachador\n[C4: Servicio de pedidos]", fillcolor="#e3f1e5"];
+      facturacion [label="facturación ×2 + proxy\nAuthorizationPolicy: solo pedidos-api\nGET /facturas/*\n[C4: Servicio de facturación]", fillcolor="#e3f1e5"];
+      otros [label="orquestador, relevos, crédito,\ndespacho, rastreo ×2, notificaciones\n(cada uno con su ServiceAccount y proxy;\nsin tráfico entrante permitido)", fillcolor="#e3f1e5"];
+    }
+    subgraph cluster_intruso { label="ns intruso (sin sidecar)"; style="rounded,dashed"; color="#c0392b";
+      intruso [label="pod sin certificado\nde la malla", fillcolor="#f8d7d7", color="#c0392b"];
+    }
+  }
+  subgraph cluster_vm { label="VM de las Tareas 3 y 5 (subredes de datos)"; style="rounded,dashed"; color="#8e1b2e"; fontsize=10;
+    pg [label="HAProxy + PostgreSQL (Patroni)\nbases svc_* y keycloak\n[C4: Base transaccional]", fillcolor="#f4dfe3"];
+    mq [label="RabbitMQ 4.4 · 3 nodos\n[C4: Bus de mensajería]", fillcolor="#e1eef4"];
+  }
+
+  cliente -> bastion [label="HTTPS"]; atacante -> bastion [color="#c0392b", fontcolor="#c0392b", label="HTTPS"];
+  bastion -> borde [label="NodePort 30443\n(IP de origen conservada)"];
+  borde -> keycloak [label="/realms (OIDC)\n/admin → 403"];
+  borde -> pedidos [label="mTLS · identidad\nborde/gateway + JWT", color="#2e7d32", penwidth=2];
+  pedidos -> facturacion [label="mTLS · identidad\npedidos-api", color="#2e7d32", penwidth=2];
+  otros -> facturacion [label="notificaciones → 403", color="#c0392b", fontcolor="#c0392b", style=dashed];
+  intruso -> facturacion [xlabel="texto plano → rechazado", color="#c0392b", fontcolor="#c0392b", style=dashed];
+  istiod -> keycloak [label="descarga JWKS", style=dotted];
+  istiod -> pedidos [label="certificados y políticas", style=dotted, lhead=cluster_malla];
+  pedidos -> pg [label="TLS (verify-ca)", ltail=cluster_malla]; keycloak -> pg [label="JDBC TLS"];
+  otros -> mq [label="AMQPS 5671"];
+}

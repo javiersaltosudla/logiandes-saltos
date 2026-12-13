@@ -1,0 +1,37 @@
+# Espacios de nombres de la Tarea 6.
+#   logiandes : servicios de la Tarea 5, todos con sidecar de Istio (mTLS estricto).
+#   borde     : gateway Nginx + ModSecurity + OWASP CRS, con sidecar para salir con identidad.
+#   identidad : Keycloak (proveedor OIDC), fuera de la malla como en la arquitectura de referencia;
+#               solo lo alcanzan el borde e istiod (NetworkPolicy).
+#   intruso   : pod de prueba SIN sidecar para la prueba de conexion sin certificado.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: logiandes
+  labels:
+    istio-injection: enabled
+    proyecto: logiandes
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: borde
+  labels:
+    istio-injection: enabled
+    proyecto: logiandes
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: identidad
+  labels:
+    istio-injection: disabled
+    proyecto: logiandes
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: intruso
+  labels:
+    istio-injection: disabled
+    proyecto: logiandes

@@ -152,4 +152,7 @@ if __name__ == "__main__":
     if not COLA:
         raise SystemExit(f"Servicio desconocido: {config.SERVICIO}")
     threading.Thread(target=estadisticas, daemon=True).start()
+    if config.SERVICIO == "facturacion" and config.env("PUERTO_CONSULTA", ""):
+        from . import consulta  # Tarea 6: API interna, protegida por la malla de servicios
+        consulta.iniciar(int(config.env("PUERTO_CONSULTA")))
     Consumidor().ejecutar()

@@ -1,0 +1,84 @@
+#cloud-config
+# Nodo k3s de la Tarea 6, procesado con templatefile() desde el modulo kubernetes.
+# Variables: hostname, ssh_public_key, k3s_version, node_ip, nodeport_https.
+# Instala k3s (version fija) como servidor de un solo nodo:
+#   - sin Traefik ni ServiceLB: el borde es Nginx con ModSecurity, publicado como NodePort;
+#   - secretos de Kubernetes cifrados en reposo (--secrets-encryption);
+#   - kubeconfig solo para root (0600); kubectl se usa desde WSL por un tunel SSH.
+# Istio, Keycloak y los servicios se instalan despues desde WSL (carpeta k8s/ del repositorio).
+
+hostname: ${hostname}
+
+users:
+  - name: deploy
+    shell: /bin/bash
+    groups: [sudo]
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+disable_root: true
+ssh_pwauth: false
+package_update: false
+package_upgrade: false
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/00-logiandes.conf
+    permissions: "0644"
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      AllowUsers deploy
+  - path: /etc/apt/apt.conf.d/99-forzar-ipv4
+    permissions: "0644"
+    content: |
+      Acquire::ForceIPv4 "true";
+  - path: /etc/rancher/k3s/config.yaml
+    permissions: "0600"
+    content: |
+      node-ip: ${node_ip}
+      tls-san:
+        - ${node_ip}
+        - 127.0.0.1
+      disable:
+        - traefik
+        - servicelb
+      write-kubeconfig-mode: "0600"
+      secrets-encryption: true
+      service-node-port-range: "30000-32767"
+  - path: /usr/local/sbin/logiandes-preparar-k3s.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      # Instala k3s ${k3s_version}. Registro: /var/log/logiandes-bootstrap.log
+      set -u
+      LOG=/var/log/logiandes-bootstrap.log
+      log() { echo "[$(date -u +%FT%TZ)] $*" >> "$LOG"; }
+      hostnamectl set-hostname ${hostname}
+
+      # Reintenta mientras el NAT Gateway termina de enrutar.
+      for i in $(seq 1 30); do
+        if apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y jq curl; then break; fi
+        log "Intento $i: sin salida a Internet todavia; se reintenta en 20 s."; sleep 20
+      done
+      for i in $(seq 1 10); do
+        if curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="${k3s_version}" sh -s - server; then
+          log "k3s ${k3s_version} instalado. NodePort del borde: ${nodeport_https}."
+          # kubectl para el usuario deploy (diagnostico en el nodo).
+          install -d -o deploy -g deploy -m 0700 /home/deploy/.kube
+          cp /etc/rancher/k3s/k3s.yaml /home/deploy/.kube/config
+          chown deploy:deploy /home/deploy/.kube/config; chmod 600 /home/deploy/.kube/config
+          log "Bootstrap terminado."
+          exit 0
+        fi
+        log "Intento $i: fallo la instalacion de k3s; se reintenta en 30 s."; sleep 30
+      done
+      log "ERROR: no se pudo instalar k3s."
+      exit 1
+
+runcmd:
+  - systemctl restart ssh
+  - /usr/local/sbin/logiandes-preparar-k3s.sh

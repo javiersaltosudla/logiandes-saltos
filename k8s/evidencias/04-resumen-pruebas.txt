@@ -1,0 +1,11 @@
+P1   Inyeccion SQL                              esperado=403 (WAF)                obtenido=403    OK
+P2   XSS                                        esperado=403 (WAF)                obtenido=403    OK
+P4a  Sin token                                  esperado=401 (gateway)            obtenido=401    OK
+P4b  Token alterado                             esperado=401 (proxy de pedidos)   obtenido=401    OK
+P5   Rol insuficiente (auditor escribe)         esperado=403 (AuthorizationPolicy) obtenido=403    OK
+P5c  Control: auditor lee                       esperado=200                      obtenido=200    OK
+P6   Conexion sin certificado (pod sin malla)   esperado=conexion rechazada       obtenido=ConnectionResetError OK
+P7   Identidad no autorizada (notificaciones)   esperado=403 (AuthorizationPolicy) obtenido=403    OK
+P8   Control: pedidos-api -> facturacion        esperado=200                      obtenido=200    OK
+P9   Consola admin de Keycloak por el borde     esperado=403 (gateway)            obtenido=403    OK
+P4c  Token caducado (exp + 65 s)                esperado=401 (proxy de pedidos)   obtenido=401    OK

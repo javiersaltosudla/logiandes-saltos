@@ -1,0 +1,6 @@
+Token de integracion-farmasur: exp=1797209613 (00:53:33 UTC), vida de 120 s
+Uso a exp+5 s  -> HTTP 200   (dentro de la tolerancia de reloj de Envoy: 60 s)
+Uso a exp+65 s -> HTTP 401   (00:54:42 UTC)
+Jwt is expired
+Registro del proxy de pedidos-api:
+[2026-12-14T00:54:38.701Z] "GET /pedidos/1 HTTP/1.1" 401 - jwt_authn_access_denied{Jwt_is_expired} - "-" 0 14 0 - "10.0.1.45" "curl/8.5.0" "9829f0eba1c5154984ca8f4563a7e35c" "pedidos-api.logiandes.svc.cluster.local:8000" "-" inbound|8000|| - 10.42.0.16:8000 10.0.1.45:0 outbound_.8000_._.pedidos-api.logiandes.svc.cluster.local default

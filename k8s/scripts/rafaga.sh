@@ -20,9 +20,12 @@ SSL_CERT_FILE="$CA" k6 run --quiet -e TOKEN="$T" -e PEDIDO="$PEDIDO" k8s/pruebas
 wait $NORMAL || true
 echo "== Cliente normal desde $NODO_IP durante la rafaga (codigo y tiempo)"; cat "$EV/05-cliente-normal.txt"
 echo "== Registro del gateway desde $INICIO"
-kubectl -n borde logs -l app=gateway -c nginx --since-time="$INICIO" > "$EV/05-gateway.log"
+kubectl -n borde logs --tail=-1 -l app=gateway -c nginx --since-time="$INICIO" > "$EV/05-gateway.log"
 printf 'Solicitudes P3-rafaga: 200=%s 429=%s\n' \
   "$(grep 'prueba=P3-rafaga' "$EV/05-gateway.log" | grep -c '" 200 ')" \
   "$(grep 'prueba=P3-rafaga' "$EV/05-gateway.log" | grep -c '" 429 ')"
 grep -m2 'limiting requests' "$EV/05-gateway.log" || true
+echo "== Estado despues de la rafaga (READY y RESTARTS)"
 kubectl -n logiandes get pods -l app=pedidos-api -o wide
+kubectl -n borde get pods -l app=gateway -o wide
+kubectl -n borde get events --sort-by=.lastTimestamp 2>/dev/null | grep -iE 'unhealthy|readiness|liveness' | tail -n 5 || true

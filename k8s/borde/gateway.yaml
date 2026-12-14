@@ -68,30 +68,43 @@ spec:
               value: "JSON"
             - name: MODSEC_AUDIT_LOG_PARTS
               value: "ABHZ"
+            # Solo los 5xx son "relevantes" por su codigo. Los 4xx (401, 403 sin regla, 429 de la
+            # limitacion de tasa) no se auditan salvo que una regla del CRS se haya activado: una
+            # rafaga de miles de 429 no debe convertirse en miles de entradas de auditoria.
+            - name: MODSEC_AUDIT_LOG_RELEVANT_STATUS
+              value: "^5"
           ports:
             - name: https
               containerPort: 8443
             - name: http
               containerPort: 8080
+          # Bajo una rafaga el borde responde mas lento: tiempos holgados para que no se retire de los
+          # endpoints (con externalTrafficPolicy Local eso cortaria todas las conexiones al NodePort).
           readinessProbe:
             httpGet:
               path: /healthz
               port: 8080
             periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
           livenessProbe:
             httpGet:
               path: /healthz
               port: 8080
             initialDelaySeconds: 10
             periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
           resources:
             requests:
               cpu: 100m
               memory: 128Mi
             limits:
-              cpu: "1"
+              cpu: "2"
               memory: 384Mi
           securityContext:
+            runAsUser: 101
+            runAsGroup: 101
             allowPrivilegeEscalation: false
             capabilities:
               drop: ["ALL"]

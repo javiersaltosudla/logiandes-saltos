@@ -1,0 +1,6 @@
+Token de integracion-auditoria (rol auditor): {"azp":"integracion-auditoria","aud":"api-pedidos","roles":["auditor"]}
+POST https://api.logiandes.local:8443/api/pedidos -> HTTP 403   (operacion de escritura)
+GET  https://api.logiandes.local:8443/api/pedidos/366 -> HTTP 200   (lectura permitida)
+Registro del proxy de pedidos-api:
+[2026-12-14T00:43:50.990Z] "POST /pedidos HTTP/1.1" 403 - rbac_access_denied_matched_policy[none] - "-" 0 19 0 - "10.0.1.45" "curl/8.5.0" "96a784588f75107847221939d90f91b4" "pedidos-api.logiandes.svc.cluster.local:8000" "-" inbound|8000|| - 10.42.0.16:8000 10.0.1.45:0 outbound_.8000_._.pedidos-api.logiandes.svc.cluster.local default
+[2026-12-14T00:43:51.511Z] "GET /pedidos/366 HTTP/1.1" 200 - via_upstream - "-" 0 208 3 2 "10.0.1.45" "curl/8.5.0" "4b36d344bbcec7605029cc1e35336334" "pedidos-api.logiandes.svc.cluster.local:8000" "10.42.0.16:8000" inbound|8000|| 127.0.0.6:60682 10.42.0.16:8000 10.0.1.45:0 outbound_.8000_._.pedidos-api.logiandes.svc.cluster.local default

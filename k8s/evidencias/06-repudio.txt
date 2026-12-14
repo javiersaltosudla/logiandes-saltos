@@ -1,0 +1,10 @@
+id|creado_en|creado_por
+367|2026-12-14 00:46:52.240038+00|service-account-integracion-farmasur|integracion-farmasur|c3021d7a-194e-4a42-bb56-186aa7e67b83
+366|2026-12-14 00:43:30.575417+00|service-account-integracion-farmasur|integracion-farmasur|c3021d7a-194e-4a42-bb56-186aa7e67b83
+365|2026-12-14 00:42:12.320537+00|service-account-integracion-farmasur|integracion-farmasur|c3021d7a-194e-4a42-bb56-186aa7e67b83
+364|2026-12-14 00:42:11.743902+00|service-account-integracion-farmasur|integracion-farmasur|c3021d7a-194e-4a42-bb56-186aa7e67b83
+363|2026-12-14 00:42:11.173371+00|service-account-integracion-farmasur|integracion-farmasur|c3021d7a-194e-4a42-bb56-186aa7e67b83
+(5 rows)
+2026-12-14 00:42:12,324 INFO pedidos pedido 365 creado por usuario=service-account-integracion-farmasur cliente_oidc=integracion-farmasur sub=c3021d7a-194e-4a42-bb56-186aa7e67b83
+2026-12-14 00:43:30,579 INFO pedidos pedido 366 creado por usuario=service-account-integracion-farmasur cliente_oidc=integracion-farmasur sub=c3021d7a-194e-4a42-bb56-186aa7e67b83
+2026-12-14 00:46:52,245 INFO pedidos pedido 367 creado por usuario=service-account-integracion-farmasur cliente_oidc=integracion-farmasur sub=c3021d7a-194e-4a42-bb56-186aa7e67b83

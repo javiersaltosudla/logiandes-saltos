@@ -20,6 +20,8 @@ crash.*.log
 .DS_Store
 Thumbs.db
 *:Zone.Identifier
+# Datos internos y registros de Structurizr local (el diagrama vive en workspace.dsl/.json)
+docs/diagramas/.structurizr/
 
 # --- Tarea 3: certificados TLS de laboratorio y secretos de la capa de datos ---
 data/tls/
@@ -50,3 +52,6 @@ kubeconfig.yaml
 *.kubeconfig
 # El modo del WAF SI se versiona (no es un secreto, aunque termine en .env).
 !k8s/borde/modo-waf.env
+# Registros crudos de evidencia: incluyen cabeceras HTTP (tokens Bearer ya caducados), IDs de solicitud
+# e IPs internas. Se versionan los .txt y .json ya analizados, no los .log.
+k8s/evidencias/*.log

@@ -27,7 +27,7 @@ k8s/scripts/instalar-istio.sh
 k8s/scripts/desplegar.sh
 k8s/scripts/configurar-keycloak.sh && source ~/.logiandes-servicios.env
 k8s/scripts/verificar-malla.sh
-k8s/scripts/waf-ajuste.sh deteccion-1  # -> exclusiones -> aplicar-borde.sh -> deteccion-2
+k8s/scripts/waf-ajuste.sh deteccion-1 && k8s/scripts/waf-control.sh   # -> exclusiones -> aplicar-borde.sh -> deteccion-2
 k8s/scripts/modo-waf.sh On && k8s/scripts/waf-ajuste.sh bloqueo
 k8s/scripts/pruebas-seguridad.sh && k8s/scripts/rafaga.sh
 ```

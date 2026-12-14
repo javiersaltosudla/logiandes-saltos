@@ -1,0 +1,6 @@
+subject=CN = api.logiandes.local
+issuer=CN = LogiAndes CA de laboratorio
+notAfter=Dec 13 17:23:07 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:api.logiandes.local, DNS:auth.logiandes.local
+/home/javier/logiandes-saltos/k8s/tls/borde.crt: OK

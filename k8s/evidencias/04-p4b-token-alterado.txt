@@ -1,0 +1,5 @@
+Solicitud: GET https://api.logiandes.local:8443/api/pedidos/366 con el JWT de integracion-farmasur alterado (ultimo caracter de la firma)
+Respuesta: HTTP 401
+Jwt verification fails
+Registro del proxy de pedidos-api (Istio, validacion JWT):
+[2026-12-14T00:43:45.520Z] "GET /pedidos/366 HTTP/1.1" 401 - jwt_authn_access_denied{Jwt_verification_fails} - "-" 0 22 0 - "10.0.1.45" "curl/8.5.0" "a8b49be2133083a6e6f42d64d454ec5d" "pedidos-api.logiandes.svc.cluster.local:8000" "-" inbound|8000|| - 10.42.0.16:8000 10.0.1.45:0 outbound_.8000_._.pedidos-api.logiandes.svc.cluster.local default

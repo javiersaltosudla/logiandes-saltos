@@ -1,0 +1,4 @@
+GET https://api.logiandes.local:8443/api/pedidos/366/factura con token de integracion-farmasur -> HTTP 200
+{"pedido_id": 366, "facturas": []}
+Registro del proxy de facturacion (llamada de pedidos-api):
+[pod/facturacion-79cc497b7d-mxv6r/istio-proxy] [2026-12-14T00:44:12.780Z] "GET /facturas/366 HTTP/1.1" 200 - via_upstream - "-" 0 34 13 13 "-" "Python-urllib/3.12" "9c244527-76d7-4fe6-a6d6-3cdd1084efbd" "facturacion.logiandes.svc.cluster.local:8080" "10.42.0.12:8080" inbound|8080|| 127.0.0.6:38846 10.42.0.12:8080 10.42.0.16:59846 outbound_.8080_._.facturacion.logiandes.svc.cluster.local default

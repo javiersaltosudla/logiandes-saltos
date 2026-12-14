@@ -1,0 +1,3 @@
+GET https://auth.logiandes.local:8443/admin/master/console/ -> HTTP 403
+Registro del gateway:
+10.0.1.45 [2026-12-14T00:44:18+00:00] "GET /admin/master/console/ HTTP/2.0" 403 146 rt=0.000 host=auth.logiandes.local id=43fe0e832ba1243fb9e03fc8428ca9d1 limite=- prueba=P9-admin

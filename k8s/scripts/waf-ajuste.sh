@@ -12,7 +12,7 @@ inicio=$(date -u +%FT%TZ)
   echo "== Modo del WAF: $modo | BLOCKING_PARANOIA=1, DETECTION_PARANOIA=2 | $inicio"
   TOKEN=$(token integracion-farmasur) python3 "$K8S/pruebas/trafico-legitimo.py" "$cantidad"
   sleep 3
-  kubectl -n borde logs -l app=gateway -c nginx --since-time="$inicio" > "$EV/01-waf-$etiqueta.log"
+  kubectl -n borde logs --tail=-1 -l app=gateway -c nginx --since-time="$inicio" > "$EV/01-waf-$etiqueta.log"
   echo; echo "== Analisis del registro de auditoria"
   python3 "$K8S/scripts/analizar-waf.py" "$EV/01-waf-$etiqueta.log" --bloqueo-pl 1
 } | tee "$EV/01-waf-$etiqueta.txt"

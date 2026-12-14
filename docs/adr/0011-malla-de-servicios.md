@@ -1,7 +1,7 @@
 # ADR-0011: Malla de servicios: Istio 1.32 con sidecar y mTLS estricto
 
 Estado: Aceptado
-Fecha: 2026-12-19
+Fecha: 2026-12-13
 
 Nota de numeración: el enunciado de la Tarea 6 sugiere `0007-malla-de-servicios.md`, pero el número 0007 ya corresponde a la residencia de datos (Tarea 4). Se usa el siguiente número libre.
 

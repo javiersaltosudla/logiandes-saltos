@@ -1,0 +1,6 @@
+Solicitud: GET https://api.logiandes.local:8443/api/pedidos/366 sin cabecera Authorization
+Respuesta: HTTP 401
+www-authenticate: Bearer realm="logiandes"
+{"error":"falta el token Bearer"}
+Registro del gateway:
+10.0.1.45 [2026-12-14T00:43:42+00:00] "GET /api/pedidos/366 HTTP/2.0" 401 34 rt=0.000 host=api.logiandes.local id=8fb3be9b3cb4f8f927d0f2dd4e96824f limite=PASSED prueba=P4-sin-token

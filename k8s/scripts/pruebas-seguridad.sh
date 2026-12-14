@@ -22,7 +22,7 @@ marca "Pedido de control: $PEDIDO"
 t0=$(desde); c=$("${CURL[@]}" -G "$API/pedidos" --data-urlencode "id=1' OR '1'='1" -H 'X-Prueba: P1-sqli'); espera
 { echo "Solicitud: GET $API/pedidos?id=1' OR '1'='1   (X-Prueba: P1-sqli, sin token)"; echo "Respuesta: HTTP $c"
   echo "Registro de auditoria de ModSecurity (reglas del CRS que actuaron):"
-  kubectl -n borde logs -l app=gateway -c nginx --since-time="$t0" | grep '{"transaction"' | grep 'P1-sqli' \
+  kubectl -n borde logs --tail=-1 -l app=gateway -c nginx --since-time="$t0" | grep '{"transaction"' | grep 'P1-sqli' \
     | sed 's/^[^{]*//' | jq -r '.transaction | "unique_id=\(.unique_id) http_code=\(.response.http_code)", (.messages[] | "  regla \(.details.ruleId): \(.message)")'
 } > "$EV/04-p1-sqli.txt"
 resultado P1 "Inyeccion SQL" "403 (WAF)" "$c" "$(ok 403 "$c")"
@@ -31,7 +31,7 @@ resultado P1 "Inyeccion SQL" "403 (WAF)" "$c" "$(ok 403 "$c")"
 t0=$(desde); c=$("${CURL[@]}" -G "$API/pedidos" --data-urlencode "q=<script>alert(1)</script>" -H 'X-Prueba: P2-xss'); espera
 { echo "Solicitud: GET $API/pedidos?q=<script>alert(1)</script>   (X-Prueba: P2-xss, sin token)"; echo "Respuesta: HTTP $c"
   echo "Registro de auditoria de ModSecurity:"
-  kubectl -n borde logs -l app=gateway -c nginx --since-time="$t0" | grep '{"transaction"' | grep 'P2-xss' \
+  kubectl -n borde logs --tail=-1 -l app=gateway -c nginx --since-time="$t0" | grep '{"transaction"' | grep 'P2-xss' \
     | sed 's/^[^{]*//' | jq -r '.transaction | "unique_id=\(.unique_id) http_code=\(.response.http_code)", (.messages[] | "  regla \(.details.ruleId): \(.message)")'
 } > "$EV/04-p2-xss.txt"
 resultado P2 "XSS" "403 (WAF)" "$c" "$(ok 403 "$c")"
@@ -40,7 +40,7 @@ resultado P2 "XSS" "403 (WAF)" "$c" "$(ok 403 "$c")"
 t0=$(desde); c=$("${CURL[@]}" -D /tmp/cab.$$ "$API/pedidos/$PEDIDO" -H 'X-Prueba: P4-sin-token'); espera 2
 { echo "Solicitud: GET $API/pedidos/$PEDIDO sin cabecera Authorization"; echo "Respuesta: HTTP $c"
   grep -i '^www-authenticate' /tmp/cab.$$; cat /tmp/cuerpo.$$
-  echo "Registro del gateway:"; kubectl -n borde logs -l app=gateway -c nginx --since-time="$t0" | grep 'prueba=P4-sin-token'
+  echo "Registro del gateway:"; kubectl -n borde logs --tail=-1 -l app=gateway -c nginx --since-time="$t0" | grep 'prueba=P4-sin-token'
 } > "$EV/04-p4a-sin-token.txt"
 resultado P4a "Sin token" "401 (gateway)" "$c" "$(ok 401 "$c")"
 
@@ -50,7 +50,7 @@ t0=$(desde); c=$("${CURL[@]}" "$API/pedidos/$PEDIDO" -H "Authorization: Bearer $
 { echo "Solicitud: GET $API/pedidos/$PEDIDO con el JWT de integracion-farmasur alterado (ultimo caracter de la firma)"
   echo "Respuesta: HTTP $c"; cat /tmp/cuerpo.$$; echo
   echo "Registro del proxy de pedidos-api (Istio, validacion JWT):"
-  kubectl -n logiandes logs -l app=pedidos-api -c istio-proxy --since-time="$t0" | grep -E '" 401 ' | tail -n 3
+  kubectl -n logiandes logs --tail=-1 -l app=pedidos-api -c istio-proxy --since-time="$t0" | grep -E '" 401 ' | tail -n 3
 } > "$EV/04-p4b-token-alterado.txt"
 resultado P4b "Token alterado" "401 (proxy de pedidos)" "$c" "$(ok 401 "$c")"
 
@@ -62,7 +62,7 @@ cl=$("${CURL[@]}" "$API/pedidos/$PEDIDO" -H "Authorization: Bearer $TA" -H 'X-Pr
 { echo "Token de integracion-auditoria (rol auditor): $(claims "$TA" | jq -c '{azp, aud, roles: .realm_access.roles}')"
   echo "POST $API/pedidos -> HTTP $c   (operacion de escritura)"; echo "GET  $API/pedidos/$PEDIDO -> HTTP $cl   (lectura permitida)"
   echo "Registro del proxy de pedidos-api:"
-  kubectl -n logiandes logs -l app=pedidos-api -c istio-proxy --since-time="$t0" | grep -E '"(POST|GET) /pedidos' | tail -n 4
+  kubectl -n logiandes logs --tail=-1 -l app=pedidos-api -c istio-proxy --since-time="$t0" | grep -E '"(POST|GET) /pedidos' | tail -n 4
 } > "$EV/04-p5-rol.txt"
 resultado P5 "Rol insuficiente (auditor escribe)" "403 (AuthorizationPolicy)" "$c" "$(ok 403 "$c")"
 resultado P5c "Control: auditor lee" "200" "$cl" "$(ok 200 "$cl")"
@@ -94,7 +94,7 @@ t0=$(desde)
 sal=$(kubectl -n logiandes exec deploy/notificaciones -c servicio -- python -c "$SONDA" 2>&1); espera
 { echo "Desde el pod de notificaciones (identidad cluster.local/ns/logiandes/sa/notificaciones, con mTLS):"; echo "$sal"
   echo; echo "Registro del proxy de facturacion:"
-  kubectl -n logiandes logs -l app=facturacion -c istio-proxy --since-time="$t0" --prefix | grep -E '" 403 ' | tail -n 3
+  kubectl -n logiandes logs --tail=-1 -l app=facturacion -c istio-proxy --since-time="$t0" --prefix | grep -E '" 403 ' | tail -n 3
 } > "$EV/04-p7-identidad.txt"
 case "$sal" in *facturas/1*403*) r=OK;; *) r=REVISAR;; esac
 resultado P7 "Identidad no autorizada (notificaciones)" "403 (AuthorizationPolicy)" "$(echo "$sal" | grep facturas | grep -o '403' | head -1)" "$r"
@@ -103,27 +103,19 @@ resultado P7 "Identidad no autorizada (notificaciones)" "403 (AuthorizationPolic
 t0=$(desde); c=$("${CURL[@]}" "$API/pedidos/$PEDIDO/factura" -H "Authorization: Bearer $TF" -H 'X-Prueba: P8-factura'); espera
 { echo "GET $API/pedidos/$PEDIDO/factura con token de integracion-farmasur -> HTTP $c"; cat /tmp/cuerpo.$$; echo
   echo "Registro del proxy de facturacion (llamada de pedidos-api):"
-  kubectl -n logiandes logs -l app=facturacion -c istio-proxy --since-time="$t0" --prefix | grep '/facturas/' | tail -n 2
+  kubectl -n logiandes logs --tail=-1 -l app=facturacion -c istio-proxy --since-time="$t0" --prefix | grep '/facturas/' | tail -n 2
 } > "$EV/04-p8-ruta-permitida.txt"
 resultado P8 "Control: pedidos-api -> facturacion" "200" "$c" "$(ok 200 "$c")"
 
 # P9 Consola de administracion de Keycloak: no se publica en el borde ------------------------------
 t0=$(desde); c=$(curl -s --cacert "$CA" -o /dev/null -w '%{http_code}' -H 'X-Prueba: P9-admin' "https://auth.logiandes.local:8443/admin/master/console/"); espera 2
 { echo "GET https://auth.logiandes.local:8443/admin/master/console/ -> HTTP $c"
-  echo "Registro del gateway:"; kubectl -n borde logs -l app=gateway -c nginx --since-time="$t0" | grep 'prueba=P9-admin'
+  echo "Registro del gateway:"; kubectl -n borde logs --tail=-1 -l app=gateway -c nginx --since-time="$t0" | grep 'prueba=P9-admin'
 } > "$EV/04-p9-admin.txt"
 resultado P9 "Consola admin de Keycloak por el borde" "403 (gateway)" "$c" "$(ok 403 "$c")"
 
-# P4c Token caducado (integracion-farmasur vive 120 s): al final para no alargar las demas pruebas ----
-marca "Esperando 125 s a que caduque un token nuevo de integracion-farmasur (P4c)..."
-TV=$(token integracion-farmasur); sleep 125
-t0=$(desde); c=$("${CURL[@]}" "$API/pedidos/$PEDIDO" -H "Authorization: Bearer $TV" -H 'X-Prueba: P4-caducado'); espera
-{ echo "Token emitido con exp=$(claims "$TV" | jq .exp) (vida de 120 s); usado a las $(date -u +%T) UTC"
-  echo "Respuesta: HTTP $c"; cat /tmp/cuerpo.$$; echo
-  echo "Registro del proxy de pedidos-api:"
-  kubectl -n logiandes logs -l app=pedidos-api -c istio-proxy --since-time="$t0" | grep -E '" 401 ' | tail -n 2
-} > "$EV/04-p4c-token-caducado.txt"
-resultado P4c "Token caducado" "401 (proxy de pedidos)" "$c" "$(ok 401 "$c")"
+# P4c Token caducado: al final porque espera unos 3 minutos (ver prueba-token-caducado.sh) ---------
+"$(dirname "$0")/prueba-token-caducado.sh"
 
 rm -f /tmp/cuerpo.$$ /tmp/cab.$$
 echo; echo "Resumen en $RES"

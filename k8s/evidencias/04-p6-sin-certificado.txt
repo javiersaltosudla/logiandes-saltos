@@ -1,0 +1,23 @@
+Pod intruso (espacio de nombres intruso, SIN sidecar ni certificado de la malla):
+http://facturacion.logiandes.svc.cluster.local:8080/facturas/1 -> ConnectionResetError [Errno 104] Connection reset by peer
+http://pedidos-api.logiandes.svc.cluster.local:8000/healthz -> ConnectionResetError [Errno 104] Connection reset by peer
+
+Contadores del proxy de facturacion (facturacion-79cc497b7d-mxv6r) ANTES:
+
+DESPUES:
+
+
+Politica efectiva sobre facturacion:
+Pod: facturacion-79cc497b7d-mxv6r
+   Pod Revision: default
+   Pod Ports: 8080 (servicio)
+--------------------
+Service: facturacion
+   Port: http 8080/HTTP targets pod port 8080
+RBAC policies: ns[logiandes]-policy[denegar-todo]-rule[0], ns[logiandes]-policy[facturacion]-rule[0]
+--------------------
+Effective PeerAuthentication:
+   Workload mTLS mode: STRICT
+Applied PeerAuthentication:
+   default.logiandes
+Skipping Gateway information (no ingress gateway pods)

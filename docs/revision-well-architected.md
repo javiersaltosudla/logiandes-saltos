@@ -60,7 +60,7 @@ Integración asíncrona con RabbitMQ y SAGA del pedido (detalle en `services/evi
 
 Hito sugerido en AWS Well-Architected Tool: «T5 - Integración asíncrona».
 
-## Actualización Tarea 6 (2026-12-19)
+## Actualización Tarea 6 (2026-12-13)
 Borde seguro y comunicación Zero Trust: k3s con Istio (mTLS estricto y autorización por identidad), Keycloak (OIDC) y Nginx con ModSecurity y OWASP CRS (detalle en `k8s/evidencias/`, en `docs/seguridad/modelo-amenazas.md` y en el informe de la Tarea 6). Pilar de seguridad.
 
 | Riesgo | Pregunta | Estado tras la Tarea 6 | Evidencia |

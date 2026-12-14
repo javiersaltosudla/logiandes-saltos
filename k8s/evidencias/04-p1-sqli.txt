@@ -1,0 +1,13 @@
+Solicitud: GET https://api.logiandes.local:8443/api/pedidos?id=1' OR '1'='1   (X-Prueba: P1-sqli, sin token)
+Respuesta: HTTP 403
+Registro de auditoria de ModSecurity (reglas del CRS que actuaron):
+unique_id=17972090119.130487 http_code=403
+  regla 932240: Remote Command Execution: Unix Command Injection evasion attempt detected
+  regla 942100: SQL Injection Attack Detected via libinjection
+  regla 942130: SQL Injection Attack: SQL Boolean-based attack detected
+  regla 942180: Detects basic SQL authentication bypass attempts 1/3
+  regla 942330: Detects classic SQL injection probings 1/3
+  regla 942370: Detects classic SQL injection probings 2/3
+  regla 942390: SQL Injection Attack
+  regla 942520: Detects basic SQL authentication bypass attempts 4.0/4
+  regla 949110: Inbound Anomaly Score Exceeded (Total Score: 5)

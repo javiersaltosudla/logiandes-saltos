@@ -1,0 +1,62 @@
+== Pods de logiandes (contenedores, cuenta de servicio, estado)
+credito-7bf649b7fd-mcq7v          credito          istio-proxy,servicio,  Running
+credito-relevo-db8d5fd4-pq8wz     credito-relevo   istio-proxy,servicio,  Running
+despacho-57c7b7c4f6-t4kbp         despacho         istio-proxy,servicio,  Running
+despacho-relevo-844ccf659d-9xlg5  despacho-relevo  istio-proxy,servicio,  Running
+facturacion-79cc497b7d-mxv6r      facturacion      istio-proxy,servicio,  Running
+facturacion-79cc497b7d-wzw7n      facturacion      istio-proxy,servicio,  Running
+notificaciones-58bb7b88dd-lh8qw   notificaciones   istio-proxy,servicio,  Running
+orquestador-54ffcb9979-crxr9      orquestador      istio-proxy,servicio,  Running
+pedidos-api-5d98c75fd4-gp5mh      pedidos-api      istio-proxy,servicio,  Running
+pedidos-relevo-7bf6979ddd-zt82z   pedidos-relevo   istio-proxy,servicio,  Running
+rastreo-85b5c6b68b-s9d5p          rastreo          istio-proxy,servicio,  Running
+rastreo-85b5c6b68b-snd66          rastreo          istio-proxy,servicio,  Running
+
+== Pods del borde
+NAME                      READY   STATUS    RESTARTS   AGE     IP           NODE   NOMINATED NODE   READINESS 
+gateway-d667788b5-v8l7x   2/2     Running   0          4m20s   10.42.0.20   k8s1   <none>           <none>
+
+== Sincronizacion de los proxies con istiod
+NAME                                           CLUSTER        ISTIOD                      VERSION     SUBSCRIBED TYPES
+credito-7bf649b7fd-mcq7v.logiandes             Kubernetes     istiod-759ddc4798-4dhss     1.32.1      4 (CDS,LDS,EDS,RDS)
+credito-relevo-db8d5fd4-pq8wz.logiandes        Kubernetes     istiod-759ddc4798-4dhss     1.32.1      4 (CDS,LDS,EDS,RDS)
+despacho-57c7b7c4f6-t4kbp.logiandes            Kubernetes     istiod-759ddc4798-4dhss     1.32.1      4 (CDS,LDS,EDS,RDS)
+despacho-relevo-844ccf659d-9xlg5.logiandes     Kubernetes     istiod-759ddc4798-4dhss     1.32.1      4 (CDS,LDS,EDS,RDS)
+facturacion-79cc497b7d-mxv6r.logiandes         Kubernetes     istiod-759ddc4798-4dhss     1.32.1      4 (CDS,LDS,EDS,RDS)
+facturacion-79cc497b7d-wzw7n.logiandes         Kubernetes     istiod-759ddc4798-4dhss     1.32.1      4 (CDS,LDS,EDS,RDS)
+gateway-d667788b5-v8l7x.borde                  Kubernetes     istiod-759ddc4798-4dhss     1.32.1      4 (CDS,LDS,EDS,RDS)
+notificaciones-58bb7b88dd-lh8qw.logiandes      Kubernetes     istiod-759ddc4798-4dhss     1.32.1      4 (CDS,LDS,EDS,RDS)
+orquestador-54ffcb9979-crxr9.logiandes         Kubernetes     istiod-759ddc4798-4dhss     1.32.1      4 (CDS,LDS,EDS,RDS)
+pedidos-api-5d98c75fd4-gp5mh.logiandes         Kubernetes     istiod-759ddc4798-4dhss     1.32.1      4 (CDS,LDS,EDS,RDS)
+pedidos-relevo-7bf6979ddd-zt82z.logiandes      Kubernetes     istiod-759ddc4798-4dhss     1.32.1      4 (CDS,LDS,EDS,RDS)
+rastreo-85b5c6b68b-s9d5p.logiandes             Kubernetes     istiod-759ddc4798-4dhss     1.32.1      4 (CDS,LDS,EDS,RDS)
+rastreo-85b5c6b68b-snd66.logiandes             Kubernetes     istiod-759ddc4798-4dhss     1.32.1      4 (CDS,LDS,EDS,RDS)
+
+== Identidad SPIFFE y vigencia del certificado de cada servicio (SVID X.509)
+credito: critical     URI:spiffe://cluster.local/ns/logiandes/sa/credito notBefore=Dec 13 17:26:57 2026 GMT notAfter=Dec 14 17:28:57 2026 GMT 
+credito-relevo: critical     URI:spiffe://cluster.local/ns/logiandes/sa/credito-relevo notBefore=Dec 13 17:26:58 2026 GMT notAfter=Dec 14 17:28:58 2026 GMT 
+despacho: critical     URI:spiffe://cluster.local/ns/logiandes/sa/despacho notBefore=Dec 13 17:26:58 2026 GMT notAfter=Dec 14 17:28:58 2026 GMT 
+despacho-relevo: critical     URI:spiffe://cluster.local/ns/logiandes/sa/despacho-relevo notBefore=Dec 13 17:26:58 2026 GMT notAfter=Dec 14 17:28:58 2026 GMT 
+facturacion: critical     URI:spiffe://cluster.local/ns/logiandes/sa/facturacion notBefore=Dec 13 17:26:56 2026 GMT notAfter=Dec 14 17:28:56 2026 GMT 
+notificaciones: critical     URI:spiffe://cluster.local/ns/logiandes/sa/notificaciones notBefore=Dec 13 17:26:58 2026 GMT notAfter=Dec 14 17:28:58 2026 GMT 
+orquestador: critical     URI:spiffe://cluster.local/ns/logiandes/sa/orquestador notBefore=Dec 13 17:26:57 2026 GMT notAfter=Dec 14 17:28:57 2026 GMT 
+pedidos-api: critical     URI:spiffe://cluster.local/ns/logiandes/sa/pedidos-api notBefore=Dec 13 17:26:58 2026 GMT notAfter=Dec 14 17:28:58 2026 GMT 
+pedidos-relevo: critical     URI:spiffe://cluster.local/ns/logiandes/sa/pedidos-relevo notBefore=Dec 13 17:27:00 2026 GMT notAfter=Dec 14 17:29:00 2026 GMT 
+rastreo: critical     URI:spiffe://cluster.local/ns/logiandes/sa/rastreo notBefore=Dec 13 17:26:56 2026 GMT notAfter=Dec 14 17:28:56 2026 GMT 
+
+== Politicas de seguridad de Istio
+NAMESPACE   NAME                                           MODE     AGE
+borde       peerauthentication.security.istio.io/default   STRICT   14m
+logiandes   peerauthentication.security.istio.io/default   STRICT   14m
+
+NAMESPACE   NAME                                                   AGE
+logiandes   requestauthentication.security.istio.io/jwt-keycloak   14m
+
+NAMESPACE   NAME                                                 ACTION   AGE
+logiandes   authorizationpolicy.security.istio.io/denegar-todo            14m
+logiandes   authorizationpolicy.security.istio.io/facturacion    ALLOW    14m
+logiandes   authorizationpolicy.security.istio.io/pedidos-api    ALLOW    14m
+
+== Analisis de configuracion (istioctl analyze)
+
+✔ No validation issues found when analyzing namespace: logiandes.

@@ -5,3 +5,13 @@ useDefault = true
 [[allowlists]]
 description = "Nombres de colas de reintento en routing_key de topologia.json; no son secretos"
 regexes = ['''^q\.[a-z-]+\.reintento\.(5s|30s|2m)$''']
+
+[[allowlists]]
+description = "Evidencias de la Tarea 6: lineas de registro de Nginx (id = $request_id, 32 hex) y la linea de la prueba P8 (URL de la API); no contienen secretos"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^k8s/evidencias/[^/]+\.txt$''']
+regexes = [
+  '''rt=[0-9.]+ host=[a-z.]+ id=[0-9a-f]{32} limite=''',
+  '''^GET https://api\.logiandes\.local:8443/api/pedidos/[0-9]+/factura con token de integracion-farmasur -> HTTP [0-9]{3}$''',
+]

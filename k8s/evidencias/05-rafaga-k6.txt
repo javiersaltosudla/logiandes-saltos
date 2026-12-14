@@ -1,0 +1,8 @@
+solicitudes              5997
+tasa_lograda_rps         199.2
+respuestas_200           318
+respuestas_429           5679
+respuestas_otras         0
+latencia_200_p95_ms      204.5
+latencia_429_p95_ms      151.2
+latencia_total_p95_ms    157.1

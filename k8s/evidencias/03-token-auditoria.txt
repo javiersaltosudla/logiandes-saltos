@@ -1,0 +1,13 @@
+Token de integracion-auditoria: eyJhbGciOiJSUzI1NiIsInR5... (1003 caracteres; no se muestra completo)
+{
+  "iss": "https://auth.logiandes.local:8443/realms/logiandes",
+  "aud": "api-pedidos",
+  "azp": "integracion-auditoria",
+  "sub": "94772071-dba5-40c1-b3cf-a501990973d3",
+  "exp": 1797185616,
+  "iat": 1797185316,
+  "vida_s": 300,
+  "roles": [
+    "auditor"
+  ]
+}

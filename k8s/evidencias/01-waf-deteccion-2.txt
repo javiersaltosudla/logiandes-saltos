@@ -1,0 +1,27 @@
+== Modo del WAF: DetectionOnly | BLOCKING_PARANOIA=1, DETECTION_PARANOIA=2 | 2026-12-14T00:39:31Z
+Resultado por metodo y codigo HTTP:
+  GET 200            20
+  GET factura 200    5
+  POST 201           60
+Pedidos creados: 60 (ejemplo: [246, 247, 248] )
+
+== Analisis del registro de auditoria
+Transacciones en el registro de auditoria: 49  (codigos HTTP: {204: 49})
+
+Regla    PL  Veces Prueba  Mensaje                                                                 Campo(s) / Ruta(s)
+942200   2      38      0  Detects MySQL comment-/space-obfuscated injections and backtick termin  {'ARGS:json.direccion': 33, 'ARGS:json.observaciones': 5} {'POST /api/pedidos': 38}
+                          dato: Matched Data: , edificio 'Torres del Norte', piso 3 found within MATCHED_VARS:ARGS:json.di
+942440   2      20      0  SQL Comment Sequence Detected                                           {'ARGS:json.observaciones': 10, 'ARGS:json.direccion': 10} {'POST /api/pedidos': 20}
+                          dato: Matched Data: --  found within MATCHED_VARS:ARGS:json.observaciones: Llamar al 0991234567 
+942131   2      10      0  SQL Injection Attack: SQL Boolean-based attack detected                 {'ARGS:json.observaciones': 10} {'POST /api/pedidos': 10}
+                          dato: Matched Data:  demora > 30 found within ARGS:json.observaciones: Ventana de entrega: 10:00
+932236   2       5      0  Remote Command Execution: Unix Command Injection (command without evas  {'ARGS:json.observaciones': 5} {'POST /api/pedidos': 5}
+                          dato: Matched Data: ; su  found within ARGS:json.observaciones: Si no hay nadie, dejar el paquet
+941320   2       5      0  Possible XSS Attack Detected - HTML Tag Handler                         {'ARGS:json.observaciones': 5} {'POST /api/pedidos': 5}
+                          dato: Matched Data: <b> found within ARGS:json.observaciones: <b>fr\xc3\xa1gil</b> - manejar con
+
+# Exclusiones propuestas: solo trafico legitimo y reglas de nivel <= 1. REVISE cada una.
+# (ninguna: el trafico legitimo no activo reglas que bloquearian)
+
+# Reglas de nivel > 1 activadas por trafico legitimo (solo deteccion): 932236, 941320, 942131, 942200, 942440
+# Si se subiera el nivel de paranoia de bloqueo, estas reglas tambien bloquearian trafico legitimo.

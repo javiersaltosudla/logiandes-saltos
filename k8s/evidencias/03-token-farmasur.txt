@@ -1,0 +1,13 @@
+Token de integracion-farmasur: eyJhbGciOiJSUzI1NiIsInR5... (1017 caracteres; no se muestra completo)
+{
+  "iss": "https://auth.logiandes.local:8443/realms/logiandes",
+  "aud": "api-pedidos",
+  "azp": "integracion-farmasur",
+  "sub": "c3021d7a-194e-4a42-bb56-186aa7e67b83",
+  "exp": 1797185415,
+  "iat": 1797185295,
+  "vida_s": 120,
+  "roles": [
+    "cliente-corporativo"
+  ]
+}

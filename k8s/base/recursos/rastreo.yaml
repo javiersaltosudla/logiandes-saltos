@@ -1,0 +1,26 @@
+# Requests y limits de rastreo (Tarea 7, Paso 1). Generado por scaling/dimensionar.py: no editar a mano.
+# Origen: valores provisionales (antes de medir)
+# Contenedor "servicio" = aplicacion; las anotaciones fijan los recursos del sidecar istio-proxy.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rastreo
+  namespace: logiandes
+spec:
+  template:
+    metadata:
+      annotations:
+        sidecar.istio.io/proxyCPU: "20m"
+        sidecar.istio.io/proxyCPULimit: "500m"
+        sidecar.istio.io/proxyMemory: "48Mi"
+        sidecar.istio.io/proxyMemoryLimit: "128Mi"
+    spec:
+      containers:
+        - name: servicio
+          resources:
+            requests:
+              cpu: 50m
+              memory: 80Mi
+            limits:
+              cpu: 1000m
+              memory: 160Mi

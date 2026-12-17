@@ -1,0 +1,24 @@
+# KEDA (chart 2.21.1) en el namespace keda.
+#   helm upgrade --install keda kedacore/keda --version 2.21.1 -n keda --create-namespace -f scaling/valores/keda.yaml
+# KEDA registra la API external.metrics.k8s.io y crea por debajo un HPA por cada ScaledObject; ademas
+# hace el paso 0 <-> 1 replicas, que el HPA no puede hacer.
+resources:
+  operator:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 512Mi }
+  metricServer:
+    requests: { cpu: 50m, memory: 96Mi }
+    limits: { cpu: 500m, memory: 384Mi }
+  webhooks:
+    requests: { cpu: 20m, memory: 64Mi }
+    limits: { cpu: 200m, memory: 192Mi }
+# Metricas de KEDA para Prometheus (valor que lee cada escalador, errores de lectura).
+prometheus:
+  operator:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+  metricServer:
+    enabled: true
+    serviceMonitor:
+      enabled: true

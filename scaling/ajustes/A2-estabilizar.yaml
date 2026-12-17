@@ -1,0 +1,21 @@
+# AJUSTE A2 (Paso 5) - "estabilizar". Usar si en Rampa o Sostenida el numero de replicas sube y baja
+# varias veces sin que la carga cambie (oscilacion o flapping).
+# Que cambia: el HPA espera 30 s de recomendaciones altas antes de subir (ignora saltos de una sola
+# medicion), mira 10 min hacia atras antes de bajar y baja de a una replica por minuto.
+# Costo: tarda hasta 30 s mas en reaccionar a un aumento real y mantiene replicas de mas tras un pico.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pedidos-api
+  namespace: logiandes
+spec:
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 30
+    scaleDown:
+      stabilizationWindowSeconds: 600
+      selectPolicy: Min
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 60

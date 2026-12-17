@@ -1,0 +1,73 @@
+#cloud-config
+# Nodo worker de Kubernetes (Tarea 7), procesado con templatefile() desde el modulo kubernetes.
+# Variables: hostname, ssh_public_key, k3s_version, node_ip, server_ip, k3s_token.
+# Instala k3s (la MISMA version que el servidor) como AGENTE: ejecuta pods, pero el plano de control
+# (API, scheduler, base del cluster) sigue solo en k8s1. Se une al servidor con el token compartido.
+
+hostname: ${hostname}
+
+users:
+  - name: deploy
+    shell: /bin/bash
+    groups: [sudo]
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+disable_root: true
+ssh_pwauth: false
+package_update: false
+package_upgrade: false
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/00-logiandes.conf
+    permissions: "0644"
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      AllowUsers deploy
+  - path: /etc/apt/apt.conf.d/99-forzar-ipv4
+    permissions: "0644"
+    content: |
+      Acquire::ForceIPv4 "true";
+  - path: /etc/rancher/k3s/config.yaml
+    permissions: "0600"
+    content: |
+      node-ip: ${node_ip}
+      server: "https://${server_ip}:6443"
+      token: "${k3s_token}"
+  - path: /usr/local/sbin/logiandes-preparar-k3s-agente.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      # Instala el agente k3s ${k3s_version}. Registro: /var/log/logiandes-bootstrap.log
+      set -u
+      LOG=/var/log/logiandes-bootstrap.log
+      log() { echo "[$(date -u +%FT%TZ)] $*" >> "$LOG"; }
+      hostnamectl set-hostname ${hostname}
+      for i in $(seq 1 30); do
+        if apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y jq curl; then break; fi
+        log "Intento $i: sin salida a Internet todavia; se reintenta en 20 s."; sleep 20
+      done
+      # Espera a que la API del servidor responda (el servidor puede tardar unos minutos en instalarse).
+      for i in $(seq 1 60); do
+        if curl -sk --max-time 5 https://${server_ip}:6443/ping >/dev/null; then break; fi
+        log "Intento $i: la API de ${server_ip}:6443 aun no responde; se reintenta en 15 s."; sleep 15
+      done
+      for i in $(seq 1 10); do
+        if curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="${k3s_version}" sh -s - agent; then
+          log "Agente k3s ${k3s_version} instalado y unido a ${server_ip}."
+          log "Bootstrap terminado."
+          exit 0
+        fi
+        log "Intento $i: fallo la instalacion del agente k3s; se reintenta en 30 s."; sleep 30
+      done
+      log "ERROR: no se pudo instalar el agente k3s."
+      exit 1
+
+runcmd:
+  - systemctl restart ssh
+  - /usr/local/sbin/logiandes-preparar-k3s-agente.sh

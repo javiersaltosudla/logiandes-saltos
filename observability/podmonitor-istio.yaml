@@ -1,0 +1,17 @@
+# Metricas de los sidecars de Istio (Envoy) de logiandes y borde: istio_requests_total y
+# istio_request_duration_milliseconds. Son la fuente de las solicitudes/s (HPA, via Prometheus
+# Adapter), del p95 y de la tasa de error del tablero. El puerto 15090 (http-envoy-prom) queda fuera
+# de la captura del sidecar: Prometheus, que no esta en la malla, lo lee aunque el mTLS sea STRICT.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: istio-sidecars
+  namespace: monitoreo
+spec:
+  namespaceSelector:
+    matchNames: ["logiandes", "borde"]
+  selector: {}
+  podMetricsEndpoints:
+    - port: http-envoy-prom
+      path: /stats/prometheus
+      interval: 15s

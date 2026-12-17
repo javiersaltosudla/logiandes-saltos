@@ -85,7 +85,7 @@ output "pg_endpoint_ro" {
 output "ssh_config_datos" {
   description = "Bloque para ~/.ssh/config con los nodos de la capa de datos, el almacenamiento, RabbitMQ y el nodo k3s (ProxyJump por el bastion)."
   value       = <<-EOT
-    %{for k, ip in merge(module.database.pg_private_ips, { for nombre, ip_nodo in { pgproxy = module.database.proxy_ip, pgrestore = module.database.restore_ip, storage = try(module.storage[0].private_ip, ""), mq1 = try(module.messaging[0].private_ips["mq1"], ""), mq2 = try(module.messaging[0].private_ips["mq2"], ""), mq3 = try(module.messaging[0].private_ips["mq3"], ""), k8s1 = try(module.kubernetes[0].private_ip, "") } : nombre => ip_nodo if ip_nodo != "" })~}
+    %{for k, ip in merge(module.database.pg_private_ips, { for nombre, ip_nodo in { pgproxy = module.database.proxy_ip, pgrestore = module.database.restore_ip, storage = try(module.storage[0].private_ip, ""), mq1 = try(module.messaging[0].private_ips["mq1"], ""), mq2 = try(module.messaging[0].private_ips["mq2"], ""), mq3 = try(module.messaging[0].private_ips["mq3"], ""), k8s1 = try(module.kubernetes[0].private_ip, ""), k8s2 = try(module.kubernetes[0].worker_private_ips["k8s2"], "") } : nombre => ip_nodo if ip_nodo != "" })~}
     Host logiandes-${k}
       HostName ${ip}
       User deploy
@@ -139,6 +139,11 @@ output "amqps_endpoints" {
 output "k8s_private_ip" {
   description = "IP privada del nodo k3s (vacio si no existe)."
   value       = try(module.kubernetes[0].private_ip, "")
+}
+
+output "k8s_worker_ips" {
+  description = "Tarea 7: IP privada de cada nodo worker de Kubernetes."
+  value       = try(module.kubernetes[0].worker_private_ips, {})
 }
 
 output "k8s_tunel" {

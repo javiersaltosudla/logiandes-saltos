@@ -1,0 +1,56 @@
+# HPA de pedidos-api (Tarea 7, Paso 2). autoscaling/v2 con DOS metricas; el HPA calcula cuantas
+# replicas pide cada una y se queda con la mayor:
+#   1. CPU del contenedor de la aplicacion (ContainerResource "servicio"), objetivo 60 % del request.
+#      No se usa "Resource" porque sumaria la CPU del sidecar de Istio, que no es la aplicacion.
+#   2. Solicitudes por segundo por pod (http_requests_per_second, del Prometheus Adapter), objetivo 30.
+#      Reacciona a la causa (mas solicitudes) antes de que la CPU lo refleje.
+# minReplicas 2 = N+1: si una replica o un nodo cae, la otra sigue atendiendo mientras se repone.
+# maxReplicas 6 = limite por capacidad (ADR-0014): CPU libre de los dos nodos y conexiones a PostgreSQL
+# (cada replica abre hasta API_POOL + 1 = 7; max_connections = 100 se reparte con los demas servicios).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pedidos-api
+  namespace: logiandes
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: pedidos-api
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: ContainerResource
+      containerResource:
+        name: cpu
+        container: servicio
+        target:
+          type: Utilization
+          averageUtilization: 60
+    - type: Pods
+      pods:
+        metric:
+          name: http_requests_per_second
+        target:
+          type: AverageValue
+          averageValue: "30"
+  # Configuracion de partida (la de la sesion): salida inmediata (comportamiento por defecto del HPA:
+  # hasta duplicar o +4 pods cada 15 s) y entrada prudente (ventana de 300 s y como maximo -50 % por minuto).
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      selectPolicy: Max
+      policies:
+        - type: Percent
+          value: 100
+          periodSeconds: 15
+        - type: Pods
+          value: 4
+          periodSeconds: 15
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      selectPolicy: Max
+      policies:
+        - type: Percent
+          value: 50
+          periodSeconds: 60

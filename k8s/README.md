@@ -33,3 +33,10 @@ k8s/scripts/pruebas-seguridad.sh && k8s/scripts/rafaga.sh
 ```
 
 Nada de `k8s/tls/`, del kubeconfig ni de `~/.logiandes-servicios.env` va a Git.
+
+## Tarea 7 (escalado automático)
+- Dos nodos (k8s1 servidor, k8s2 agente). La imagen `logiandes/servicios:t7` se importa en ambos (`construir-imagen.sh`).
+- `base/11-servicios.yaml`: sondas de arranque, preparación y vida en todos los contenedores; sin `replicas` en pedidos-api, facturación, rastreo y notificaciones (los manejan el HPA y KEDA); nuevo despliegue `facturacion-consulta` (la consulta de facturas, que ya no corre dentro del consumidor).
+- `base/recursos/`: requests y limits por contenedor, generados por `scaling/dimensionar.py`.
+- `borde/`: gateway fijo en k8s1 y exención de la limitación de tasa solo para la IP del generador de carga (`generador-carga.vars`).
+- Objetos de escalado en `scaling/`, pruebas en `load/` y tablero en `observability/`.

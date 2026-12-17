@@ -36,7 +36,7 @@ resource "aws_instance" "app" {
   for_each = local.nodes
 
   ami                         = data.aws_ami.ubuntu.id
-  instance_type               = var.instance_type
+  instance_type               = coalesce(var.app_instance_type, var.instance_type)
   subnet_id                   = each.value.subnet_id
   vpc_security_group_ids      = [var.app_sg_id]
   associate_public_ip_address = false

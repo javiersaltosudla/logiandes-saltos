@@ -54,3 +54,77 @@ resource "aws_vpc_security_group_egress_rule" "k8s_web" {
   from_port         = each.value
   to_port           = each.value
 }
+
+# ---------------------------------------------------------------------------
+# Tarea 7
+#   Nodo <--todo--> nodo (mismo k8s-sg): el agente se une al servidor (6443), la red de pods viaja en
+#     VXLAN de flannel (UDP 8472), el servidor y Prometheus leen el kubelet (10250) y la API de
+#     Kubernetes llega a los servidores de metricas que corren en el otro nodo (adaptador y KEDA).
+#   app-1 --30443--> nodos: el generador de carga k6 llega al borde sin tunel (security group de
+#     aplicacion; el borde aplica TLS, WAF y JWT como a cualquier cliente).
+#   Nodos --15671/15692--> RabbitMQ: KEDA lee la longitud de las colas (API HTTPS de administracion)
+#     y Prometheus lee las metricas (15692).
+# ---------------------------------------------------------------------------
+resource "aws_vpc_security_group_ingress_rule" "entre_nodos" {
+  security_group_id            = aws_security_group.k8s.id
+  description                  = "Trafico entre nodos k3s (API, kubelet, VXLAN de flannel)"
+  referenced_security_group_id = aws_security_group.k8s.id
+  ip_protocol                  = "-1"
+}
+
+resource "aws_vpc_security_group_egress_rule" "entre_nodos" {
+  security_group_id            = aws_security_group.k8s.id
+  description                  = "Trafico entre nodos k3s (API, kubelet, VXLAN de flannel)"
+  referenced_security_group_id = aws_security_group.k8s.id
+  ip_protocol                  = "-1"
+}
+
+resource "aws_vpc_security_group_ingress_rule" "borde_desde_generador" {
+  security_group_id            = aws_security_group.k8s.id
+  description                  = "Borde HTTPS desde los nodos de aplicacion (generador de carga k6)"
+  referenced_security_group_id = var.app_sg_id
+  ip_protocol                  = "tcp"
+  from_port                    = var.nodeport_https
+  to_port                      = var.nodeport_https
+}
+
+resource "aws_vpc_security_group_egress_rule" "generador_hacia_borde" {
+  security_group_id            = var.app_sg_id
+  description                  = "Generador de carga k6 hacia el borde HTTPS de k3s"
+  referenced_security_group_id = aws_security_group.k8s.id
+  ip_protocol                  = "tcp"
+  from_port                    = var.nodeport_https
+  to_port                      = var.nodeport_https
+}
+
+locals {
+  # Las claves del for_each deben conocerse al planificar: dependen de var.acceso_rabbitmq (un booleano
+  # de configuracion), no del ID del security group, que recien existe despues del apply.
+  puertos_rabbitmq = {
+    api      = { port = 15671, desc = "API HTTPS de RabbitMQ (KEDA)" }
+    metricas = { port = 15692, desc = "Metricas de RabbitMQ (Prometheus)" }
+  }
+  hacia_rabbitmq = { for k, v in local.puertos_rabbitmq : k => v if var.acceso_rabbitmq }
+}
+
+resource "aws_vpc_security_group_egress_rule" "k8s_hacia_rabbitmq" {
+  for_each = local.hacia_rabbitmq
+
+  security_group_id            = aws_security_group.k8s.id
+  description                  = "${each.value.desc} desde los nodos k3s"
+  referenced_security_group_id = var.mq_sg_id
+  ip_protocol                  = "tcp"
+  from_port                    = each.value.port
+  to_port                      = each.value.port
+}
+
+resource "aws_vpc_security_group_ingress_rule" "rabbitmq_desde_k8s" {
+  for_each = local.hacia_rabbitmq
+
+  security_group_id            = var.mq_sg_id
+  description                  = "${each.value.desc} desde los nodos k3s"
+  referenced_security_group_id = aws_security_group.k8s.id
+  ip_protocol                  = "tcp"
+  from_port                    = each.value.port
+  to_port                      = each.value.port
+}

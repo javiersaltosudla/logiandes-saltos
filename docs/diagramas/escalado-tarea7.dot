@@ -1,0 +1,40 @@
+// Arquitectura de escalado de la Tarea 7. Generar con: dot -Tpng -Gdpi=150 escalado-tarea7.dot -o escalado-tarea7.png
+digraph escalado {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.35; ranksep=0.45; newrank=true;
+  node [fontname="Helvetica", fontsize=13, shape=box, style="rounded,filled", fillcolor="#ffffff"];
+  edge [fontname="Helvetica", fontsize=11, color="#555555"];
+
+  k6 [label="app-1 · k6 v2.4\nrampa · pico · sostenida", fillcolor="#eeeeee"];
+  borde [label="Borde (Tarea 6)\nTLS · WAF · JWT\n1 réplica, fijo en k8s1", fillcolor="#f3e5f5"];
+  api [label="pedidos-api\n2 … 6 réplicas", fillcolor="#e3f1e5", penwidth=2, color="#2e7d32"];
+  pg [label="PostgreSQL\nmax_connections 100", fillcolor="#f4dfe3"];
+  mq [label="RabbitMQ\n(colas de la SAGA)", fillcolor="#e1eef4"];
+  fact [label="facturación\n0 … 6 réplicas", fillcolor="#e3f1e5", penwidth=2, color="#2e7d32"];
+  ras [label="rastreo\n1 … 4 réplicas", fillcolor="#e3f1e5", penwidth=2, color="#2e7d32"];
+  noti [label="notificaciones\n0 … 4 réplicas", fillcolor="#e3f1e5", penwidth=2, color="#2e7d32"];
+
+  hpa [label="HPA (autoscaling/v2)\nCPU del contenedor 60 %\n30 solicitudes/s por pod", fillcolor="#e3eaf6"];
+  adapter [label="Prometheus Adapter\n+ metrics-server", fillcolor="#e3eaf6"];
+  prom [label="Prometheus (cada 15 s)\n+ Grafana", fillcolor="#fff8e1"];
+  keda [label="KEDA · ScaledObjects\nlongitud de cola por réplica\n20 · 100 · 50", fillcolor="#e3eaf6"];
+
+  { rank=same; api; hpa; }
+  { rank=same; keda; pg; mq; }
+  { rank=same; k6; prom; }
+  { rank=same; borde; adapter; }
+  { rank=same; fact; ras; noti; }
+
+  k6 -> borde [label="HTTPS\nPOST /api/pedidos", penwidth=2];
+  borde -> api [label="mTLS + JWT", color="#2e7d32", penwidth=2];
+  api -> pg [label="pool por réplica", style=dashed];
+  api -> mq [label="eventos\n(outbox → relevo\n→ orquestador)", style=dashed];
+  mq -> fact; mq -> ras; mq -> noti;
+
+  hpa -> api [label="ajusta réplicas", color="#466bb0", fontcolor="#466bb0", penwidth=1.5];
+  prom -> adapter [style=dotted, label="PromQL"];
+  adapter -> hpa [label="solicitudes/s\ny CPU", style=dotted];
+  api -> prom [label="métricas de los sidecars de Istio, kubelet y RabbitMQ", style=dotted, constraint=false];
+  mq -> keda [label="longitud de cola\n(API HTTPS, solo lectura)", style=dotted, constraint=false];
+  keda -> fact [label="0 ↔ N", color="#466bb0", fontcolor="#466bb0", penwidth=1.5];
+  keda -> ras [color="#466bb0"]; keda -> noti [color="#466bb0"];
+}

@@ -1,0 +1,20 @@
+# Observabilidad como codigo (Tarea 7; se amplia en el Proyecto Final):  kubectl apply -k observability/
+#   - PodMonitor de los sidecars de Istio;
+#   - tablero "LogiAndes - Escalado" de Grafana (ConfigMap con la etiqueta grafana_dashboard=1, que el
+#     sidecar de Grafana carga solo).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoreo
+
+resources:
+  - podmonitor-istio.yaml
+
+generatorOptions:
+  disableNameSuffixHash: true
+  labels:
+    grafana_dashboard: "1"
+
+configMapGenerator:
+  - name: tablero-logiandes-escalado
+    files:
+      - grafana/logiandes-escalado.json

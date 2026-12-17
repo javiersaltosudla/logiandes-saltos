@@ -31,6 +31,7 @@ module "compute" {
   bastion_sg_id       = module.network.bastion_sg_id
   app_sg_id           = module.network.app_sg_id
   instance_type       = var.instance_type
+  app_instance_type   = var.app_instance_type # Tarea 7: app-1 tambien es el generador de carga k6
   nodes_per_zone      = var.nodes_per_zone
   ssh_public_key      = trimspace(file(pathexpand(var.ssh_public_key_path)))
   cloud_init_template = "${path.module}/cloud-init.yaml"
@@ -154,7 +155,7 @@ module "messaging" {
 }
 
 # ---------------------------------------------------------------------------
-# Tarea 6: borde seguro y Zero Trust. Un nodo k3s en la subred de aplicacion de la zona A
+# Tarea 6: borde seguro y Zero Trust (Tarea 7: + nodo worker k8s2 y acceso a la API de RabbitMQ). Un nodo k3s en la subred de aplicacion de la zona A
 # (m7i-flex.large, 8 GiB) con Istio (mTLS estricto), Keycloak (OIDC) y el borde Nginx con
 # ModSecurity y OWASP CRS. Los servicios de la Tarea 5 pasan de Docker Compose a pods; siguen
 # usando el PostgreSQL de la Tarea 3 y el RabbitMQ de la Tarea 5. El borde se usa por tunel SSH.
@@ -174,6 +175,15 @@ module "kubernetes" {
   app_sg_id           = module.network.app_sg_id
   bastion_sg_id       = module.network.bastion_sg_id
   cloud_init_template = "${path.module}/cloud-init-kubernetes.yaml"
+
+  # Tarea 7: segundo nodo (worker) en la zona B, para que el escalado tenga donde crear replicas y
+  # para repartir las replicas entre dos zonas. RabbitMQ: KEDA (15671) y Prometheus (15692).
+  workers = var.enable_k8s_worker ? {
+    k8s2 = { az = var.azs[1], subnet_id = module.network.app_subnet_ids[var.azs[1]], private_ip = "10.0.12.50" }
+  } : {}
+  agent_cloud_init_template = "${path.module}/cloud-init-kubernetes-agente.yaml"
+  acceso_rabbitmq           = var.enable_messaging
+  mq_sg_id                  = try(module.messaging[0].security_group_id, null)
 
   depends_on = [module.network]
 }

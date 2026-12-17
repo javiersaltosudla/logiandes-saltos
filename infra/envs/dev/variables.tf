@@ -144,3 +144,16 @@ variable "k3s_version" {
   type        = string
   default     = "v1.34.13+k3s1"
 }
+
+# --- Tarea 7: escalado automatico ---
+variable "enable_k8s_worker" {
+  description = "Crea el segundo nodo de Kubernetes (k8s2, agente k3s) en la zona B."
+  type        = bool
+  default     = false
+}
+
+variable "app_instance_type" {
+  description = "Tipo de instancia de app-1 y app-2. En la Tarea 7 app-1 ejecuta k6 (hasta 600 usuarios virtuales): c7i-flex.large (2 vCPU, 4 GiB). null = instance_type."
+  type        = string
+  default     = null
+}

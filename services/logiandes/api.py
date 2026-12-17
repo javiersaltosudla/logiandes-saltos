@@ -6,20 +6,32 @@ POST /pedidos {"cliente": "CLI-0001", "destino": "Quito", "total": 120.5,
      en el outbox. No hay escritura dual: la API nunca publica directamente en RabbitMQ.
 GET  /pedidos/<id>          -> estado del pedido y de su SAGA
 GET  /pedidos/<id>/factura  -> facturas del pedido, consultadas al servicio de facturacion (Tarea 6)
-GET  /healthz
+GET  /healthz  (y /vivo)    -> sonda de vida: el proceso responde; no consulta la base
+GET  /listo                -> sonda de preparacion: 200 si el ultimo ping a PostgreSQL funciono
 
 Tarea 6: la API no valida el JWT. Lo valida el proxy de Istio que corre junto a ella
 (RequestAuthentication + AuthorizationPolicy), que ademas copia en cabeceras la identidad del
 llamante (x-jwt-sub, x-jwt-cliente, x-jwt-usuario). La API las registra en cada operacion y las
 guarda en pedidos.creado_por (control de repudio). La llamada a facturacion sale por el proxy con
 mTLS y la identidad de la cuenta de servicio pedidos-api.
+
+Tarea 7 (sondas y escalado):
+  - el servidor HTTP abre el puerto solo despues de que el pool tiene sus conexiones minimas
+    (pool.wait): mientras tanto la startupProbe falla y Kubernetes no envia trafico;
+  - un hilo aparte hace "SELECT 1" cada PING_S segundos con una conexion PROPIA (no del pool): asi la
+    readinessProbe no compite con las solicitudes y no se cae por un pool ocupado bajo carga;
+  - API_POOL (conexiones maximas por replica) se fija en el despliegue: cada replica nueva que crea el
+    HPA abre hasta API_POOL + 1 conexiones a PostgreSQL (max_connections = 100, ADR-0014).
 """
 import json
 import re
+import threading
+import time
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+import psycopg
 from psycopg_pool import ConnectionPool
 
 from . import config
@@ -27,6 +39,9 @@ from .bus import log
 
 FACTURACION_URL = config.env("FACTURACION_URL", "http://facturacion.logiandes.svc.cluster.local:8080")
 MAX_TEXTO = 500  # direccion y observaciones: texto libre acotado
+PING_S = float(config.env("PING_S", "5"))
+FALLAS_PARA_NO_LISTO = 3
+estado = {"listo": False, "fallas": 0}
 
 pool = ConnectionPool(config.conninfo_pg(), min_size=2, max_size=int(config.env("API_POOL", "12")),
                       kwargs={"autocommit": True}, open=True,
@@ -51,8 +66,10 @@ class Manejador(BaseHTTPRequestHandler):
                 "usuario": self.headers.get("x-jwt-usuario", "-")}
 
     def do_GET(self):
-        if self.path == "/healthz":
+        if self.path in ("/healthz", "/vivo"):
             return self.responder(200, {"estado": "ok"})
+        if self.path == "/listo":
+            return self.responder(200 if estado["listo"] else 503, {"listo": estado["listo"]})
         m = re.fullmatch(r"/pedidos/(\d+)/factura", self.path)
         if m:
             return self.factura(int(m.group(1)))
@@ -110,7 +127,32 @@ class Manejador(BaseHTTPRequestHandler):
         pass
 
 
+def vigilar_base():
+    """Ping periodico con una conexion propia; tras 3 fallas seguidas la replica deja de estar lista."""
+    conexion = None
+    while True:
+        try:
+            if conexion is None or conexion.closed:
+                conexion = psycopg.connect(config.conninfo_pg(), autocommit=True)
+            conexion.execute("SELECT 1")
+            if not estado["listo"]:
+                log.info("salud: LISTO (PostgreSQL responde)")
+            estado.update(listo=True, fallas=0)
+        except Exception as e:  # noqa: BLE001
+            estado["fallas"] += 1
+            if conexion is not None:
+                conexion.close()
+            conexion = None
+            if estado["fallas"] >= FALLAS_PARA_NO_LISTO and estado["listo"]:
+                estado["listo"] = False
+                log.warning("salud: NO LISTO (%s fallas seguidas: %s)", estado["fallas"], str(e).splitlines()[0])
+        time.sleep(PING_S)
+
+
 if __name__ == "__main__":
     puerto = int(config.env("API_PUERTO", "8000"))
-    log.info("API de pedidos escuchando en :%s", puerto)
+    pool.wait(timeout=60)  # sin base no se abre el puerto: la startupProbe sigue fallando
+    estado["listo"] = True
+    threading.Thread(target=vigilar_base, daemon=True, name="vigilar-base").start()
+    log.info("API de pedidos escuchando en :%s (pool maximo %s)", puerto, pool.max_size)
     ThreadingHTTPServer(("0.0.0.0", puerto), Manejador).serve_forever()

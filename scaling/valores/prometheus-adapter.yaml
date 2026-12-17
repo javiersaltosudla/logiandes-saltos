@@ -1,0 +1,32 @@
+# Prometheus Adapter (chart 5.4.4): publica en la API custom.metrics.k8s.io la metrica
+# http_requests_per_second de cada pod, que el HPA de pedidos-api usa junto con la CPU.
+#   helm upgrade --install prometheus-adapter prometheus-community/prometheus-adapter --version 5.4.4 \
+#     -n monitoreo -f scaling/valores/prometheus-adapter.yaml
+# Solo se registran reglas "custom": la API metrics.k8s.io (CPU y memoria) la sigue sirviendo el
+# metrics-server de k3s y external.metrics.k8s.io queda para KEDA. Asi no hay dos servidores para la
+# misma API.
+prometheus:
+  url: http://kps-prometheus.monitoreo.svc
+  port: 9090
+metricsRelistInterval: 30s
+logLevel: 2
+resources:
+  requests: { cpu: 50m, memory: 96Mi }
+  limits: { cpu: 300m, memory: 256Mi }
+rules:
+  default: false
+  custom:
+    # Fuente: el sidecar de Istio de cada pod cuenta las solicitudes que RECIBE (reporter="destination")
+    # en istio_requests_total. No hace falta instrumentar la aplicacion y se cuenta exactamente lo que
+    # llega al pod (las sondas de Kubernetes no pasan por ahi).
+    # La regla equivale a la del enunciado (http_server_request_duration_seconds_count): misma idea,
+    # otra serie de origen.
+    - seriesQuery: 'istio_requests_total{namespace!="",pod!="",reporter="destination"}'
+      resources:
+        overrides:
+          namespace: { resource: "namespace" }
+          pod: { resource: "pod" }
+      name:
+        matches: "^istio_requests_total$"
+        as: "http_requests_per_second"
+      metricsQuery: 'sum(rate(<<.Series>>{<<.LabelMatchers>>,reporter="destination"}[1m])) by (<<.GroupBy>>)'

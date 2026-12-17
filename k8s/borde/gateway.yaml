@@ -6,6 +6,10 @@
 #   - El modo del WAF (DetectionOnly u On) vive en k8s/borde/modo-waf.env, versionado en Git; la
 #     ConfigMap borde-modo se genera desde ese archivo (k8s/scripts/modo-waf.sh lo cambia y
 #     reinicia el gateway). El nivel de paranoia de bloqueo es 1 (ADR-0013).
+#   - Tarea 7: el gateway queda fijo en k8s1 (nodeSelector). El Service usa externalTrafficPolicy Local
+#     (conserva la IP del cliente) y el tunel SSH y k6 llegan al NodePort de k8s1: si el pod corriera en
+#     k8s2, k8s1 no tendria a quien entregar esas conexiones. Una replica: el borde no escala en esta
+#     tarea (riesgo anotado en la revision Well-Architected).
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -31,7 +35,14 @@ spec:
         app: gateway
       annotations:
         traffic.sidecar.istio.io/excludeInboundPorts: "8443"
+        # Recursos del sidecar de este pod (Tarea 7): bajo carga reenvia todo el trafico hacia la malla.
+        sidecar.istio.io/proxyCPU: "50m"
+        sidecar.istio.io/proxyCPULimit: "1000m"
+        sidecar.istio.io/proxyMemory: "64Mi"
+        sidecar.istio.io/proxyMemoryLimit: "256Mi"
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: k8s1
       serviceAccountName: gateway
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -45,6 +56,8 @@ spec:
           envFrom:
             - configMapRef:
                 name: borde-modo
+            - configMapRef:
+                name: borde-generador   # GENERADOR_CARGA_IP (Tarea 7)
           env:
             - name: PORT
               value: "8080"

@@ -5,13 +5,26 @@
 #
 # Orden de los controles en cada solicitud a /api/ (fases de Nginx):
 #   1. TLS 1.2/1.3 con el certificado del borde (CA de laboratorio).
-#   2. preaccess: limitacion de tasa por IP (10 solicitudes/s, rafaga de 20) -> 429, y
+#   2. preaccess: limitacion de tasa por IP (10 solicitudes/s, rafaga de 20) -> 429 (salvo la IP del
+#      generador de carga de la Tarea 7), y
 #      ModSecurity + CRS sobre cabeceras, argumentos y cuerpo -> 403 en modo de bloqueo.
 #   3. access: auth_request comprueba que llegue un "Authorization: Bearer ..." -> 401 si falta.
 #   4. proxy hacia pedidos-api por el sidecar de Istio (mTLS con la identidad borde/gateway), donde
 #      el proxy de pedidos-api valida firma, emisor, audiencia, caducidad y rol del JWT (ADR-0012).
 
-limit_req_zone $binary_remote_addr zone=por_ip:10m rate=10r/s;
+# Tarea 7: el generador de carga k6 (app-1) queda EXENTO de la limitacion de tasa, y solo el. Su IP
+# llega en la variable GENERADOR_CARGA_IP (ConfigMap borde-generador, archivo k8s/borde/generador-carga.vars).
+# Para Nginx, una clave vacia no se cuenta en la zona: esa IP no recibe 429, pero SI pasa por TLS, el
+# WAF (OWASP CRS) y la validacion del JWT. Cualquier otra IP sigue limitada a 10 solicitudes/s.
+geo $generador_carga {
+    default 0;
+    ${GENERADOR_CARGA_IP}/32 1;
+}
+map $generador_carga $clave_limite {
+    0 $binary_remote_addr;
+    1 "";
+}
+limit_req_zone $clave_limite zone=por_ip:10m rate=10r/s;
 limit_req_status 429;
 limit_req_log_level warn;
 

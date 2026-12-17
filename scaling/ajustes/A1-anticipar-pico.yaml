@@ -1,0 +1,26 @@
+# AJUSTE A1 (Paso 5) - "anticipar el pico". Usar si en el perfil Pico el p95 supera 400 ms mientras el
+# HPA todavia esta creando replicas (reaccion lenta frente a una subida brusca).
+# Que cambia: objetivos mas bajos (20 solicitudes/s por pod y 50 % de CPU). Cada replica trabaja con mas
+# holgura, de modo que el sistema absorbe el primer minuto del pico mientras llegan las replicas nuevas.
+# Costo: a carga media (50 solicitudes/s) el HPA mantiene 3 replicas en lugar de 2.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pedidos-api
+  namespace: logiandes
+spec:
+  metrics:
+    - type: ContainerResource
+      containerResource:
+        name: cpu
+        container: servicio
+        target:
+          type: Utilization
+          averageUtilization: 50
+    - type: Pods
+      pods:
+        metric:
+          name: http_requests_per_second
+        target:
+          type: AverageValue
+          averageValue: "20"

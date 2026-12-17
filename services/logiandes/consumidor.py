@@ -11,6 +11,11 @@ Garantias que implementa (Paso 2 y Paso 3 de la Tarea 5):
   - errores permanentes (mensaje venenoso): rechazo sin reencolar -> DLQ de inmediato;
   - errores inesperados: rechazo con reencolado; la cola de quorum cuenta las entregas y al superar
     el delivery-limit (5) envia el mensaje a la DLQ.
+
+Tarea 7: puerto de salud (salud.py) para las sondas de Kubernetes. "/listo" responde 200 solo
+mientras el consumidor esta suscrito a su cola. Con KEDA, facturacion y notificaciones pueden
+quedar en cero replicas; al apagarse una replica, los mensajes sin ack vuelven a la cola y los
+procesa otra (entrega al menos una vez + idempotencia).
 """
 import random
 import threading
@@ -21,7 +26,7 @@ import psycopg
 from pika.exceptions import AMQPError
 from psycopg.types.json import Jsonb
 
-from . import config, db
+from . import config, db, salud
 from .bus import ErrorPermanente, ErrorTransitorio, conectar, log, validar
 
 COLAS = {"pedidos": "q.saga-pedidos", "credito": "q.credito", "despacho": "q.despacho",
@@ -132,8 +137,10 @@ class Consumidor:
                 canal.confirm_delivery()
                 canal.basic_qos(prefetch_count=PREFETCH)
                 canal.basic_consume(COLA, self.al_recibir, auto_ack=False)
+                salud.marcar(True, f"suscrito a {COLA}")
                 canal.start_consuming()
             except (AMQPError, OSError) as e:
+                salud.marcar(False, f"sin conexion con RabbitMQ ({e.__class__.__name__})")
                 log.warning("conexion con RabbitMQ perdida (%s); reconectando", e.__class__.__name__)
                 try:
                     conexion.close()
@@ -151,8 +158,11 @@ def estadisticas():
 if __name__ == "__main__":
     if not COLA:
         raise SystemExit(f"Servicio desconocido: {config.SERVICIO}")
+    salud.iniciar()  # Tarea 7: primero las sondas, para que startupProbe vea el proceso vivo
     threading.Thread(target=estadisticas, daemon=True).start()
     if config.SERVICIO == "facturacion" and config.env("PUERTO_CONSULTA", ""):
-        from . import consulta  # Tarea 6: API interna, protegida por la malla de servicios
+        # Tarea 6 (compatibilidad): en la Tarea 7 la consulta corre en su propio despliegue
+        # (facturacion-consulta, python -m logiandes.consulta) para que el consumidor pueda escalar a cero.
+        from . import consulta
         consulta.iniciar(int(config.env("PUERTO_CONSULTA")))
     Consumidor().ejecutar()

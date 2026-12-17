@@ -1,0 +1,30 @@
+# Credenciales de KEDA para leer la longitud de las colas (Tarea 7, Paso 3). NO contiene secretos:
+# apunta al Secret keda-rabbitmq, que crea scaling/crear-secretos-escalado.sh desde
+# ~/.logiandes-servicios.env (fuera de Git).
+# El usuario keda-monitor de RabbitMQ tiene la etiqueta "monitoring" y permisos vacios (^$) en el vhost
+# logiandes: puede LEER estadisticas por la API HTTPS de administracion (15671), pero no publicar,
+# consumir, declarar ni borrar nada. Se usa la API HTTP y no AMQP porque, desde RabbitMQ 4.2.6, la
+# declaracion pasiva de una cola por AMQP exige permiso "configure" sobre esa cola (que tambien
+# permitiria borrarla).
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: rabbitmq-keda
+  namespace: logiandes
+spec:
+  secretTargetRef:
+    - parameter: host        # https://10.0.21.40:15671
+      name: keda-rabbitmq
+      key: host
+    - parameter: username
+      name: keda-rabbitmq
+      key: username
+    - parameter: password
+      name: keda-rabbitmq
+      key: password
+    - parameter: tls         # "enable": valida el certificado de RabbitMQ con la CA de laboratorio
+      name: keda-rabbitmq
+      key: tls
+    - parameter: ca
+      name: keda-rabbitmq
+      key: ca

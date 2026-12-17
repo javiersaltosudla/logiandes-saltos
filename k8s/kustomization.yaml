@@ -1,4 +1,4 @@
-# Despliegue completo de la Tarea 6:  kubectl apply -k k8s/
+# Despliegue completo (Tareas 6 y 7):  kubectl apply -k k8s/
 # Antes: Istio instalado (k8s/scripts/instalar-istio.sh), imagen importada en el nodo
 # (k8s/scripts/construir-imagen.sh) y secretos creados (k8s/scripts/crear-secretos.sh).
 # Los secretos NO estan aqui: se crean desde ~/.logiandes-servicios.env, fuera de Git.
@@ -16,6 +16,21 @@ resources:
   - istio/10-peer-authentication.yaml
   - istio/20-request-authentication.yaml
   - istio/30-authorization-policies.yaml
+
+# Tarea 7: requests y limits de cada contenedor (aplicacion y sidecar), un archivo por despliegue.
+# Los genera scaling/dimensionar.py a partir de mediciones (Paso 1).
+patches:
+  - path: base/recursos/pedidos-api.yaml
+  - path: base/recursos/pedidos-relevo.yaml
+  - path: base/recursos/orquestador.yaml
+  - path: base/recursos/credito.yaml
+  - path: base/recursos/credito-relevo.yaml
+  - path: base/recursos/despacho.yaml
+  - path: base/recursos/despacho-relevo.yaml
+  - path: base/recursos/rastreo.yaml
+  - path: base/recursos/facturacion.yaml
+  - path: base/recursos/facturacion-consulta.yaml
+  - path: base/recursos/notificaciones.yaml
 
 generatorOptions:
   disableNameSuffixHash: true
@@ -38,3 +53,7 @@ configMapGenerator:
     namespace: borde
     envs:
       - borde/modo-waf.env
+  - name: borde-generador
+    namespace: borde
+    envs:
+      - borde/generador-carga.vars

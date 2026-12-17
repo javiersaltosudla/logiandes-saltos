@@ -71,3 +71,32 @@ variable "cloud_init_template" {
   description = "Ruta de la plantilla de cloud-init del nodo."
   type        = string
 }
+
+# --- Tarea 7 ---
+variable "workers" {
+  description = "Nodos worker (agentes k3s): nombre => zona, subred e IP privada fija. Vacio = solo el servidor."
+  type = map(object({
+    az         = string
+    subnet_id  = string
+    private_ip = string
+  }))
+  default = {}
+}
+
+variable "agent_cloud_init_template" {
+  description = "Plantilla cloud-init de los agentes k3s (obligatoria si hay workers)."
+  type        = string
+  default     = ""
+}
+
+variable "acceso_rabbitmq" {
+  description = "Si es true, los nodos pueden leer la API HTTPS de RabbitMQ (15671, KEDA) y sus metricas (15692, Prometheus)."
+  type        = bool
+  default     = false
+}
+
+variable "mq_sg_id" {
+  description = "Security group de RabbitMQ (Tarea 5). Obligatorio si acceso_rabbitmq = true."
+  type        = string
+  default     = null
+}

@@ -1,5 +1,8 @@
-"""API interna de consulta de facturas (Tarea 6). La levanta el consumidor de facturacion en un
-hilo aparte cuando existe PUERTO_CONSULTA. Uso:  SERVICIO=facturacion PUERTO_CONSULTA=8080 ...
+"""API interna de consulta de facturas (Tarea 6).
+Tarea 7: corre en su propio despliegue (facturacion-consulta):  SERVICIO=facturacion python -m logiandes.consulta
+El consumidor de facturacion puede escalar a cero con KEDA; esta API sincrona no, porque pedidos-api
+la llama en linea (GET /api/pedidos/<id>/factura). Por compatibilidad, el consumidor todavia puede
+levantarla en un hilo si existe PUERTO_CONSULTA.
 
 GET /facturas/<pedido_id>  -> facturas emitidas para el pedido
 GET /healthz
@@ -55,3 +58,10 @@ def iniciar(puerto):
     servidor = ThreadingHTTPServer(("0.0.0.0", puerto), Consulta)
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     log.info("consulta de facturas escuchando en :%s", puerto)
+
+
+if __name__ == "__main__":
+    puerto = int(config.env("PUERTO_CONSULTA", "8080"))
+    servidor = ThreadingHTTPServer(("0.0.0.0", puerto), Consulta)
+    log.info("consulta de facturas escuchando en :%s", puerto)
+    servidor.serve_forever()

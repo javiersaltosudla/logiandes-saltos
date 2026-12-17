@@ -1,5 +1,7 @@
 # Servicios de red (ClusterIP). Solo dos servicios reciben llamadas HTTP:
 #   pedidos-api  <- gateway (borde)         facturacion <- pedidos-api (consulta de facturas)
+# Tarea 7: el Service "facturacion" conserva su nombre (FACTURACION_URL no cambia), pero ahora apunta
+# al despliegue facturacion-consulta; el consumidor de facturacion ya no atiende HTTP y puede llegar a cero.
 # El nombre del puerto (http) le indica a Istio que es HTTP: asi aplica politicas de capa 7.
 apiVersion: v1
 kind: Service
@@ -23,10 +25,10 @@ metadata:
   name: facturacion
   namespace: logiandes
   labels:
-    app: facturacion
+    app: facturacion-consulta
 spec:
   selector:
-    app: facturacion
+    app: facturacion-consulta
   ports:
     - name: http
       port: 8080

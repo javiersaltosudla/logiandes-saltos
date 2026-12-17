@@ -3,6 +3,9 @@
 # Cada prueba guarda en k8s/evidencias/04-<id>.txt la solicitud (sin tokens completos), la respuesta
 # y el registro del control que actuo. Al final imprime una tabla esperado/obtenido.
 # Requisitos: WAF en modo On (modo-waf.sh On), tunel abierto, secretos cargados.
+# Tarea 7: la prueba P7 entra al pod de notificaciones, que KEDA puede dejar en cero replicas. Antes de
+# ejecutar este script: kubectl -n logiandes annotate scaledobject notificaciones autoscaling.keda.sh/paused-replicas=1
+# (y despues: kubectl -n logiandes annotate scaledobject notificaciones autoscaling.keda.sh/paused-replicas-).
 set -uo pipefail
 source "$(dirname "$0")/comun.sh"
 RES="$EV/04-resumen-pruebas.txt"; : > "$RES"
@@ -75,7 +78,7 @@ for url in ("http://facturacion.logiandes.svc.cluster.local:8080/facturas/1", "h
     except Exception as e:
         print(url, "->", type(e).__name__, e)'
 ESTAT='pilot-agent request GET stats | grep -E "^listener\.0\.0\.0\.0_15006\.(downstream_cx_total|no_filter_chain_match|server_ssl_socket_factory\.ssl_context_update_by_sds)|ssl\.connection_error|ssl\.handshake" | head -n 8'
-FPOD=$(kubectl -n logiandes get pod -l app=facturacion -o jsonpath='{.items[0].metadata.name}')
+FPOD=$(kubectl -n logiandes get pod -l app=facturacion-consulta -o jsonpath='{.items[0].metadata.name}')
 antes=$(kubectl -n logiandes exec "$FPOD" -c istio-proxy -- sh -c "$ESTAT")
 sal=$(kubectl -n intruso run intruso --image=docker.io/logiandes/servicios:t6 --image-pull-policy=Never \
       --restart=Never --rm -i --quiet --command -- python -c "$SONDA" 2>&1)
@@ -94,7 +97,7 @@ t0=$(desde)
 sal=$(kubectl -n logiandes exec deploy/notificaciones -c servicio -- python -c "$SONDA" 2>&1); espera
 { echo "Desde el pod de notificaciones (identidad cluster.local/ns/logiandes/sa/notificaciones, con mTLS):"; echo "$sal"
   echo; echo "Registro del proxy de facturacion:"
-  kubectl -n logiandes logs --tail=-1 -l app=facturacion -c istio-proxy --since-time="$t0" --prefix | grep -E '" 403 ' | tail -n 3
+  kubectl -n logiandes logs --tail=-1 -l app=facturacion-consulta -c istio-proxy --since-time="$t0" --prefix | grep -E '" 403 ' | tail -n 3
 } > "$EV/04-p7-identidad.txt"
 case "$sal" in *facturas/1*403*) r=OK;; *) r=REVISAR;; esac
 resultado P7 "Identidad no autorizada (notificaciones)" "403 (AuthorizationPolicy)" "$(echo "$sal" | grep facturas | grep -o '403' | head -1)" "$r"
@@ -103,7 +106,7 @@ resultado P7 "Identidad no autorizada (notificaciones)" "403 (AuthorizationPolic
 t0=$(desde); c=$("${CURL[@]}" "$API/pedidos/$PEDIDO/factura" -H "Authorization: Bearer $TF" -H 'X-Prueba: P8-factura'); espera
 { echo "GET $API/pedidos/$PEDIDO/factura con token de integracion-farmasur -> HTTP $c"; cat /tmp/cuerpo.$$; echo
   echo "Registro del proxy de facturacion (llamada de pedidos-api):"
-  kubectl -n logiandes logs --tail=-1 -l app=facturacion -c istio-proxy --since-time="$t0" --prefix | grep '/facturas/' | tail -n 2
+  kubectl -n logiandes logs --tail=-1 -l app=facturacion-consulta -c istio-proxy --since-time="$t0" --prefix | grep '/facturas/' | tail -n 2
 } > "$EV/04-p8-ruta-permitida.txt"
 resultado P8 "Control: pedidos-api -> facturacion" "200" "$c" "$(ok 200 "$c")"
 

@@ -1,11 +1,12 @@
 #cloud-config
 # Nodo k3s de la Tarea 6, procesado con templatefile() desde el modulo kubernetes.
-# Variables: hostname, ssh_public_key, k3s_version, node_ip, nodeport_https.
+# Variables: hostname, ssh_public_key, k3s_version, node_ip, nodeport_https, k3s_token (Tarea 7).
 # Instala k3s (version fija) como servidor de un solo nodo:
 #   - sin Traefik ni ServiceLB: el borde es Nginx con ModSecurity, publicado como NodePort;
 #   - secretos de Kubernetes cifrados en reposo (--secrets-encryption);
 #   - kubeconfig solo para root (0600); kubectl se usa desde WSL por un tunel SSH.
 # Istio, Keycloak y los servicios se instalan despues desde WSL (carpeta k8s/ del repositorio).
+# Tarea 7: token fijo (generado por OpenTofu) para que el agente k8s2 se una al cluster.
 
 hostname: ${hostname}
 
@@ -47,6 +48,7 @@ write_files:
         - traefik
         - servicelb
       write-kubeconfig-mode: "0600"
+      token: "${k3s_token}"
       secrets-encryption: true
       service-node-port-range: "30000-32767"
   - path: /usr/local/sbin/logiandes-preparar-k3s.sh

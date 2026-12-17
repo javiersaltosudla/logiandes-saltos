@@ -1,0 +1,20 @@
+# Objetos de escalado de la Tarea 7:  kubectl apply -k scaling/
+# Requisitos: KEDA y el Prometheus Adapter instalados (scaling/instalar-plataforma.sh) y el Secret
+# keda-rabbitmq creado (scaling/crear-secretos-escalado.sh).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - hpa-pedidos-api.yaml
+  - keda/trigger-auth.yaml
+  - keda/facturacion.yaml
+  - keda/rastreo.yaml
+  - keda/notificaciones.yaml
+
+# Paso 5: ajustes. scaling/aplicar-ajuste.sh <A1|A2|A3> quita el "#" de la linea del ajuste elegido y
+# aplica de nuevo. El ajuste que quede activo es la configuracion final (ADR-0014).
+patches: []
+#  - path: ajustes/A1-anticipar-pico.yaml        # AJUSTE A1
+#  - path: ajustes/A2-estabilizar.yaml           # AJUSTE A2
+#  - path: ajustes/A3-facturacion.yaml           # AJUSTE A3
+#  - path: ajustes/A3-notificaciones.yaml        # AJUSTE A3

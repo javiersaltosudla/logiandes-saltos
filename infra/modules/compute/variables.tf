@@ -49,6 +49,12 @@ variable "instance_type" {
   default     = "t3.micro"
 }
 
+variable "app_instance_type" {
+  description = "Tarea 7: tipo de instancia solo para los nodos de aplicacion (app-1 ejecuta k6). null = instance_type."
+  type        = string
+  default     = null
+}
+
 variable "nodes_per_zone" {
   description = "Numero de nodos de aplicacion por zona."
   type        = number

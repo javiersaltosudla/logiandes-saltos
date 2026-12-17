@@ -40,3 +40,10 @@ enable_messaging = true
 # NAT Gateway (enable_nat_gateway = true). El almacenamiento de la Tarea 4 no se usa: deje
 # enable_storage = false. Ruta nueva del repo1 de pgBackRest: pgbackrest_repo_path = "/logiandes/dev-t6".
 enable_kubernetes = true
+
+# --- Tarea 7: escalado automatico ---
+# Segundo nodo de Kubernetes (k8s2, m7i-flex.large) en la zona B: el escalado necesita donde crear replicas.
+enable_k8s_worker = true
+# app-1 ejecuta k6 (generador de carga): c7i-flex.large (2 vCPU, 4 GiB). El bastion sigue en instance_type.
+app_instance_type = "c7i-flex.large"
+# Ruta nueva del repo1 de pgBackRest (el cluster de datos se vuelve a crear): pgbackrest_repo_path = "/logiandes/dev-t7"

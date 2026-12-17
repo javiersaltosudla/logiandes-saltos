@@ -1,0 +1,14 @@
+# AJUSTE A3 (Paso 5) - "menos arranques en frio" para facturacion. Usar si el consumidor baja a cero y vuelve
+# a arrancar varias veces durante una prueba (por ejemplo, despertado por los reintentos que vuelven
+# de las colas de espera de 5 s, 30 s y 2 min).
+# Que cambia: espera 5 min sin mensajes antes de bajar a cero (antes 2 min) y consulta la cola cada 5 s
+# (antes 10 s), de modo que despierta antes cuando llega trabajo.
+# Costo: una replica encendida 3 minutos mas despues de cada rafaga y el doble de consultas a la API de RabbitMQ.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: facturacion
+  namespace: logiandes
+spec:
+  cooldownPeriod: 300
+  pollingInterval: 5

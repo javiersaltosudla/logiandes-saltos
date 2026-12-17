@@ -54,7 +54,7 @@ metadata:
 spec:
   selector:
     matchLabels:
-      app: facturacion
+      app: facturacion-consulta   # Tarea 7: la consulta de facturas tiene su propio despliegue
   action: ALLOW
   rules:
     - from:

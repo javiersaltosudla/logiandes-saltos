@@ -6,6 +6,9 @@ la misma fila a la vez), publica cada mensaje con mandatory=True en un canal en 
 y marca enviado_en SOLO de los mensajes que el broker confirmo. Si el relevo cae despues de publicar
 y antes de marcar, el mensaje se publicara otra vez con el mismo message_id: la entrega resultante
 es «al menos una vez» y la deduplicacion la hacen los consumidores idempotentes.
+
+Tarea 7: puerto de salud (salud.py). "/listo" responde 200 mientras al menos un hilo tiene un canal
+abierto con RabbitMQ.
 """
 import json
 import threading
@@ -13,7 +16,7 @@ import time
 
 from pika.exceptions import AMQPError, NackError, UnroutableError
 
-from . import config, db
+from . import config, db, salud
 from .bus import conectar, log, propiedades
 
 HILOS = int(config.env("RELEVO_HILOS", "4"))
@@ -21,6 +24,14 @@ LOTE = int(config.env("RELEVO_LOTE", "50"))
 PAUSA = float(config.env("RELEVO_PAUSA", "0.2"))
 total = {"publicados": 0, "rechazados": 0}
 bloqueo = threading.Lock()
+canales_abiertos = set()  # hilos con canal abierto (para la sonda /listo)
+
+
+def anotar_canal(numero, abierto):
+    with bloqueo:
+        (canales_abiertos.add if abierto else canales_abiertos.discard)(numero)
+        n = len(canales_abiertos)
+    salud.marcar(n > 0, f"{n}/{HILOS} hilos con canal abierto")
 
 
 def hilo(numero):
@@ -37,8 +48,10 @@ def hilo(numero):
                 conexion = conectar()
                 canal = conexion.channel()
                 canal.confirm_delivery()  # cada basic_publish espera el ack (o nack) del broker
+                anotar_canal(numero, True)
             except (AMQPError, OSError) as e:
                 log.warning("relevo %s: no se pudo abrir el canal (%s)", numero, e.__class__.__name__)
+                anotar_canal(numero, False)
                 canal = None
                 time.sleep(2)
                 continue
@@ -64,6 +77,7 @@ def hilo(numero):
                     except (AMQPError, OSError) as e:
                         log.warning("relevo %s: conexion perdida (%s); se marcan %s confirmados", numero,
                                     e.__class__.__name__, len(enviados))
+                        anotar_canal(numero, False)
                         canal = None
                         break
                 if enviados:
@@ -86,6 +100,7 @@ def hilo(numero):
                 else:
                     time.sleep(PAUSA)
             except (AMQPError, OSError):
+                anotar_canal(numero, False)
                 canal = None
 
 
@@ -97,6 +112,7 @@ def estadisticas():
 
 if __name__ == "__main__":
     log.info("relevo del outbox de %s con %s hilos (lote %s)", config.SERVICIO, HILOS, LOTE)
+    salud.iniciar()
     for n in range(HILOS):
         threading.Thread(target=hilo, args=(n,), daemon=True).start()
     estadisticas()

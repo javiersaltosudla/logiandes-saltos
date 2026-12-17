@@ -92,3 +92,14 @@ metadata:
   labels:
     app: notificaciones
 automountServiceAccountToken: false
+---
+# Tarea 7: la consulta de facturas corre en su propio despliegue y tiene su propia identidad.
+# La AuthorizationPolicy "facturacion" la aplica a este despliegue (solo pedidos-api puede llamarlo).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: facturacion-consulta
+  namespace: logiandes
+  labels:
+    app: facturacion-consulta
+automountServiceAccountToken: false

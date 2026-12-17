@@ -1,0 +1,37 @@
+# ScaledObject de notificaciones (Tarea 7, Paso 3): escala por la longitud de la cola q.notificaciones.
+# Minimo 0: los avisos al cliente no tienen un plazo estricto y la cola los conserva mientras la
+# replica arranca. Valor 50: el trabajo por mensaje es corto (registro del aviso).
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: notificaciones
+  namespace: logiandes
+spec:
+  scaleTargetRef:
+    name: notificaciones
+  minReplicaCount: 0
+  maxReplicaCount: 4
+  pollingInterval: 10        # cada cuantos segundos KEDA consulta la cola (y despierta desde cero)
+  cooldownPeriod: 120         # segundos sin mensajes antes de bajar de 1 a 0 (solo aplica con minimo 0)
+  fallback:                  # si KEDA no puede leer la cola 3 veces seguidas, deja 1 replica(s)
+    failureThreshold: 3
+    replicas: 1
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:              # entre 1 y N replicas manda el HPA que KEDA crea por debajo
+        scaleDown:
+          stabilizationWindowSeconds: 120
+          policies:
+            - type: Percent
+              value: 50
+              periodSeconds: 60
+  triggers:
+    - type: rabbitmq
+      metadata:
+        protocol: http
+        vhostName: logiandes
+        queueName: q.notificaciones
+        mode: QueueLength
+        value: "50"          # mensajes pendientes (listos + sin confirmar) por replica
+      authenticationRef:
+        name: rabbitmq-keda

@@ -1,0 +1,103 @@
+# kube-prometheus-stack (chart 96.2.2) en el namespace monitoreo, ajustado a k3s con dos nodos de 2 vCPU.
+#   helm upgrade --install kps prometheus-community/kube-prometheus-stack --version 96.2.2 \
+#     -n monitoreo --create-namespace -f scaling/valores/kube-prometheus-stack.yaml
+# Incluye Prometheus (con su operador), Grafana, kube-state-metrics (replicas, estado de los pods y del
+# HPA) y node-exporter. No se instala Alertmanager: las alertas por SLO llegan en el Proyecto Final.
+fullnameOverride: kps
+
+alertmanager:
+  enabled: false
+
+# k3s integra el controller-manager, el scheduler, kube-proxy y etcd en un solo proceso: no hay
+# endpoints separados que leer. Se desactivan para que no aparezcan objetivos caidos.
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+kubeEtcd:
+  enabled: false
+defaultRules:
+  rules:
+    etcd: false
+    kubeControllerManager: false
+    kubeSchedulerAlerting: false
+    kubeSchedulerRecording: false
+    kubeProxy: false
+
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 15s          # el enunciado pide registrar cada 15 s o menos
+    evaluationInterval: 15s
+    retention: 3d
+    retentionSize: 5GB
+    # Lee todos los PodMonitor/ServiceMonitor/PrometheusRule del cluster, no solo los del chart.
+    podMonitorSelectorNilUsesHelmValues: false
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests:
+        cpu: 200m
+        memory: 768Mi
+      limits:
+        cpu: "1"
+        memory: 1536Mi
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: local-path     # aprovisionador local de k3s (disco del nodo)
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 6Gi
+    # RabbitMQ de la Tarea 5 (fuera del cluster): metricas por nodo y longitud de cada cola.
+    additionalScrapeConfigs:
+      - job_name: rabbitmq
+        static_configs:
+          - targets: ["10.0.21.40:15692", "10.0.22.40:15692", "10.0.21.41:15692"]
+            labels: { cluster: logiandes-mq }
+      - job_name: rabbitmq-colas
+        metrics_path: /metrics/detailed
+        params:
+          family: [queue_coarse_metrics]
+          vhost: [logiandes]
+        static_configs:
+          - targets: ["10.0.21.40:15692", "10.0.22.40:15692", "10.0.21.41:15692"]
+            labels: { cluster: logiandes-mq }
+
+prometheusOperator:
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { cpu: 300m, memory: 256Mi }
+
+kube-state-metrics:
+  resources:
+    requests: { cpu: 20m, memory: 64Mi }
+    limits: { cpu: 200m, memory: 192Mi }
+
+prometheus-node-exporter:
+  resources:
+    requests: { cpu: 20m, memory: 32Mi }
+    limits: { cpu: 200m, memory: 96Mi }
+
+grafana:
+  # Usuario y contrasena desde el secreto grafana-admin (lo crea scaling/crear-secretos-escalado.sh;
+  # nada de esto va a Git). Se abre con: kubectl -n monitoreo port-forward svc/kps-grafana 3000:80
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
+  resources:
+    requests: { cpu: 50m, memory: 192Mi }
+    limits: { cpu: 500m, memory: 384Mi }
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard     # carga los tableros de observability/ (ConfigMap con esta etiqueta)
+      labelValue: "1"
+      searchNamespace: ALL
+  grafana.ini:
+    analytics:
+      check_for_updates: false
+      reporting_enabled: false

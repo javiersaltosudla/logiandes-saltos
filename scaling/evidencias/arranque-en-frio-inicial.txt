@@ -1,0 +1,10 @@
+Arranque en frio de facturacion (inicial) - 2026-12-18T23:59:45Z
+t=0.0 s     pedido 36606 creado (facturacion en 0 replicas)
+t= 15.2 s   KEDA pide 1 replica(s)
+t= 19.0 s   factura emitida
+RESUMEN inicial: KEDA reacciona en 15.169561411 s; pod listo en ? s; factura en 18.963663516 s
+== Eventos del despliegue
+LAST SEEN   TYPE     REASON              OBJECT                   MESSAGE
+22m         Normal   ScalingReplicaSet   deployment/facturacion   Scaled down replica set facturacion-859d45748c from 1 to 0
+2m48s       Normal   ScalingReplicaSet   deployment/facturacion   Scaled down replica set facturacion-7b9bbd4c45 from 1 to 0
+8s          Normal   ScalingReplicaSet   deployment/facturacion   Scaled up replica set facturacion-7b9bbd4c45 from 0 to 1

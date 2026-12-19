@@ -45,6 +45,10 @@ Abrir http://localhost:8080. (Si se utiliza PowerShell, reemplazar `$PWD` por `$
 - ADR-0008 Almacenamiento de objetos con PGSTY Silo (MinIO archivado)
 - ADR-0009 Coordinación de la SAGA del pedido: orquestación (Parallel Saga)
 - ADR-0010 Broker de mensajería: RabbitMQ 4.x con colas de quórum
+- ADR-0011 Malla de servicios: Istio 1.32 con sidecar y mTLS estricto
+- ADR-0012 Ubicación de la validación del JWT: en el proxy de la malla junto a cada servicio
+- ADR-0013 OWASP CRS en bloqueo con nivel de paranoia 1 y exclusiones acotadas
+- ADR-0014 Estrategia de escalado automático: HPA para la API y KEDA para los consumidores
 
 ## Infraestructura (Tarea 2)
 Requisitos: OpenTofu >= 1.10, AWS CLI v2 con credenciales configuradas y una clave `~/.ssh/logiandes_ed25519`.
@@ -100,3 +104,24 @@ services/scripts/prueba-fallas.sh && services/scripts/verificar.sh services/evid
 - `docs/adr/0011` a `0013`: malla de servicios, ubicación de la validación del JWT y nivel de paranoia del CRS.
 - `docs/seguridad/modelo-amenazas.md`: modelo STRIDE inicial y actualizado.
 - `docs/diagramas/seguridad-tarea6.png`: arquitectura de seguridad (borde, identidad y malla).
+
+## Escalado automático (Tarea 7)
+Dos nodos k3s (k8s1 y k8s2). La API de pedidos escala con un HPA (CPU del contenedor y solicitudes/s por pod, vía Prometheus Adapter) y los consumidores de facturación, rastreo y notificaciones con KEDA (longitud de su cola en RabbitMQ; facturación y notificaciones pueden bajar a cero). Requests y limits medidos con carga real. Pruebas de rampa, pico y sostenida con k6 desde app-1, a través del borde de la Tarea 6. Decisión en ADR-0014.
+
+| Ruta | Descripción |
+|---|---|
+| `scaling/` | HPA, ScaledObjects y TriggerAuthentication de KEDA, valores de Helm (kube-prometheus-stack, Prometheus Adapter, KEDA), ajustes del Paso 5 y scripts (instalación, secretos, dimensionamiento, capacidad, arranque en frío) |
+| `load/` | Perfiles de k6 (humo, moderada, rampa, pico, sostenida), registro cada 15 s, resumen y resultados |
+| `observability/` | PodMonitor de los sidecars de Istio y tablero «LogiAndes - Escalado» de Grafana como código |
+| `k8s/base/recursos/` | Requests y limits de cada contenedor (generados por `scaling/dimensionar.py`) |
+
+```bash
+k8s/scripts/herramientas.sh                       # + Helm
+scaling/crear-secretos-escalado.sh && source ~/.logiandes-servicios.env
+scaling/instalar-plataforma.sh                    # Prometheus, Grafana, Prometheus Adapter, KEDA, observability/
+load/preparar-generador.sh                        # k6 en app-1 y prueba de humo
+load/ejecutar.sh moderada && scaling/dimensionar.py --desde ... --hasta ...   # Paso 1
+kubectl apply -k k8s && kubectl apply -k scaling  # Pasos 1 a 3
+load/ejecutar.sh rampa|pico|sostenida             # Paso 4
+scaling/aplicar-ajuste.sh A4 && load/ejecutar.sh pico ajuste-A4   # Paso 5
+```

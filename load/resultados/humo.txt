@@ -1,0 +1,21 @@
+perfil                   humo
+etiqueta                 
+id                       humo
+tasa_media               50
+pedidos_enviados         301
+tasa_lograda_rps         20
+respuestas_201           301
+respuestas_4xx           0
+respuestas_5xx           0
+sin_respuesta            0
+errores_token            0
+tasa_error_pct           0
+p50_ms                   20.9
+p95_ms                   85
+p99_ms                   117.2
+max_ms                   1097.8
+iteraciones_descartadas  0
+vus_max                  20
+duracion_s               15
+cumple_p95               true
+cumple_error             true

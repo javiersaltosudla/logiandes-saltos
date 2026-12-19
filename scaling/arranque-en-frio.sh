@@ -11,8 +11,10 @@ source "$(dirname "$0")/../k8s/scripts/comun.sh"
 ET="${1:-inicial}"; OUT="$RAIZ/scaling/evidencias/arranque-en-frio-$ET.txt"
 rep() { kubectl -n logiandes get deploy facturacion -o jsonpath="{.spec.replicas} {.status.readyReplicas}"; }
 marca "Esperando a que facturacion este en 0 replicas (hasta 10 min)..."
-for _ in $(seq 1 120); do read -r spec _ <<< "$(rep) x"; [ "${spec:-1}" = "0" ] && break; sleep 5; done
-[ "$(rep | cut -d' ' -f1)" = "0" ] || { echo "facturacion no bajo a 0: revise cooldownPeriod y la cola q.facturacion"; exit 1; }
+# Cero de verdad: el despliegue en 0 Y ningun pod vivo (un pod en Terminating todavia consume mensajes).
+pods() { kubectl -n logiandes get pods -l app=facturacion --no-headers 2>/dev/null | wc -l; }
+for _ in $(seq 1 120); do read -r spec _ <<< "$(rep) x"; [ "${spec:-1}" = "0" ] && [ "$(pods)" = "0" ] && break; sleep 5; done
+[ "$(rep | cut -d' ' -f1)" = "0" ] && [ "$(pods)" = "0" ] || { echo "facturacion no bajo a 0 (o quedan pods terminando): revise cooldownPeriod y la cola q.facturacion"; exit 1; }
 T=$(token integracion-farmasur)
 {
 echo "Arranque en frio de facturacion ($ET) - $(date -u +%FT%TZ)"

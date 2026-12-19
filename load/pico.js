@@ -2,7 +2,7 @@
 // 2 min 30 s arriba, vuelta a 50/s y 6 min para observar la recuperacion y la bajada de replicas.
 // Representa a un cliente corporativo que carga cientos de pedidos de golpe o un pico tipo Black
 // Friday (x5, Sesion 12). Mide la velocidad de reaccion del escalado.
-import { crearPedido, resumen, UMBRALES, TENDENCIAS, MEDIA } from './comun.js';
+import { crearPedido, tokenInicial, resumen, UMBRALES, TENDENCIAS, MEDIA } from './comun.js';
 export const options = {
   scenarios: { pico: { executor: 'ramping-arrival-rate', startRate: MEDIA, timeUnit: '1s',
     preAllocatedVUs: 200, maxVUs: 600,
@@ -10,5 +10,6 @@ export const options = {
       { target: MEDIA, duration: '10s' }, { target: MEDIA, duration: '6m' } ] } },
   thresholds: UMBRALES, summaryTrendStats: TENDENCIAS,
 };
-export default function () { crearPedido('pico'); }
+export function setup() { return tokenInicial(); }
+export default function (datos) { crearPedido('pico', datos); }
 export function handleSummary(data) { return resumen(data, 'pico'); }

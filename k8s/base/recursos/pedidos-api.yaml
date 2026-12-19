@@ -1,5 +1,5 @@
 # Requests y limits de pedidos-api (Tarea 7, Paso 1). Generado por scaling/dimensionar.py: no editar a mano.
-# Origen: valores provisionales (antes de medir)
+# Origen: medicion 2026-12-18T23:10:22Z a 2026-12-18T23:20:26Z (carga moderada)
 # Contenedor "servicio" = aplicacion; las anotaciones fijan los recursos del sidecar istio-proxy.
 apiVersion: apps/v1
 kind: Deployment
@@ -10,17 +10,17 @@ spec:
   template:
     metadata:
       annotations:
-        sidecar.istio.io/proxyCPU: "50m"
+        sidecar.istio.io/proxyCPU: "40m"
         sidecar.istio.io/proxyCPULimit: "1000m"
-        sidecar.istio.io/proxyMemory: "64Mi"
+        sidecar.istio.io/proxyMemory: "40Mi"
         sidecar.istio.io/proxyMemoryLimit: "128Mi"
     spec:
       containers:
         - name: servicio
           resources:
             requests:
-              cpu: 150m
-              memory: 96Mi
+              cpu: 65m
+              memory: 48Mi
             limits:
               cpu: 1000m
-              memory: 192Mi
+              memory: 128Mi

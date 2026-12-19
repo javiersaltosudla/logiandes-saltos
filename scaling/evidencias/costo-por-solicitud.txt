@@ -1,0 +1,1 @@
+ventana=2026-12-18T23:10:22Z..2026-12-18T23:20:26Z rps=49.98 cpu_app_pedidos_api_m=60.4 costo_ms_cpu_por_solicitud=1.209

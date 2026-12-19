@@ -76,10 +76,12 @@ def main():
                 hasta_max = (f["_t"] - disparo["_t"]).total_seconds()
                 break
 
-    deseadas = serie("hpa_api_deseadas")
-    distintos = [x for i, x in enumerate(deseadas) if i == 0 or x != deseadas[i - 1]]
-    sentidos = [1 if b > a_ else -1 for a_, b in zip(distintos, distintos[1:])]
-    cambios = sum(1 for s1, s2 in zip(sentidos, sentidos[1:]) if s1 != s2)
+    def cambios_de_sentido(valores):
+        distintos = [x for i, x in enumerate(valores) if i == 0 or x != valores[i - 1]]
+        sentidos = [1 if b > a_ else -1 for a_, b in zip(distintos, distintos[1:])]
+        return sum(1 for s1, s2 in zip(sentidos, sentidos[1:]) if s1 != s2), distintos
+
+    cambios, _ = cambios_de_sentido(serie("hpa_api_deseadas"))
     oscila = "No" if cambios <= 1 else f"Sí ({cambios} cambios de sentido)"
 
     p95_pod = max(serie("p95_api_ms", carga) or [0])
@@ -90,7 +92,8 @@ def main():
     print(f"== Resumen: {k6.get('perfil')} ({k6.get('etiqueta')})  {a.inicio} -> {a.fin_carga}")
     print(f"k6 (extremo a extremo): {k6['pedidos_enviados']} pedidos, {k6['tasa_lograda_rps']}/s, p95 {k6['p95_ms']} ms, "
           f"p99 {k6['p99_ms']} ms, error {k6['tasa_error_pct']} %, 5xx {k6['respuestas_5xx']}, sin respuesta "
-          f"{k6['sin_respuesta']}, descartadas por k6 {k6['iteraciones_descartadas']}, VUs max {k6['vus_max']}")
+          f"{k6['sin_respuesta']}, sin token {k6.get('pedidos_sin_token', 0)}, descartadas por k6 {k6['iteraciones_descartadas']}, "
+          f"VUs max {k6['vus_max']}")
     print(f"pedidos-api: replicas listas {rmin} a {rmax}; disparo "
           f"{disparo['hora_utc'] if disparo else 'no hubo'}; reaccion {reaccion if reaccion is not None else '-'} s; "
           f"hasta el maximo {hasta_max if hasta_max is not None else '-'} s; oscilacion: {oscila}")
@@ -98,7 +101,10 @@ def main():
           f"CPU maxima de un nodo {cpu_nodo:.0f} %; pods en Pending (maximo) {pend}")
     for d in ("facturacion", "rastreo", "notificaciones"):
         s = serie(f"listas_{d}")
-        print(f"{d}: replicas listas {int(min(s)) if s else '-'} a {int(max(s)) if s else '-'}")
+        c, seq = cambios_de_sentido(serie(f"deseadas_{d}"))
+        osc = "no" if c <= 1 else f"SI, {c} cambios de sentido"
+        print(f"{d}: replicas listas {int(min(s)) if s else '-'} a {int(max(s)) if s else '-'}; "
+              f"oscilacion: {osc} ({' -> '.join(str(int(x)) for x in seq)})")
     for q in ("saga-pedidos", "credito", "despacho", "rastreo", "facturacion", "notificaciones"):
         s = serie(f"cola_{q}")
         vacia = None

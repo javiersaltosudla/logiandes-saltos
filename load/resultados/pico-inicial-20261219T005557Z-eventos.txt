@@ -1,0 +1,63 @@
+== HPA y ScaledObjects al terminar
+NAME                                                          REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-facturacion      Deployment/facturacion      <unknown>/20 (avg)   1         6         0          85m
+horizontalpodautoscaler.autoscaling/keda-hpa-notificaciones   Deployment/notificaciones   <unknown>/50 (avg)   1         4         0          86m
+horizontalpodautoscaler.autoscaling/keda-hpa-rastreo          Deployment/rastreo          0/100 (avg)          1         4         1          86m
+horizontalpodautoscaler.autoscaling/pedidos-api               Deployment/pedidos-api      cpu: 1%/60%, 0/30    2         6         2          93m
+
+NAME                                  SCALETARGETKIND      SCALETARGETNAME   MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS   AGE
+scaledobject.keda.sh/facturacion      apps/v1.Deployment   facturacion       0     6     True    False    False      False    rabbitmq   rabbitmq-keda     86m
+scaledobject.keda.sh/notificaciones   apps/v1.Deployment   notificaciones    0     4     True    False    False      False    rabbitmq   rabbitmq-keda     86m
+scaledobject.keda.sh/rastreo          apps/v1.Deployment   rastreo           1     4     True    False    False      False    rabbitmq   rabbitmq-keda     86m
+
+== Eventos de escalado (HPA) desde el inicio
+Events:
+  Type    Reason             Age                  From                       Message
+  ----    ------             ----                 ----                       -------
+  Normal  SuccessfulRescale  48m (x2 over 68m)    horizontal-pod-autoscaler  New size: 3; reason: pods metric http_requests_per_second above target
+  Normal  SuccessfulRescale  15m                  horizontal-pod-autoscaler  New size: 3; reason: cpu container resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  14m (x3 over 66m)    horizontal-pod-autoscaler  New size: 4; reason: pods metric http_requests_per_second above target
+  Normal  SuccessfulRescale  7m20s (x3 over 56m)  horizontal-pod-autoscaler  New size: 3; reason: All metrics below target
+  Normal  SuccessfulRescale  7m5s (x3 over 55m)   horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+
+== Eventos de los despliegues que escalan
+37m         Normal    ScalingReplicaSet            deployment/rastreo                                Scaled down replica set rastreo-5d7c8d7bf6 from 4 to 3
+37m         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-rastreo          New size: 3; reason: All metrics below target
+37m         Normal    ScalingReplicaSet            deployment/rastreo                                Scaled down replica set rastreo-5d7c8d7bf6 from 3 to 2
+35m         Normal    ScalingReplicaSet            deployment/rastreo                                Scaled up replica set rastreo-5d7c8d7bf6 from 1 to 2
+35m         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-rastreo          New size: 2; reason: external metric s0-rabbitmq-q-rastreo(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: rastreo,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+18m         Normal    ScalingReplicaSet            deployment/notificaciones                         Scaled up replica set notificaciones-f6984458 from 0 to 1
+18m         Normal    ScalingReplicaSet            deployment/facturacion                            Scaled up replica set facturacion-7b9bbd4c45 from 0 to 1
+18m         Normal    ScalingReplicaSet            deployment/notificaciones                         Scaled up replica set notificaciones-f6984458 from 1 to 4
+18m         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-notificaciones   New size: 4; reason: external metric s0-rabbitmq-q-notificaciones(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: notificaciones,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+18m         Normal    ScalingReplicaSet            deployment/facturacion                            Scaled up replica set facturacion-7b9bbd4c45 from 1 to 5
+18m         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-facturacion      New size: 5; reason: external metric s0-rabbitmq-q-facturacion(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: facturacion,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+18m         Normal    ScalingReplicaSet            deployment/rastreo                                Scaled up replica set rastreo-5d7c8d7bf6 from 1 to 4
+16m         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-notificaciones   New size: 2; reason: All metrics below target
+16m         Normal    ScalingReplicaSet            deployment/notificaciones                         Scaled down replica set notificaciones-f6984458 from 4 to 2
+16m         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-facturacion      New size: 2; reason: All metrics below target
+16m         Normal    ScalingReplicaSet            deployment/facturacion                            Scaled down replica set facturacion-7b9bbd4c45 from 5 to 2
+15m         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-notificaciones   New size: 1; reason: All metrics below target
+15m         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-facturacion      New size: 1; reason: All metrics below target
+15m         Normal    ScalingReplicaSet            deployment/facturacion                            Scaled down replica set facturacion-7b9bbd4c45 from 2 to 1
+15m         Normal    ScalingReplicaSet            deployment/notificaciones                         Scaled down replica set notificaciones-f6984458 from 2 to 1
+15m         Normal    SuccessfulRescale            horizontalpodautoscaler/pedidos-api               New size: 3; reason: cpu container resource utilization (percentage of request) above target
+15m         Normal    ScalingReplicaSet            deployment/pedidos-api                            Scaled up replica set pedidos-api-6c6df554d7 from 2 to 3
+15m         Normal    ScalingReplicaSet            deployment/rastreo                                Scaled up replica set rastreo-5d7c8d7bf6 from 2 to 4
+14m         Normal    ScalingReplicaSet            deployment/pedidos-api                            Scaled up replica set pedidos-api-6c6df554d7 from 3 to 4
+14m         Normal    SuccessfulRescale            horizontalpodautoscaler/pedidos-api               New size: 4; reason: pods metric http_requests_per_second above target
+9m23s       Normal    ScalingReplicaSet            deployment/rastreo                                Scaled down replica set rastreo-5d7c8d7bf6 from 3 to 1
+8m38s       Normal    ScalingReplicaSet            deployment/rastreo                                Scaled up replica set rastreo-5d7c8d7bf6 from 1 to 3
+8m38s       Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-rastreo          New size: 3; reason: external metric s0-rabbitmq-q-rastreo(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: rastreo,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+8m23s       Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-rastreo          New size: 4; reason: external metric s0-rabbitmq-q-rastreo(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: rastreo,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+8m23s       Normal    ScalingReplicaSet            deployment/rastreo                                Scaled up replica set rastreo-5d7c8d7bf6 from 3 to 4
+7m20s       Normal    SuccessfulRescale            horizontalpodautoscaler/pedidos-api               New size: 3; reason: All metrics below target
+7m20s       Normal    ScalingReplicaSet            deployment/pedidos-api                            Scaled down replica set pedidos-api-6c6df554d7 from 4 to 3
+7m5s        Normal    ScalingReplicaSet            deployment/pedidos-api                            Scaled down replica set pedidos-api-6c6df554d7 from 3 to 2
+7m5s        Normal    SuccessfulRescale            horizontalpodautoscaler/pedidos-api               New size: 2; reason: All metrics below target
+6m22s       Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-rastreo          New size: 2; reason: All metrics below target
+6m22s       Normal    ScalingReplicaSet            deployment/rastreo                                Scaled down replica set rastreo-5d7c8d7bf6 from 4 to 2
+5m22s       Normal    ScalingReplicaSet            deployment/rastreo                                Scaled down replica set rastreo-5d7c8d7bf6 from 2 to 1
+5m22s       Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-rastreo          New size: 1; reason: All metrics below target
+2m22s       Normal    ScalingReplicaSet            deployment/notificaciones                         Scaled down replica set notificaciones-f6984458 from 1 to 0
+2m21s       Normal    ScalingReplicaSet            deployment/facturacion                            Scaled down replica set facturacion-7b9bbd4c45 from 1 to 0

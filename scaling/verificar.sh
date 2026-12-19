@@ -9,8 +9,7 @@ case "${1:-metricas}" in
   metricas)
     echo "== kubectl top (metrics-server de k3s)"; kubectl top nodes; kubectl top pods -n logiandes --containers | head -n 14
     echo "== Objetivos de Prometheus por trabajo (activos / caidos)"
-    kubectl -n monitoreo exec sts/prometheus-kps-prometheus -c prometheus -- \
-      wget -qO- 'http://127.0.0.1:9090/api/v1/targets?state=active' | \
+    kubectl get --raw '/api/v1/namespaces/monitoreo/services/kps-prometheus:9090/proxy/api/v1/targets?state=active' | \
       jq -r '.data.activeTargets | group_by(.scrapePool) | .[] | "\(.[0].scrapePool)  arriba=\([.[]|select(.health=="up")]|length) caidos=\([.[]|select(.health!="up")]|length)"'
     echo "== Metrica del adaptador: http_requests_per_second por pod de logiandes"
     kubectl get --raw "/apis/custom.metrics.k8s.io/v1beta1/namespaces/logiandes/pods/*/http_requests_per_second" | \

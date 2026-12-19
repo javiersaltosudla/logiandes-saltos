@@ -1,0 +1,8 @@
+== HPA y ScaledObjects al terminar
+No resources found in logiandes namespace.
+
+== Eventos de escalado (HPA) desde el inicio
+Error from server (NotFound): horizontalpodautoscalers.autoscaling "pedidos-api" not found
+
+== Eventos de los despliegues que escalan
+20m         Normal   ScalingReplicaSet   deployment/pedidos-api              Scaled up replica set pedidos-api-6b95bd6bd8 from 1 to 2

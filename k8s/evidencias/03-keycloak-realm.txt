@@ -12,9 +12,9 @@ integracion-auditoria  confidencial  codigo=false  credenciales_cliente=true   p
 integracion-farmasur   confidencial  codigo=false  credenciales_cliente=true   password_grant=false  implicito=false  pkce=-     vida_token=120    audiencia=api-pedidos
 portal-clientes        publico       codigo=true   credenciales_cliente=false  password_grant=false  implicito=false  pkce=S256  vida_token=realm  audiencia=api-pedidos
 == Roles del realm
-auditor              Solo lectura
 cliente-corporativo  Cliente que crea y consulta sus pedidos
 despachador          Operador que consulta y gestiona pedidos
+auditor              Solo lectura
 == Usuarios y sus roles
 cliente1                                 cliente-corporativo
 despachador1                             despachador

@@ -1,0 +1,30 @@
+# AJUSTE A4 (Paso 5) - "estabilizar rastreo". Se agrega tras el pico inicial: las replicas de rastreo
+# cambiaron de sentido 7 veces en 12 minutos (1 -> 4 -> 2 -> 4 -> 2 -> 1 -> 3 -> 1 -> 3 -> 4 -> 2 -> 1)
+# mientras la API y los demas consumidores subieron y bajaron una sola vez.
+# Causa: la cola q.rastreo recibe rafagas cortas (eventos pedido.* de casi todos los pedidos); el HPA que
+# KEDA crea por debajo sube de inmediato con cada rafaga y baja tras 120 s, asi que sigue al ruido.
+# Que cambia: para subir exige 30 s de recomendaciones altas y sube de a 2 replicas cada 30 s; para bajar
+# mira 5 min hacia atras y baja de a 1 replica por minuto.
+# Costo: hasta 30 s mas para reaccionar a una subida real (rastreo tiene 30 s de SLO, pero nunca baja de 1
+# replica) y replicas encendidas unos minutos mas tras cada rafaga.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: rastreo
+  namespace: logiandes
+spec:
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 30
+          policies:
+            - type: Pods
+              value: 2
+              periodSeconds: 30
+        scaleDown:
+          stabilizationWindowSeconds: 300
+          policies:
+            - type: Pods
+              value: 1
+              periodSeconds: 60

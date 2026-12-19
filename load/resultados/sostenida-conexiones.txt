@@ -1,0 +1,32 @@
+nodo     CPU asign. CPU pedida CPU libre | RAM asign. RAM pedida RAM libre
+k8s1          2000m      1445m      555m |     7776Mi     2060Mi    5716Mi
+k8s2          2000m      1515m      485m |     7776Mi     2424Mi    5352Mi
+Pods en Pending: 0 
+Cada replica de pedidos-api pide 105m de CPU y 88Mi (aplicacion + sidecar).
+Replicas actuales: 4. Caben 9 replicas mas en el espacio libre -> maximo por CPU/RAM = 13.
+Recuerde: los consumidores de KEDA compiten por el mismo espacio libre cuando escalan.
+
+Presupuesto de conexiones a PostgreSQL en el peor caso (todos los maximos a la vez):
+   42  pedidos-api (HPA max 6) x (API_POOL 6 + 1 ping)
+   12  relevos (3 despliegues x 4 hilos)
+    3  orquestador, credito, despacho (1 c/u)
+   14  facturacion (KEDA max 6) + rastreo (max 4) + notificaciones (max 4)
+    4  facturacion-consulta (2 replicas, conexion por consulta, estimado)
+   15  Keycloak (pool propio, estimado)
+  ---
+   90  de max_connections = 100 (3 reservadas para superusuario) -> margen 7
+
+== Conexiones reales en el primario (pg1), por usuario
+      usename       | conexiones 
+--------------------+------------
+ svc_pedidos        |         30
+ svc_credito        |          5
+ svc_despacho       |          5
+ postgres           |          3
+ keycloak           |          3
+ svc_rastreo        |          2
+ svc_notificaciones |          1
+ svc_facturacion    |          1
+(8 rows)
+
+total=50 de max_connections=100

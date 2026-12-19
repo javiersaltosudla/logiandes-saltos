@@ -17,5 +17,5 @@ load/preparar-generador.sh                        # k6 en app-1 y prueba de humo
 load/ejecutar.sh moderada && scaling/dimensionar.py --desde ... --hasta ...   # Paso 1
 kubectl apply -k k8s && kubectl apply -k scaling  # Pasos 1 a 3
 load/ejecutar.sh rampa|pico|sostenida             # Paso 4
-scaling/aplicar-ajuste.sh A1|A2|A3 && load/ejecutar.sh pico ajuste-A1   # Paso 5
+scaling/aplicar-ajuste.sh A4 && load/ejecutar.sh pico ajuste-A4   # Paso 5
 ```

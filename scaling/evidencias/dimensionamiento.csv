@@ -1,0 +1,12 @@
+despliegue,p95_cpu_app_m,p95_mem_app_Mi,p95_cpu_sidecar_m,p95_mem_sidecar_Mi,req_cpu_app_m,req_mem_app_Mi,lim_cpu_app_m,lim_mem_app_Mi,req_cpu_sidecar_m,req_mem_sidecar_Mi,lim_cpu_sidecar_m,lim_mem_sidecar_Mi
+pedidos-api,32.6,30.3,35.2,32.7,65,48,1000,128,40,40,1000,128
+pedidos-relevo,102.2,31.1,33.5,34.8,105,48,1000,128,35,48,500,128
+orquestador,90.2,27.3,42.6,31.7,95,48,1000,128,45,40,500,128
+credito,47.0,27.5,21.3,32.7,50,48,1000,128,25,40,500,128
+credito-relevo,43.4,31.0,18.6,32.0,45,48,1000,128,20,40,500,128
+despacho,48.5,27.5,21.3,31.2,50,48,1000,128,25,40,500,128
+despacho-relevo,38.1,31.0,15.5,32.1,40,48,1000,128,20,40,500,128
+rastreo,90.9,27.3,42.5,31.7,95,48,1000,128,45,40,500,128
+facturacion,50.3,27.6,21.0,33.0,55,48,1000,128,25,40,500,128
+facturacion-consulta,0.3,26.5,1.6,34.2,10,48,1000,128,10,40,500,128
+notificaciones,48.1,27.5,22.1,32.0,50,48,1000,128,25,40,500,128

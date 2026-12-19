@@ -1,0 +1,22 @@
+2026-12-19T00:49:53Z
+NAME   CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k8s1   690m         34%      2792Mi          35%         
+k8s2   250m         12%      2150Mi          27%         
+NAMESPACE      NAME                                               CPU(cores)   MEMORY(bytes)   
+logiandes      rastreo-5d7c8d7bf6-7zg8r                           132m         57Mi            
+logiandes      orquestador-79dfb5f74b-xnj6p                       130m         57Mi            
+logiandes      notificaciones-f6984458-4z4hc                      129m         56Mi            
+logiandes      facturacion-7b9bbd4c45-lkxlg                       129m         57Mi            
+logiandes      pedidos-relevo-b5746d6b4-bnl7d                     113m         61Mi            
+monitoreo      prometheus-kps-prometheus-0                        48m          660Mi           
+logiandes      credito-relevo-58b8bf7d98-ch4k9                    27m          63Mi            
+logiandes      credito-5cdb4bf799-bdgm6                           23m          60Mi            
+logiandes      despacho-relevo-d855d4644-69z28                    14m          61Mi            
+monitoreo      kps-grafana-79ddff7d86-vbwr6                       13m          429Mi           
+keda           keda-operator-metrics-apiserver-5854fc76cc-6frs8   3m           39Mi            
+keda           keda-operator-769dc988-t6hj5                       3m           50Mi            
+logiandes      pedidos-api-6c6df554d7-v5pt4                       3m           66Mi            
+kube-system    metrics-server-74c8c4d68b-f97ph                    3m           22Mi            
+NAME          REFERENCE                TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+pedidos-api   Deployment/pedidos-api   cpu: 1%/60%, 0/30   2         6         2          68m
+q.saga-pedidos: maximo 44262; fin de la carga 00:39:35Z; bajo de 20 mensajes a las 00:52:05Z (750 s); ritmo aprox. 59 eventos/s

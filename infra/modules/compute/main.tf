@@ -62,6 +62,11 @@ resource "aws_instance" "app" {
   }
 
   tags = { Name = "${var.name}-${each.key}", Role = "app", Zone = each.value.az }
+
+  # Tarea 7: una imagen nueva de Ubuntu no debe recrear la VM (cambiaria IP y estado).
+  lifecycle {
+    ignore_changes = [ami]
+  }
 }
 
 # ---------------------------------------------------------------------------
@@ -95,6 +100,11 @@ resource "aws_instance" "bastion" {
   }
 
   tags = { Name = "${var.name}-bastion", Role = "bastion" }
+
+  # Tarea 7: una imagen nueva de Ubuntu no debe recrear la VM (cambiaria IP y estado).
+  lifecycle {
+    ignore_changes = [ami]
+  }
 }
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,41 @@
+# Experimento 4 (opcional), parte permanente: proteccion de la unica llamada sincrona entre servicios
+# (pedidos-api -> facturacion, GET /facturas/{id}).
+#   - timeout de 1 s en la malla: si facturacion tarda, pedidos-api recibe 504 rapido y no acumula hilos;
+#   - sin reintentos automaticos (un reintento sobre un servicio lento solo agrega carga);
+#   - outlierDetection (disyuntor por replica): una replica que devuelve 5 errores 5xx seguidos sale del
+#     balanceo 30 s; nunca se expulsa mas de la mitad de las replicas.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: facturacion
+  namespace: logiandes
+spec:
+  hosts:
+    - facturacion.logiandes.svc.cluster.local
+  http:
+    - route:
+        - destination:
+            host: facturacion.logiandes.svc.cluster.local
+            port:
+              number: 8080
+      timeout: 1s
+      retries:
+        attempts: 0
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: facturacion
+  namespace: logiandes
+spec:
+  host: facturacion.logiandes.svc.cluster.local
+  trafficPolicy:
+    connectionPool:
+      http:
+        http1MaxPendingRequests: 50
+        maxRequestsPerConnection: 0
+    outlierDetection:
+      consecutive5xxErrors: 5
+      interval: 10s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 50

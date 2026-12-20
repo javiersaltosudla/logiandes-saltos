@@ -11,8 +11,10 @@ Documento vivo de arquitectura de la plataforma logística **LogiAndes** (caso d
 ## Contenido
 | Ruta | Descripción |
 |---|---|
-| `docs/arquitectura.md` | Fuente del documento de arquitectura (Tarea 1) |
-| `docs/diagramas/workspace.dsl` | Diagramas C4 de contexto y contenedores como código (Structurizr DSL) |
+| `Makefile` | Punto de entrada único del Proyecto Final: `make preflight`, `up`, `test`, `down`, `e2e`, `respaldo`, `experimentos`, `carga`, `costos` |
+| `docs/arquitectura.md` | Documento de arquitectura final (Proyecto Final): objetivos, contenedores, despliegue, flujo, resiliencia y operación |
+| `docs/diagramas/workspace.dsl` | Diagramas C4 de contexto, contenedores y despliegue como código (Structurizr DSL) |
+| `docs/runbooks/` | Runbooks enlazados desde cada alerta |
 | `docs/adr/` | Registros de decisiones arquitectónicas (formato Nygard ampliado) |
 | `docs/revision-well-architected.md` | Resultado de la revisión con AWS Well-Architected Tool |
 | `docs/img/` | Diagramas exportados y evidencias |
@@ -48,7 +50,11 @@ Abrir http://localhost:8080. (Si se utiliza PowerShell, reemplazar `$PWD` por `$
 - ADR-0011 Malla de servicios: Istio 1.32 con sidecar y mTLS estricto
 - ADR-0012 Ubicación de la validación del JWT: en el proxy de la malla junto a cada servicio
 - ADR-0013 OWASP CRS en bloqueo con nivel de paranoia 1 y exclusiones acotadas
-- ADR-0014 Estrategia de escalado automático: HPA para la API y KEDA para los consumidores
+- ADR-0014 Estrategia de escalado automático: HPA para la API y KEDA para los consumidores (actualizado en el PF)
+- ADR-0015 Observabilidad con métricas, registros y trazas correlacionados, y alertas por consumo del presupuesto de error
+- ADR-0016 Borde replicado detrás de un balanceador de red interno
+
+Índice con el estado vigente de cada decisión: `docs/adr/README.md`.
 
 ## Infraestructura (Tarea 2)
 Requisitos: OpenTofu >= 1.10, AWS CLI v2 con credenciales configuradas y una clave `~/.ssh/logiandes_ed25519`.
@@ -124,4 +130,28 @@ load/ejecutar.sh moderada && scaling/dimensionar.py --desde ... --hasta ...   # 
 kubectl apply -k k8s && kubectl apply -k scaling  # Pasos 1 a 3
 load/ejecutar.sh rampa|pico|sostenida             # Paso 4
 scaling/aplicar-ajuste.sh A4 && load/ejecutar.sh pico ajuste-A4   # Paso 5
+```
+
+## Proyecto Final: arquitectura integrada, resiliencia y operación
+Tres nodos k3s (k8s3 nuevo, zona B, con la observabilidad), borde de 3 réplicas detrás de un NLB interno
+(ADR-0016), orquestador de la SAGA con KEDA, trazas distribuidas con OpenTelemetry a través del outbox y de
+RabbitMQ, registros en Loki, alertas por consumo del presupuesto de error (ADR-0015), experimentos de
+resiliencia y costo por cada 1000 pedidos.
+
+| Ruta | Descripción |
+|---|---|
+| `observability/` | Valores de Helm (Loki, Tempo, colector OpenTelemetry, Alloy, ajustes de kube-prometheus-stack), reglas de SLO y tablero «LogiAndes - Operacion» |
+| `chaos/` | Experimentos con hipótesis y criterio de éxito (nodo, primario, consumidor, latencia), sonda y análisis |
+| `finops/` | Precios con fuente y fecha, inventario, costo por capacidad y por cada 1000 pedidos |
+| `infra/scripts/` | Despliegue, prueba y destrucción completos con tiempos (`make up/test/down`) |
+| `services/logiandes/trazas.py` | Trazas OpenTelemetry y `trace_id` en los registros |
+
+```bash
+make preflight && make up         # todo desde cero; registra el tiempo por fase en infra/evidencias/
+make test                         # prueba de humo
+make e2e                          # pedido de un usuario del portal hasta factura y notificación, con su traza
+make respaldo                     # restauración desde repo2 con control de integridad
+load/ejecutar.sh moderada exp-nodo & chaos/experimento.sh nodo      # un experimento con carga
+make carga && finops/vcpu-solicitada.sh && make costos
+make down
 ```

@@ -19,7 +19,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import psycopg
 
-from . import config
+from . import config, trazas
 from .bus import log
 
 
@@ -40,8 +40,10 @@ class Consulta(BaseHTTPRequestHandler):
         m = re.fullmatch(r"/facturas/(\d+)", self.path)
         if not m:
             return self.responder(404, {"error": "no encontrado"})
+        entrada = {k.lower(): v for k, v in self.headers.items()}
         try:
-            with psycopg.connect(config.conninfo_pg(), autocommit=True) as c:
+            with trazas.span("GET /facturas/{id}", "SERVER", padre=entrada), \
+                    psycopg.connect(config.conninfo_pg(), autocommit=True) as c:
                 filas = c.execute("SELECT numero, total, emitida_en FROM facturas WHERE pedido_id = %s ORDER BY id",
                                   (int(m.group(1)),)).fetchall()
         except psycopg.Error as e:
@@ -62,6 +64,7 @@ def iniciar(puerto):
 
 if __name__ == "__main__":
     puerto = int(config.env("PUERTO_CONSULTA", "8080"))
+    trazas.iniciar("consulta", config.SERVICIO)
     servidor = ThreadingHTTPServer(("0.0.0.0", puerto), Consulta)
     log.info("consulta de facturas escuchando en :%s", puerto)
     servidor.serve_forever()

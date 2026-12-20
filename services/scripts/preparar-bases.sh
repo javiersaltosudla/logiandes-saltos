@@ -27,9 +27,9 @@ if [ -n "${PG_PASS_KEYCLOAK:-}" ]; then  # Tarea 6
 fi
 
 echo "== Esquemas"
-esquema pedidos        01-inbox.sql 02-outbox.sql 10-pedidos.sql 11-pedidos-t6.sql
-esquema credito        01-inbox.sql 02-outbox.sql 20-credito.sql
-esquema despacho       01-inbox.sql 02-outbox.sql 30-despacho.sql
+esquema pedidos        01-inbox.sql 02-outbox.sql 10-pedidos.sql 11-pedidos-t6.sql 12-trazas.sql
+esquema credito        01-inbox.sql 02-outbox.sql 20-credito.sql 12-trazas.sql
+esquema despacho       01-inbox.sql 02-outbox.sql 30-despacho.sql 12-trazas.sql
 esquema rastreo        01-inbox.sql 40-rastreo.sql
 esquema facturacion    01-inbox.sql 50-facturacion.sql
 esquema notificaciones 01-inbox.sql 60-notificaciones.sql

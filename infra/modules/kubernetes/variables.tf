@@ -100,3 +100,29 @@ variable "mq_sg_id" {
   type        = string
   default     = null
 }
+
+# --- Proyecto Final ---
+variable "borde_nlb" {
+  description = "Si es true, crea el NLB interno del borde (ADR-0016) con los nodos k3s como destinos."
+  type        = bool
+  default     = false
+}
+
+variable "borde_nlb_mapeo" {
+  description = "Una entrada por zona: subred de aplicacion e IP privada fija del NLB en esa subred."
+  type = map(object({
+    subnet_id = string
+    ip        = string
+  }))
+  default = {}
+}
+
+variable "borde_nlb_clientes" {
+  description = <<-EOT
+    Redes de los clientes del borde a traves del NLB (bastion y app-1). El NLB conserva la IP del cliente,
+    asi que el nodo ve llegar la conexion desde esas redes y no desde el NLB: la regla debe ser por CIDR
+    (las reglas que referencian el security group del cliente no aplican al trafico que pasa por el NLB).
+  EOT
+  type    = list(string)
+  default = []
+}

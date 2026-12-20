@@ -1,0 +1,13 @@
+# Metricas RED de las trazas (conector spanmetrics del colector, puerto 8889) para Prometheus.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: otel-collector-spanmetrics
+  namespace: monitoreo
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: opentelemetry-collector
+  endpoints:
+    - port: promexporter
+      interval: 15s

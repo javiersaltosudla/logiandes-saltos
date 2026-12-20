@@ -73,7 +73,7 @@
             "uid": "prometheus"
           },
           "refId": "A",
-          "expr": "sum by (deployment) (kube_deployment_status_replicas_ready{namespace=\"logiandes\",deployment=~\"pedidos-api|facturacion|rastreo|notificaciones\"})",
+          "expr": "sum by (deployment) (kube_deployment_status_replicas_ready{namespace=\"logiandes\",deployment=~\"pedidos-api|facturacion|rastreo|notificaciones|orquestador\"})",
           "legendFormat": "{{deployment}} (listas)",
           "interval": "15s"
         },

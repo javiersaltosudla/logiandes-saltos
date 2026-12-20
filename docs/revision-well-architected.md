@@ -82,9 +82,45 @@ Escalado automático: HPA para la API de pedidos (CPU del contenedor y solicitud
 | R-14 | PERF 1 | Reforzado: decisiones de escalado basadas en mediciones y un ajuste verificado (A4: oscilación de rastreo de 7 a 3 cambios) | Tabla de resultados del ADR-0014 |
 | R-14 | REL 7 | Reforzado: la capacidad se adapta a la demanda; N+1 en la API con réplicas en k8s1 y k8s2. Pendiente: escalar nodos y el borde | `scaling/hpa-pedidos-api.yaml`, prueba Pico |
 | R-15 Datos sin métricas de rendimiento | PERF 3 | Medido: 50 de 100 conexiones a PostgreSQL con 100 pedidos/s sostenidos; la base no es el límite actual | `load/resultados/sostenida-conexiones.txt` |
-| R-21 Borde de una réplica fija en un nodo (nuevo) | PERF 2, REL 10 | Abierto: el WAF consume 1,1 a 1,2 núcleos con unos 120 pedidos/s y satura k8s1; además es un punto único de falla | `load/resultados/rampa-diagnostico.txt` |
-| R-22 Orquestador de la SAGA con una réplica (nuevo) | PERF 2, REL 7 | Abierto: procesa unos 59 eventos/s; con carga alta las confirmaciones y facturas se atrasan hasta 12,5 min | Resúmenes de rampa y sostenida |
+| R-22 Borde de una réplica fija en un nodo (nuevo) | PERF 2, REL 10 | Abierto: el WAF consume 1,1 a 1,2 núcleos con unos 120 pedidos/s y satura k8s1; además es un punto único de falla | `load/resultados/rampa-diagnostico.txt` |
+| R-23 Orquestador de la SAGA con una réplica (nuevo) | PERF 2, REL 7 | Abierto: procesa unos 59 eventos/s; con carga alta las confirmaciones y facturas se atrasan hasta 12,5 min | Resúmenes de rampa y sostenida |
 
 Resultado de las pruebas: la API escaló sin oscilar y sin errores 5xx en todos los perfiles; el SLO de p95 se incumplió desde 100 pedidos/s por el borde y el orquestador, que no escalan. El ajuste A4 estabilizó rastreo sin afectar su SLO.
 
 Hito en AWS Well-Architected Tool: «T7 - Escalado automático».
+
+*Corrección de numeración (Proyecto Final):* R-21 ya existía desde la Tarea 1 («Red no configurada para
+rendimiento», PERF 4). Los dos riesgos nuevos de la Tarea 7 pasan a ser **R-22** (borde) y **R-23**
+(orquestador).
+
+## Matriz final (Proyecto Final, 2026-12-19)
+Estado de cada riesgo alto o medio de la línea base y de los riesgos nuevos. **Mitigado**: implementado y
+verificado con evidencia. **Aceptado**: se decide convivir con él, con justificación. **Pendiente**: falta
+trabajo para cerrarlo. R-17 se retiró en la Tarea 1.
+
+| Riesgo | Pilar (pregunta) | Estado final | Cómo se trató / justificación | Evidencia |
+|---|---|---|---|---|
+| R-01 Base transaccional en instancia única | REL 11 | Mitigado | Patroni con 3 nodos en 2 zonas y replicación síncrona por quórum; experimento 2 del PF (kill -9 del primario bajo carga) | ADR-0006, `chaos/evidencias/primario-*` |
+| R-02 Respaldo nunca restaurado | REL 9 y 12 | Mitigado | WAL continuo y cifrado en S3 (repo1) y en Silo (repo2); PITR (T3) y restauración desde repo2 con huellas idénticas (PF) | `data/evidencias/restauracion-pf-*` |
+| R-03 Sin plan de DR ni pruebas | REL 12 y 13 | Pendiente (parcial) | Runbooks, experimentos y reconstrucción total medida con `make up` en la región primaria; la región de recuperación us-east-2 no se despliega | `infra/evidencias/despliegue-*`, `docs/runbooks/` |
+| R-04 Cómputo y balanceador en una zona | REL 2 y 10 | Mitigado | 3 nodos k8s en 2 zonas, NLB del borde en 2 zonas, datos y mensajería en 2 zonas; experimento 1 (drain de k8s2) | ADR-0016, `chaos/evidencias/nodo-*` |
+| R-05 Ingesta directa a la base, cargas sin segmentar | REL 3 y 4 | Mitigado | Servicios separados y colas por dominio con DLQ; rastreo consume su cola | ADR-0001, ADR-0010 |
+| R-06 Falla gris sin timeouts ni circuit breakers | REL 5 | Mitigado | Timeout de 1 s en la malla y 3 s en el cliente, sin reintentos sobre un servicio lento, outlierDetection, sondas de preparación; experimento 4 | `chaos/latencia/`, `chaos/evidencias/latencia-*` |
+| R-07 Facturación síncrona con el SRI | REL 4 | Mitigado | Facturación asíncrona e idempotente; experimento 3 (consumidor detenido): facturas = pedidos confirmados, 0 duplicados | `chaos/evidencias/consumidor-*` |
+| R-08 VPN única al WMS | REL 2 | Pendiente | El WMS on-premise no forma parte del laboratorio; el diseño de dos túneles (ADR-0003) queda por implementar | ADR-0003 |
+| R-09 Credenciales compartidas, sin MFA | SEC 1, 2 y 3 | Mitigado (MFA pendiente) | Identidades nominales (Keycloak), una cuenta por servicio en PostgreSQL, RabbitMQ y Silo, SPIFFE en la malla, secretos fuera de Git y por stdin | ADR-0012, `make preflight` |
+| R-10 Datos personales y cifrado | SEC 1, 7, 8 y 9 | Mitigado | Clasificación (ADR-0007), SSE-KMS por dominio, TLS y mTLS en tránsito | ADR-0007, ADR-0011 |
+| R-11 Red y cómputo sin protección | SEC 5, 6 y 11 | Mitigado (escaneo de imágenes pendiente) | Nodos privados, bastión, WAF en bloqueo, limitación de tasa, pods sin root | ADR-0013, panel WAF 403/429 |
+| R-12 Operación manual | OPS 2, 3, 5, 6 y 7 | Mitigado (pipeline pendiente) | Todo el entorno con un comando (`make up/test/down`) desde un solo repositorio; tiempo medido | `Makefile`, `infra/scripts/` |
+| R-13 Sin observabilidad basada en SLO | OPS 4, 8, 9, 10 y 11 | Mitigado | Tablero como código con SLI, presupuesto restante, colas, réplicas, WAF y 429; alertas por consumo del presupuesto con runbook; Loki y Tempo con trace_id | ADR-0015, `observability/`, `chaos/evidencias/alerta-*` |
+| R-14 Capacidad no validada a 3× | REL 1 y 7 | [completar con el resultado de la rampa del PF: Mitigado si p95 ≤ 400 ms a 150/s; si no, Pendiente con la causa medida] | Escalado de la API y de los consumidores medido en la rampa del PF; nodos fijos (sin escalado de nodos) | `load/resultados/rampa-pf-*` |
+| R-15 Seguimiento sin caché | PERF 3 | Aceptado | La base no es el límite: p95 de las consultas principales y conexiones medidas dentro del presupuesto; una caché agregaría un componente sin beneficio medible | `data/scripts/latencia-consultas.sh`, panel de la capa de datos |
+| R-16 Sin gestión financiera | COST 1 a 7 y 10 | Mitigado | Costo por hora, por mes y por cada 1000 pedidos con precios con fuente; recomendaciones cuantificadas; etiquetas y presupuesto (T2) | `finops/` |
+| R-18 Base de rastreo en una zona | REL 11 | Mitigado | `svc_rastreo` vive en el clúster Patroni de 3 nodos en 2 zonas | ADR-0006 |
+| R-19 Sin detección de eventos de seguridad | SEC 4 y 10 | Pendiente (parcial) | Registros del WAF y de los servicios centralizados en Loki y panel de 403/429; faltan CloudTrail/GuardDuty y alertas de seguridad | Panel «Borde» del tablero |
+| R-20 Costo de la replicación entre regiones | COST 8 | Aceptado | Estimado en la T3 (≈ US$6,4/mes); sin segunda región en el laboratorio no hay costo que medir | Informe T3 |
+| R-21 Red no configurada para rendimiento (CDN) | PERF 4 | Aceptado | La API es B2B, sin contenido estático; el borde es interno. Una CDN no reduce la latencia medida, que se concentra en el WAF y la SAGA | ADR-0016 |
+| R-22 Borde de una réplica en un nodo | PERF 2, REL 10 | Mitigado | 3 réplicas repartidas por nodo detrás de un NLB interno, PDB | ADR-0016, experimento 1 |
+| R-23 Orquestador de la SAGA con una réplica | PERF 2, REL 7 | Mitigado | KEDA por la cola `q.saga-pedidos` (2 a 4 réplicas), seguro por bloqueo de fila e idempotencia | `scaling/keda/orquestador.yaml` |
+| R-24 Plano de control de k3s y Keycloak en un solo nodo (k8s1) (nuevo) | REL 10 | Aceptado | Si cae k8s1 los pods ya en marcha siguen atendiendo, pero no hay reprogramación ni nuevos tokens. En producción: k3s con 3 servidores y Keycloak en HA | ADR-0016 |
+| R-25 Observabilidad concentrada en k8s3 (nuevo) | OPS 8 | Aceptado | Si cae k8s3 se pierde visibilidad, no servicio. En producción: almacenamiento de objetos para Loki/Tempo y Prometheus replicado | ADR-0015 |

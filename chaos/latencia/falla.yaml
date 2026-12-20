@@ -1,0 +1,25 @@
+# Experimento 4 (opcional), la FALLA: la malla agrega 3 s de demora al 50 % de las llamadas a facturacion
+# (inyeccion de fallas de Istio: no se toca el codigo ni la imagen). Se aplica sobre proteccion.yaml
+# (mismo VirtualService) y se retira volviendo a aplicar proteccion.yaml.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: facturacion
+  namespace: logiandes
+spec:
+  hosts:
+    - facturacion.logiandes.svc.cluster.local
+  http:
+    - fault:
+        delay:
+          percentage:
+            value: 50
+          fixedDelay: 3s
+      route:
+        - destination:
+            host: facturacion.logiandes.svc.cluster.local
+            port:
+              number: 8080
+      timeout: 1s
+      retries:
+        attempts: 0

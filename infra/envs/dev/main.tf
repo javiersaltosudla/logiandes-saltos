@@ -178,9 +178,25 @@ module "kubernetes" {
 
   # Tarea 7: segundo nodo (worker) en la zona B, para que el escalado tenga donde crear replicas y
   # para repartir las replicas entre dos zonas. RabbitMQ: KEDA (15671) y Prometheus (15692).
-  workers = var.enable_k8s_worker ? {
-    k8s2 = { az = var.azs[1], subnet_id = module.network.app_subnet_ids[var.azs[1]], private_ip = "10.0.12.50" }
-  } : {}
+  # Proyecto Final: tercer nodo (k8s3) en la zona B, para el experimento de caida de un nodo y para la
+  # observabilidad (Loki, Tempo y el colector de trazas corren en k8s3).
+  workers = merge(
+    var.enable_k8s_worker ? {
+      k8s2 = { az = var.azs[1], subnet_id = module.network.app_subnet_ids[var.azs[1]], private_ip = "10.0.12.50" }
+    } : {},
+    var.enable_k8s3 ? {
+      k8s3 = { az = var.azs[1], subnet_id = module.network.app_subnet_ids[var.azs[1]], private_ip = "10.0.12.51" }
+    } : {}
+  )
+
+  # Proyecto Final (ADR-0016): NLB interno del borde con una IP fija por zona.
+  borde_nlb = var.enable_borde_nlb
+  borde_nlb_mapeo = {
+    a = { subnet_id = module.network.app_subnet_ids[var.azs[0]], ip = "10.0.11.250" }
+    b = { subnet_id = module.network.app_subnet_ids[var.azs[1]], ip = "10.0.12.250" }
+  }
+  # Bastion (subredes publicas) y app-1 (subredes de aplicacion): el NLB conserva su IP de origen.
+  borde_nlb_clientes = ["10.0.1.0/24", "10.0.2.0/24", "10.0.11.0/24", "10.0.12.0/24"]
   agent_cloud_init_template = "${path.module}/cloud-init-kubernetes-agente.yaml"
   acceso_rabbitmq           = var.enable_messaging
   mq_sg_id                  = try(module.messaging[0].security_group_id, null)

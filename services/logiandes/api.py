@@ -15,6 +15,12 @@ llamante (x-jwt-sub, x-jwt-cliente, x-jwt-usuario). La API las registra en cada 
 guarda en pedidos.creado_por (control de repudio). La llamada a facturacion sale por el proxy con
 mTLS y la identidad de la cuenta de servicio pedidos-api.
 
+Proyecto Final (trazas): cada solicitud abre un span SERVER que continua el traceparent recibido
+(borde -> proxy de Istio -> API). Dentro de la transaccion de crear_pedido el traceparent queda en la
+variable de sesion logiandes.traceparent y el outbox lo guarda (sql/12-trazas.sql): el relevo y los
+consumidores continuan la MISMA traza a traves de RabbitMQ. Las consultas principales a PostgreSQL
+tienen su propio span CLIENT (db.system=postgresql): de ahi sale el p95 de la capa de datos.
+
 Tarea 7 (sondas y escalado):
   - el servidor HTTP abre el puerto solo despues de que el pool tiene sus conexiones minimas
     (pool.wait): mientras tanto la startupProbe falla y Kubernetes no envia trafico;
@@ -34,7 +40,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import psycopg
 from psycopg_pool import ConnectionPool
 
-from . import config
+from . import config, trazas
 from .bus import log
 
 FACTURACION_URL = config.env("FACTURACION_URL", "http://facturacion.logiandes.svc.cluster.local:8080")
@@ -49,10 +55,19 @@ pool = ConnectionPool(config.conninfo_pg(), min_size=2, max_size=int(config.env(
                       check=ConnectionPool.check_connection)
 
 
+SONDAS = ("/healthz", "/vivo", "/listo")
+
+
+def ruta_normalizada(ruta):
+    """Nombre del span sin identificadores (baja cardinalidad en las metricas de trazas)."""
+    return re.sub(r"/\d+", "/{id}", ruta.split("?")[0])
+
+
 class Manejador(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def responder(self, codigo, datos):
+        self.codigo = codigo
         cuerpo = json.dumps(datos, default=str).encode()
         self.send_response(codigo)
         self.send_header("Content-Type", "application/json")
@@ -65,7 +80,27 @@ class Manejador(BaseHTTPRequestHandler):
         return {"sub": self.headers.get("x-jwt-sub", "-"), "cliente": self.headers.get("x-jwt-cliente", "-"),
                 "usuario": self.headers.get("x-jwt-usuario", "-")}
 
+    # -- Proyecto Final: un span SERVER por solicitud (las sondas no se trazan) ----------------------
+    def _trazar(self, metodo, atender):
+        if self.path in SONDAS:
+            return atender()
+        entrada = {k.lower(): v for k, v in self.headers.items()}
+        nombre = f"{metodo} {ruta_normalizada(self.path)}"
+        with trazas.span(nombre, "SERVER", padre=entrada,
+                         atributos={"http.request.method": metodo, "url.path": self.path}) as s:
+            self.codigo = 0
+            atender()
+            s.set_attribute("http.response.status_code", self.codigo)
+            if self.codigo >= 500:
+                trazas.error(s, f"HTTP {self.codigo}")
+
     def do_GET(self):
+        return self._trazar("GET", self._get)
+
+    def do_POST(self):
+        return self._trazar("POST", self._post)
+
+    def _get(self):
         if self.path in ("/healthz", "/vivo"):
             return self.responder(200, {"estado": "ok"})
         if self.path == "/listo":
@@ -76,7 +111,9 @@ class Manejador(BaseHTTPRequestHandler):
         m = re.fullmatch(r"/pedidos/(\d+)", self.path)
         if not m:
             return self.responder(404, {"error": "no encontrado"})
-        with pool.connection() as c:
+        with trazas.span("SELECT pedido_y_saga", "CLIENT", atributos={
+                "db.system": "postgresql", "db.operation": "SELECT", "db.name": "svc_pedidos"}), \
+                pool.connection() as c:
             fila = c.execute(
                 "SELECT p.id, p.cliente, p.destino, p.total, p.estado, p.motivo, s.estado, s.vehiculo "
                 "FROM pedidos p JOIN saga_pedido s ON s.pedido_id = p.id WHERE p.id = %s", (int(m.group(1)),)).fetchone()
@@ -90,7 +127,8 @@ class Manejador(BaseHTTPRequestHandler):
     def factura(self, pedido):
         """Llamada sincrona pedidos -> facturacion: la unica que la malla permite hacia facturacion."""
         try:
-            with urllib.request.urlopen(f"{FACTURACION_URL}/facturas/{pedido}", timeout=3) as r:
+            solicitud = urllib.request.Request(f"{FACTURACION_URL}/facturas/{pedido}", headers=trazas.cabeceras())
+            with urllib.request.urlopen(solicitud, timeout=3) as r:
                 return self.responder(200, json.loads(r.read()))
         except urllib.error.HTTPError as e:
             return self.responder(e.code, {"error": f"facturacion respondio {e.code}"})
@@ -98,7 +136,7 @@ class Manejador(BaseHTTPRequestHandler):
             log.warning("facturacion no disponible: %s", e)
             return self.responder(503, {"error": "facturacion no disponible"})
 
-    def do_POST(self):
+    def _post(self):
         if self.path != "/pedidos":
             return self.responder(404, {"error": "no encontrado"})
         try:
@@ -112,7 +150,10 @@ class Manejador(BaseHTTPRequestHandler):
             return self.responder(400, {"error": f"solicitud invalida: {e}"})
         quien = self.identidad()
         try:
-            with pool.connection() as c, c.transaction():
+            with trazas.span("SELECT crear_pedido", "CLIENT", atributos={
+                    "db.system": "postgresql", "db.operation": "crear_pedido", "db.name": "svc_pedidos"}), \
+                    pool.connection() as c, c.transaction():
+                trazas.fijar_en_transaccion(c)  # el outbox guarda la traza (columna contexto)
                 pedido = c.execute("SELECT crear_pedido(%s, %s, %s::numeric)", (cliente, destino, total)).fetchone()[0]
                 c.execute("UPDATE pedidos SET direccion = %s, observaciones = %s, creado_por = %s WHERE id = %s",
                           (direccion, observaciones, f"{quien['usuario']}|{quien['cliente']}|{quien['sub']}", pedido))
@@ -151,6 +192,7 @@ def vigilar_base():
 
 if __name__ == "__main__":
     puerto = int(config.env("API_PUERTO", "8000"))
+    trazas.iniciar("api", config.SERVICIO)
     pool.wait(timeout=60)  # sin base no se abre el puerto: la startupProbe sigue fallando
     estado["listo"] = True
     threading.Thread(target=vigilar_base, daemon=True, name="vigilar-base").start()

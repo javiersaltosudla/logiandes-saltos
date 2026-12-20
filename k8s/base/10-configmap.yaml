@@ -16,3 +16,9 @@ data:
   PG_SSLROOTCERT: "/certs/ca.crt"
   FACTURACION_URL: "http://facturacion.logiandes.svc.cluster.local:8080"
   PYTHONUNBUFFERED: "1"
+  # Proyecto Final: trazas distribuidas (OpenTelemetry). Los servicios envian por OTLP/HTTP al colector;
+  # se muestrea el 10 % de los pedidos nuevos y el 100 % de los que llegan con traceparent ...-01.
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector.monitoreo.svc.cluster.local:4318"
+  OTEL_TRACES_SAMPLER: "parentbased_traceidratio"
+  OTEL_TRACES_SAMPLER_ARG: "0.1"
+  ENTORNO: "dev"

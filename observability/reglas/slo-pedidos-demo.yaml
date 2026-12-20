@@ -1,0 +1,25 @@
+# SOLO PARA LA DEMOSTRACION (video y evidencia de la alerta): mismas reglas con ventanas reducidas, como
+# en el Laboratorio 2 de la Sesion 11. Con 5 % de errores inyectados, la alerta pasa a "firing" en 2 a 3
+# minutos. Se aplica con chaos/alerta-demo.sh y se BORRA al terminar. En produccion: 1 h/5 min y 6 h/30 min.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: slo-pedidos-demo
+  namespace: monitoreo
+spec:
+  groups:
+    - name: slo-pedidos.demo
+      interval: 15s
+      rules:
+      - alert: PedidosDisponibilidadQuemaRapidaDemo
+        expr: |
+          (sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",response_code=~"5.."}[5m]))
+            / clamp_min(sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[5m])), 1e-9)) > (14.4 * 0.001)
+          and
+          (sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",response_code=~"5.."}[1m]))
+            / clamp_min(sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[1m])), 1e-9)) > (14.4 * 0.001)
+        for: 1m
+        labels: { severity: page, equipo: logiandes, slo: disponibilidad, demo: "si" }
+        annotations:
+          summary: "DEMO - API de pedidos: quema rapida del presupuesto de error (ventanas 5 min / 1 min)"
+          runbook_url: "https://github.com/javiersaltosudla/logiandes-saltos/blob/proyecto-final/docs/runbooks/slo-disponibilidad.md"

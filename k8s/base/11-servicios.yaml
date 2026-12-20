@@ -36,6 +36,8 @@ spec:
         # El contenedor de la aplicacion arranca despues de que el sidecar esta listo: sin esto, las
         # primeras conexiones a PostgreSQL o RabbitMQ pueden fallar en un arranque en frio.
         proxy.istio.io/config: '{ "holdApplicationUntilProxyStarts": true }'
+        # Proyecto Final: limite de 400 ms en el histograma del proxy (SLI de latencia del SLO).
+        sidecar.istio.io/statsHistogramBuckets: '{"istiocustom":[5,10,25,50,100,200,300,400,500,750,1000,2500,5000,10000,30000]}'
     spec:
       serviceAccountName: pedidos-api
       automountServiceAccountToken: false
@@ -225,7 +227,9 @@ metadata:
     app: orquestador
     servicio: pedidos
 spec:
-  replicas: 1
+  # Proyecto Final (riesgo R-23): sin "replicas"; lo maneja KEDA (scaling/keda/orquestador.yaml, 2 a 4).
+  # Varias replicas son seguras: cada evento bloquea la fila de su SAGA (SELECT ... FOR UPDATE en
+  # procesar) y la tabla mensajes_procesados descarta los repetidos.
   selector:
     matchLabels:
       app: orquestador

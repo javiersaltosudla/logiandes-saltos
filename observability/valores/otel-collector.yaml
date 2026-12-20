@@ -1,0 +1,49 @@
+# Colector de OpenTelemetry (chart open-telemetry/opentelemetry-collector 0.173.0, colector 0.160.0,
+# distribucion contrib). Los servicios le envian sus trazas por OTLP/HTTP (4318). El colector:
+#   - reenvia las trazas a Tempo (OTLP gRPC);
+#   - con el conector spanmetrics convierte los spans en metricas RED (llamadas, errores y duracion por
+#     servicio y por span) con un limite de 400 ms en el histograma; Prometheus las lee en el puerto
+#     8889 (ServiceMonitor en observability/servicemonitor-otel.yaml). De ahi sale el p95 de las
+#     consultas principales a PostgreSQL (spans CLIENT "SELECT ...").
+#   helm upgrade --install otel open-telemetry/opentelemetry-collector --version 0.173.0 -n monitoreo \
+#     -f observability/valores/otel-collector.yaml
+mode: deployment
+fullnameOverride: otel-collector
+replicaCount: 1
+image:
+  repository: otel/opentelemetry-collector-contrib
+nodeSelector:
+  logiandes.io/rol: observabilidad
+resources:
+  requests: { cpu: 50m, memory: 128Mi }
+  limits: { cpu: 500m, memory: 512Mi }
+ports:
+  promexporter:
+    enabled: true
+    containerPort: 8889
+    servicePort: 8889
+    protocol: TCP
+config:
+  connectors:
+    spanmetrics:
+      histogram:
+        explicit:
+          buckets: [2ms, 5ms, 10ms, 25ms, 50ms, 100ms, 200ms, 400ms, 800ms, 1600ms, 5s]
+      metrics_flush_interval: 15s
+  exporters:
+    otlp/tempo:
+      endpoint: tempo.monitoreo.svc.cluster.local:4317
+      tls:
+        insecure: true
+    prometheus:
+      endpoint: ${env:MY_POD_IP}:8889
+  service:
+    pipelines:
+      traces:
+        receivers: [otlp]
+        processors: [memory_limiter, batch]
+        exporters: [otlp/tempo, spanmetrics]
+      metrics/spanmetrics:
+        receivers: [spanmetrics]
+        processors: [batch]
+        exporters: [prometheus]

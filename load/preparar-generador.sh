@@ -3,7 +3,8 @@
 #   1. Lee la IP privada de app-1 (de ~/.ssh/logiandes.conf), la escribe en k8s/borde/generador-carga.vars
 #      y reaplica el borde: esa IP, y solo esa, queda exenta de la limitacion de tasa por IP.
 #   2. Instala k6 v2.4.0 en app-1 (binario oficial de GitHub, con verificacion SHA-256).
-#   3. Agrega a /etc/hosts de app-1: api.logiandes.local y auth.logiandes.local -> 10.0.11.50 (k8s1).
+#   3. Agrega a /etc/hosts de app-1: api.logiandes.local y auth.logiandes.local -> NLB interno del borde
+#      (Proyecto Final, 10.0.11.250; en la Tarea 7 era el NodePort de k8s1, 10.0.11.50).
 #   4. Copia los scripts de k6 y la CA de laboratorio a /opt/logiandes-carga (sin secretos).
 #   5. Prueba de humo: 20 pedidos/s durante 15 s; deben ser todos 201 y ningun 429.
 # Uso (WSL, raiz del repositorio, tunel abierto, secretos cargados):  load/preparar-generador.sh
@@ -26,7 +27,8 @@ ssh logiandes-app-1 "set -e
     grep ' k6-$K6_VERSION-linux-amd64.tar.gz\$' k6-$K6_VERSION-checksums.txt | sha256sum --check
     tar xzf k6-$K6_VERSION-linux-amd64.tar.gz && sudo install -m 0755 k6-$K6_VERSION-linux-amd64/k6 /usr/local/bin/k6
   fi
-  grep -q 'api.logiandes.local' /etc/hosts || echo '10.0.11.50 api.logiandes.local auth.logiandes.local' | sudo tee -a /etc/hosts >/dev/null
+  sudo sed -i '/api.logiandes.local/d' /etc/hosts
+  echo '${BORDE_IP:-10.0.11.250} api.logiandes.local auth.logiandes.local' | sudo tee -a /etc/hosts >/dev/null
   sudo install -d -o deploy -g deploy /opt/logiandes-carga /opt/logiandes-carga/resultados
   k6 version"
 scp -q "$RAIZ"/load/*.js "$CA" logiandes-app-1:/opt/logiandes-carga/

@@ -1,4 +1,4 @@
-workspace "LogiAndes" "Plataforma logística LogiAndes - arquitectura objetivo (Tarea 1, actualizada en las Tareas 5 y 6)" {
+workspace "LogiAndes" "Plataforma logística LogiAndes - arquitectura objetivo (Tarea 1) y final del laboratorio (Proyecto Final)" {
 
     !identifiers hierarchical
 
@@ -16,7 +16,7 @@ workspace "LogiAndes" "Plataforma logística LogiAndes - arquitectura objetivo (
         logiandes = softwareSystem "Plataforma logística LogiAndes" "Pedidos, seguimiento, rastreo de flota y facturación." {
             webapp = container "Aplicación web" "Portal de clientes y consola de despacho (SPA)." "React; Amazon S3 + CloudFront" "Web,Redundante"
             appmovil = container "App de conductores" "Registra entregas y posiciones; guarda eventos en cola local si no hay conexión." "Flutter (Android)" "Mobile"
-            borde = container "Borde (API Gateway)" "Único punto expuesto: termina TLS, WAF OWASP CRS en bloqueo, limitación de tasa por IP (429) y exige token Bearer (401). Sale hacia la malla con mTLS y la identidad borde/gateway." "Nginx + ModSecurity v3 + OWASP CRS 4.25 LTS en Kubernetes (Tarea 6, ADR-0013)" "Infra,Borde"
+            borde = container "Borde (API Gateway)" "Único punto expuesto: termina TLS, WAF OWASP CRS en bloqueo, limitación de tasa por IP (429) y exige token Bearer (401). Sale hacia la malla con mTLS y la identidad borde/gateway. 3 réplicas, una por nodo, detrás de un NLB interno (ADR-0016)." "Nginx + ModSecurity v3 + OWASP CRS 4.25 LTS en Kubernetes (ADR-0013, ADR-0016)" "Infra,Borde,Redundante"
             keycloak = container "Proveedor de identidad" "Realm logiandes: portal-clientes (código + PKCE), integraciones (credenciales de cliente); roles cliente-corporativo, despachador y auditor; emite JWT firmados (JWKS)." "Keycloak 26.8, fuera de la malla con NetworkPolicy (Tarea 6)" "Identidad"
             apiPedidos = container "Servicio de pedidos y orquestador de la SAGA" "API REST de pedidos (JWT validado por su proxy de Istio: firma, iss, aud, exp y rol); orquestador de la SAGA del pedido (estado en saga_pedido) y relevo del outbox con confirmación de publicación." "Python en Kubernetes (k3s) con sidecar Istio" "Redundante,Malla"
             apiIngesta = container "Servicio de ingesta de telemetría" "Recibe lotes de posiciones y eventos de entrega; responde 202 y publica en el bus." "Python/FastAPI en Docker; EC2 Auto Scaling (2 AZ)" "Redundante"
@@ -30,6 +30,7 @@ workspace "LogiAndes" "Plataforma logística LogiAndes - arquitectura objetivo (
             cache = container "Caché de última posición" "Última posición por vehículo y estado de pedidos; permite degradación elegante." "Amazon ElastiCache (Redis OSS), Multi-AZ" "Database,Redundante"
             dbTx = container "Base transaccional" "Una base por servicio (svc_pedidos, svc_credito, svc_despacho, svc_rastreo, svc_facturacion, svc_notificaciones) con outbox y mensajes_procesados." "PostgreSQL 16 + Patroni, 3 nodos, réplica síncrona por quórum (ADR-0006)" "Database,Redundante"
             dbRastreo = container "Base de rastreo" "Historial de posiciones particionado por día." "Amazon RDS for PostgreSQL Single-AZ + réplica en us-east-2" "Database,SPOF"
+            observabilidad = container "Plataforma de observabilidad" "Métricas y SLI (Prometheus), alertas por consumo del presupuesto de error (Alertmanager), tableros como código (Grafana), registros (Loki, recolectados por Alloy) y trazas distribuidas (colector OpenTelemetry y Tempo), correlacionados por trace_id." "kube-prometheus-stack 96.2.2, Loki 3.6, Tempo 2.9, OTel Collector 0.160, Alloy 1.23 en k8s3 (ADR-0015)" "Infra"
             objetos = container "Almacén de objetos" "Fotos de entrega, XML de comprobantes autorizados y respaldos." "Amazon S3 versionado + replicación a us-east-2" "Bucket,Redundante"
         }
 
@@ -77,9 +78,71 @@ workspace "LogiAndes" "Plataforma logística LogiAndes - arquitectura objetivo (
         # Telemetría
         logiandes.apiIngesta -> logiandes.bus "Publica eventos de flota" "AMQPS 5671"
 
+        # Observabilidad (Proyecto Final)
+        logiandes.apiPedidos -> logiandes.observabilidad "Trazas (OTLP) y métricas del proxy (SLI)" "OTLP/HTTP 4318, Prometheus"
+        logiandes.facturacion -> logiandes.observabilidad "Trazas y registros con trace_id" "OTLP/HTTP 4318"
+        logiandes.workerRastreo -> logiandes.observabilidad "Trazas y registros con trace_id" "OTLP/HTTP 4318"
+        logiandes.borde -> logiandes.observabilidad "Registro de acceso (403 del WAF, 429) y métricas del proxy" "Loki, Prometheus"
+        logiandes.observabilidad -> logiandes.bus "Lee longitud de colas y DLQ" "HTTP 15692"
+        operador -> logiandes.observabilidad "Consulta el tablero de operación y atiende alertas con su runbook" "HTTPS"
+
         # Integración híbrida
         logiandes.conectorWms -> logiandes.dbTx "Lee y actualiza estados de despacho" "SQL/TLS"
         logiandes.conectorWms -> wms "Sincroniza inventario" "VPN IPsec site-to-site (2 túneles)"
+
+        # Despliegue del laboratorio (Proyecto Final): una región, dos zonas, todo con OpenTofu (make up)
+        lab = deploymentEnvironment "Laboratorio" {
+            aws = deploymentNode "AWS us-east-1" "" "Amazon Web Services" {
+                vpc = deploymentNode "VPC 10.0.0.0/16" "" "Amazon VPC" {
+                    nlb = infrastructureNode "NLB interno del borde" "TCP 30443 hacia el NodePort de k8s1, k8s2 y k8s3; IP del cliente conservada; comprobación cada 10 s" "Elastic Load Balancing (NLB), IP fijas 10.0.11.250 y 10.0.12.250"
+                    za = deploymentNode "Zona us-east-1a" "" "Availability Zone" {
+                        bastion = infrastructureNode "Bastión" "Único acceso SSH y túnel (6443, 8443)" "EC2 t3.micro, subred pública"
+                        nat = infrastructureNode "NAT Gateway" "Salida a Internet de las subredes privadas" "Amazon VPC"
+                        k8s1 = deploymentNode "k8s1 (servidor k3s)" "10.0.11.50" "EC2 m7i-flex.large" {
+                            containerInstance logiandes.borde
+                            containerInstance logiandes.keycloak
+                            containerInstance logiandes.apiPedidos
+                            containerInstance logiandes.facturacion
+                        }
+                        app1 = deploymentNode "app-1" "Generador de carga k6 y sonda de los experimentos" "EC2 c7i-flex.large"
+                        deploymentNode "pg1, pg3, pgproxy" "10.0.21.11, 10.0.21.13, 10.0.21.10" "EC2 t3.small / t3.micro" {
+                            containerInstance logiandes.dbTx
+                        }
+                        deploymentNode "mq1, mq3" "10.0.21.40, 10.0.21.41" "EC2 t3.small" {
+                            containerInstance logiandes.bus
+                        }
+                    }
+                    zb = deploymentNode "Zona us-east-1b" "" "Availability Zone" {
+                        k8s2 = deploymentNode "k8s2 (agente k3s)" "10.0.12.50" "EC2 m7i-flex.large" {
+                            containerInstance logiandes.borde
+                            containerInstance logiandes.apiPedidos
+                            containerInstance logiandes.credito
+                            containerInstance logiandes.despacho
+                            containerInstance logiandes.workerRastreo
+                            containerInstance logiandes.notificaciones
+                        }
+                        k8s3 = deploymentNode "k8s3 (agente k3s, observabilidad)" "10.0.12.51" "EC2 m7i-flex.large" {
+                            containerInstance logiandes.borde
+                            containerInstance logiandes.observabilidad
+                        }
+                        deploymentNode "pg2" "10.0.22.12" "EC2 t3.small" {
+                            containerInstance logiandes.dbTx
+                        }
+                        deploymentNode "mq2" "10.0.22.40" "EC2 t3.small" {
+                            containerInstance logiandes.bus
+                        }
+                        deploymentNode "storage" "10.0.22.30 - repo2 de pgBackRest" "EC2 c7i-flex.large, PGSTY Silo EC:2 + KES + OpenBao" {
+                            containerInstance logiandes.objetos
+                        }
+                    }
+                }
+            }
+            lab.aws.vpc.nlb -> lab.aws.vpc.za.k8s1 "Reparte conexiones TLS" "TCP 30443"
+            lab.aws.vpc.nlb -> lab.aws.vpc.zb.k8s2 "Reparte conexiones TLS" "TCP 30443"
+            lab.aws.vpc.nlb -> lab.aws.vpc.zb.k8s3 "Reparte conexiones TLS" "TCP 30443"
+            lab.aws.vpc.za.app1 -> lab.aws.vpc.nlb "Carga k6 y sonda" "HTTPS"
+            lab.aws.vpc.za.bastion -> lab.aws.vpc.nlb "Túnel del administrador (8443)" "HTTPS"
+        }
     }
 
     views {
@@ -95,6 +158,13 @@ workspace "LogiAndes" "Plataforma logística LogiAndes - arquitectura objetivo (
             autoLayout lr
             title "LogiAndes - Diagrama de contenedores (C4 nivel 2)"
             description "Borde verde continuo: componente redundante. Borde rojo discontinuo: punto único de falla. Caja redondeada: servicio en la malla Istio con mTLS estricto (Tarea 6)."
+        }
+
+        deployment logiandes "Laboratorio" "Despliegue" {
+            include *
+            autoLayout lr
+            title "LogiAndes - Diagrama de despliegue del laboratorio (Proyecto Final)"
+            description "Una región, dos zonas, tres nodos k3s. Las réplicas de cada servicio se reparten entre nodos (los pods no tienen nodo fijo, salvo Keycloak en k8s1 y la observabilidad en k8s3)."
         }
 
         styles {

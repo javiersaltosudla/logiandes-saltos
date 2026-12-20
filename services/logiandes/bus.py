@@ -9,8 +9,13 @@ import pika
 from pika.exceptions import AMQPError
 
 from . import config
+from .trazas import FiltroTraza
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s " + config.SERVICIO + " %(message)s")
+# Proyecto Final: cada linea lleva trace_id y span_id (Loki enlaza el registro con su traza en Tempo).
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s " + config.SERVICIO +
+                    " trace_id=%(trace_id)s span_id=%(span_id)s %(message)s")
+for _h in logging.getLogger().handlers:
+    _h.addFilter(FiltroTraza())
 log = logging.getLogger("logiandes")
 warnings.filterwarnings("ignore", message="BlockingConnection is deprecated")
 

@@ -1,0 +1,36 @@
+# Proyecto Final: presupuestos de interrupcion (PodDisruptionBudget). Durante un "kubectl drain" Kubernetes
+# solo desaloja un pod si despues siguen disponibles los minimos de aqui; si no, espera a que el
+# reemplazo este listo en otro nodo. Asi el drenaje de un nodo no apaga a la vez todas las replicas.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: pedidos-api
+  namespace: logiandes
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: pedidos-api
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: facturacion-consulta
+  namespace: logiandes
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: facturacion-consulta
+---
+# El orquestador de la SAGA (2 a 4 replicas con KEDA) conserva al menos una durante un vaciado de nodo.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: orquestador
+  namespace: logiandes
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: orquestador

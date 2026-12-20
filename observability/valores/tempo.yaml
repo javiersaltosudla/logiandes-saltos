@@ -1,0 +1,21 @@
+# Tempo (chart grafana/tempo 1.24.4, Tempo 2.9) en modo monolitico. Recibe las trazas del colector de
+# OpenTelemetry por OTLP (gRPC 4317) y las guarda 72 h en el disco del nodo k8s3.
+#   helm upgrade --install tempo grafana/tempo --version 1.24.4 -n monitoreo -f observability/valores/tempo.yaml
+tempo:
+  retention: 72h
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: "0.0.0.0:4317"
+        http:
+          endpoint: "0.0.0.0:4318"
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: "1", memory: 1Gi }
+persistence:
+  enabled: true
+  size: 10Gi
+  storageClassName: local-path
+nodeSelector:
+  logiandes.io/rol: observabilidad

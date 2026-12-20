@@ -7,6 +7,10 @@ y marca enviado_en SOLO de los mensajes que el broker confirmo. Si el relevo cae
 y antes de marcar, el mensaje se publicara otra vez con el mismo message_id: la entrega resultante
 es «al menos una vez» y la deduplicacion la hacen los consumidores idempotentes.
 
+Proyecto Final: cada fila del outbox trae en "contexto" el traceparent de la transaccion que la
+escribio. El relevo abre un span PRODUCER hijo de ese contexto ("publicar <tipo>") y lo inyecta en las
+cabeceras AMQP del mensaje (traceparent): el consumidor continua la misma traza.
+
 Tarea 7: puerto de salud (salud.py). "/listo" responde 200 mientras al menos un hilo tiene un canal
 abierto con RabbitMQ.
 """
@@ -16,7 +20,7 @@ import time
 
 from pika.exceptions import AMQPError, NackError, UnroutableError
 
-from . import config, db, salud
+from . import config, db, salud, trazas
 from .bus import conectar, log, propiedades
 
 HILOS = int(config.env("RELEVO_HILOS", "4"))
@@ -59,13 +63,19 @@ def hilo(numero):
         try:
             with base.transaction():
                 filas = base.execute(
-                    "SELECT id, exchange, clave, tipo, version, correlacion, payload FROM outbox "
+                    "SELECT id, exchange, clave, tipo, version, correlacion, payload, contexto FROM outbox "
                     "WHERE enviado_en IS NULL ORDER BY creado_en LIMIT %s FOR UPDATE SKIP LOCKED", (LOTE,)).fetchall()
-                for (mid, exchange, clave, tipo, version, correlacion, payload) in filas:
+                for (mid, exchange, clave, tipo, version, correlacion, payload, contexto) in filas:
                     try:
-                        canal.basic_publish(exchange, clave, json.dumps(payload).encode(),
-                                            propiedades(mid, tipo, version, correlacion, config.SERVICIO),
-                                            mandatory=True)
+                        padre = {"traceparent": contexto} if contexto else None
+                        with trazas.span(f"publicar {tipo}", "PRODUCER", padre=padre, atributos={
+                                "messaging.system": "rabbitmq", "messaging.destination.name": exchange,
+                                "messaging.rabbitmq.destination.routing_key": clave,
+                                "messaging.message.id": str(mid), "logiandes.pedido_id": correlacion}):
+                            canal.basic_publish(exchange, clave, json.dumps(payload).encode(),
+                                                propiedades(mid, tipo, version, correlacion, config.SERVICIO,
+                                                            trazas.cabeceras()),
+                                                mandatory=True)
                         enviados.append(mid)
                     except (UnroutableError, NackError) as e:
                         # El broker no acepto el mensaje (sin cola destino o cola llena): queda pendiente.
@@ -111,6 +121,7 @@ def estadisticas():
 
 
 if __name__ == "__main__":
+    trazas.iniciar("relevo", config.SERVICIO)
     log.info("relevo del outbox de %s con %s hilos (lote %s)", config.SERVICIO, HILOS, LOTE)
     salud.iniciar()
     for n in range(HILOS):

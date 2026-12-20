@@ -1,0 +1,40 @@
+# Proyecto Final (riesgo R-23 de la revision Well-Architected): el orquestador de la SAGA era una sola
+# replica y fue el segundo cuello de botella de la Tarea 7 (unos 59 eventos/s; la cola q.saga-pedidos
+# llego a 71 766 eventos en la prueba sostenida). Ahora escala por la longitud de su cola.
+#   - Minimo 2: alta disponibilidad (una replica por nodo durante un vaciado) y capacidad base de unos
+#     120 eventos/s, por encima de los ~100 eventos/s que genera la carga media (2 por pedido).
+#   - Maximo 4: limite por conexiones a PostgreSQL (svc_pedidos comparte max_connections = 100).
+#   - 200 mensajes por replica: con ~60 eventos/s por replica, una cola de 200 se vacia en ~3 s.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: orquestador
+  namespace: logiandes
+spec:
+  scaleTargetRef:
+    name: orquestador
+  minReplicaCount: 2
+  maxReplicaCount: 4
+  pollingInterval: 10
+  fallback:
+    failureThreshold: 3
+    replicas: 2
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 180
+          policies:
+            - type: Pods
+              value: 1
+              periodSeconds: 60
+  triggers:
+    - type: rabbitmq
+      metadata:
+        protocol: http
+        vhostName: logiandes
+        queueName: q.saga-pedidos
+        mode: QueueLength
+        value: "200"
+      authenticationRef:
+        name: rabbitmq-keda

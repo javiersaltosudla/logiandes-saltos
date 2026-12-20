@@ -85,7 +85,7 @@ output "pg_endpoint_ro" {
 output "ssh_config_datos" {
   description = "Bloque para ~/.ssh/config con los nodos de la capa de datos, el almacenamiento, RabbitMQ y el nodo k3s (ProxyJump por el bastion)."
   value       = <<-EOT
-    %{for k, ip in merge(module.database.pg_private_ips, { for nombre, ip_nodo in { pgproxy = module.database.proxy_ip, pgrestore = module.database.restore_ip, storage = try(module.storage[0].private_ip, ""), mq1 = try(module.messaging[0].private_ips["mq1"], ""), mq2 = try(module.messaging[0].private_ips["mq2"], ""), mq3 = try(module.messaging[0].private_ips["mq3"], ""), k8s1 = try(module.kubernetes[0].private_ip, ""), k8s2 = try(module.kubernetes[0].worker_private_ips["k8s2"], "") } : nombre => ip_nodo if ip_nodo != "" })~}
+    %{for k, ip in merge(module.database.pg_private_ips, { for nombre, ip_nodo in { pgproxy = module.database.proxy_ip, pgrestore = module.database.restore_ip, storage = try(module.storage[0].private_ip, ""), mq1 = try(module.messaging[0].private_ips["mq1"], ""), mq2 = try(module.messaging[0].private_ips["mq2"], ""), mq3 = try(module.messaging[0].private_ips["mq3"], ""), k8s1 = try(module.kubernetes[0].private_ip, ""), k8s2 = try(module.kubernetes[0].worker_private_ips["k8s2"], ""), k8s3 = try(module.kubernetes[0].worker_private_ips["k8s3"], "") } : nombre => ip_nodo if ip_nodo != "" })~}
     Host logiandes-${k}
       HostName ${ip}
       User deploy
@@ -148,5 +148,13 @@ output "k8s_worker_ips" {
 
 output "k8s_tunel" {
   description = "Tunel SSH para kubectl (6443) y para el borde HTTPS (8443 local -> NodePort 30443)."
-  value       = var.enable_kubernetes ? "ssh -N -L 6443:${module.kubernetes[0].private_ip}:6443 -L 8443:${module.kubernetes[0].private_ip}:30443 logiandes-bastion" : ""
+  value       = var.enable_kubernetes ? "ssh -N -L 6443:${module.kubernetes[0].private_ip}:6443 -L 8443:${var.enable_borde_nlb ? "10.0.11.250" : module.kubernetes[0].private_ip}:30443 logiandes-bastion" : ""
+}
+
+# ---------------------------------------------------------------------------
+# Proyecto Final: NLB interno del borde
+# ---------------------------------------------------------------------------
+output "borde_nlb_ips" {
+  description = "IP privadas fijas del NLB del borde (tunel SSH y /etc/hosts de app-1)."
+  value       = try(module.kubernetes[0].borde_nlb_ips, [])
 }

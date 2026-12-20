@@ -1,0 +1,147 @@
+# Proyecto Final, Componente 3: SLO de la API de pedidos y alertas por tasa de consumo del presupuesto de
+# error con ventanas multiples (SRE Workbook, cap. 5). SLO de la Tarea 1: 99,9 % en 30 dias.
+#   SLI de disponibilidad: solicitudes del borde a pedidos-api SIN respuesta 5xx / solicitudes.
+#   SLI de latencia: solicitudes del borde a pedidos-api que terminan en menos de 400 ms / solicitudes.
+# Fuente: metricas del proxy de Istio del gateway (reporter="source"): miden lo que vive el cliente despues
+# del WAF, incluidos los 503 cuando no hay replicas sanas. El limite de 400 ms existe porque el gateway y
+# pedidos-api declaran sidecar.istio.io/statsHistogramBuckets.
+# Alertas: "page" (guardia, quema rapida) y "ticket" (quema lenta); Alertmanager las agrupa por receptor
+# (observability/valores/kps-proyecto-final.yaml). Cada alerta enlaza su runbook (docs/runbooks/).
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: slo-pedidos
+  namespace: monitoreo
+spec:
+  groups:
+    - name: slo-pedidos.registro
+      interval: 30s
+      rules:
+      - record: sli:pedidos_solicitudes:rate5m
+        expr: sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[5m]))
+      - record: sli:pedidos_errores:ratio_rate5m
+        expr: |
+          sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",response_code=~"5.."}[5m]))
+          / clamp_min(sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[5m])), 1e-9)
+      - record: sli:pedidos_lentas:ratio_rate5m
+        expr: |
+          1 - sum(rate(istio_request_duration_milliseconds_bucket{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",le="400"}[5m]))
+          / clamp_min(sum(rate(istio_request_duration_milliseconds_count{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[5m])), 1e-9)
+      - record: sli:pedidos_solicitudes:rate30m
+        expr: sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[30m]))
+      - record: sli:pedidos_errores:ratio_rate30m
+        expr: |
+          sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",response_code=~"5.."}[30m]))
+          / clamp_min(sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[30m])), 1e-9)
+      - record: sli:pedidos_lentas:ratio_rate30m
+        expr: |
+          1 - sum(rate(istio_request_duration_milliseconds_bucket{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",le="400"}[30m]))
+          / clamp_min(sum(rate(istio_request_duration_milliseconds_count{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[30m])), 1e-9)
+      - record: sli:pedidos_solicitudes:rate1h
+        expr: sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[1h]))
+      - record: sli:pedidos_errores:ratio_rate1h
+        expr: |
+          sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",response_code=~"5.."}[1h]))
+          / clamp_min(sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[1h])), 1e-9)
+      - record: sli:pedidos_lentas:ratio_rate1h
+        expr: |
+          1 - sum(rate(istio_request_duration_milliseconds_bucket{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",le="400"}[1h]))
+          / clamp_min(sum(rate(istio_request_duration_milliseconds_count{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[1h])), 1e-9)
+      - record: sli:pedidos_solicitudes:rate6h
+        expr: sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[6h]))
+      - record: sli:pedidos_errores:ratio_rate6h
+        expr: |
+          sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",response_code=~"5.."}[6h]))
+          / clamp_min(sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[6h])), 1e-9)
+      - record: sli:pedidos_lentas:ratio_rate6h
+        expr: |
+          1 - sum(rate(istio_request_duration_milliseconds_bucket{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",le="400"}[6h]))
+          / clamp_min(sum(rate(istio_request_duration_milliseconds_count{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[6h])), 1e-9)
+      - record: sli:pedidos_solicitudes:rate1d
+        expr: sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[1d]))
+      - record: sli:pedidos_errores:ratio_rate1d
+        expr: |
+          sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",response_code=~"5.."}[1d]))
+          / clamp_min(sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[1d])), 1e-9)
+      - record: sli:pedidos_lentas:ratio_rate1d
+        expr: |
+          1 - sum(rate(istio_request_duration_milliseconds_bucket{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",le="400"}[1d]))
+          / clamp_min(sum(rate(istio_request_duration_milliseconds_count{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[1d])), 1e-9)
+      - record: sli:pedidos_solicitudes:rate3d
+        expr: sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[3d]))
+      - record: sli:pedidos_errores:ratio_rate3d
+        expr: |
+          sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",response_code=~"5.."}[3d]))
+          / clamp_min(sum(rate(istio_requests_total{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[3d])), 1e-9)
+      - record: sli:pedidos_lentas:ratio_rate3d
+        expr: |
+          1 - sum(rate(istio_request_duration_milliseconds_bucket{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api",le="400"}[3d]))
+          / clamp_min(sum(rate(istio_request_duration_milliseconds_count{reporter="source",source_workload="gateway",source_workload_namespace="borde",destination_service_name="pedidos-api"}[3d])), 1e-9)
+    - name: slo-pedidos.alertas
+      rules:
+      # Quema rapida: 2 % del presupuesto mensual en 1 h (tasa 14,4) y la ventana corta lo confirma.
+      - alert: PedidosDisponibilidadQuemaRapida
+        expr: |
+          sli:pedidos_errores:ratio_rate1h > (14.4 * 0.001)
+          and
+          sli:pedidos_errores:ratio_rate5m > (14.4 * 0.001)
+        for: 2m
+        labels: { severity: page, equipo: logiandes, slo: disponibilidad }
+        annotations:
+          summary: "API de pedidos - disponibilidad: quema rapida del presupuesto de error (x14,4)"
+          description: "Tasa 1 h = {{ $value | humanizePercentage }}. A este ritmo el presupuesto de 30 dias se agota en unas 50 h."
+          runbook_url: "https://github.com/javiersaltosudla/logiandes-saltos/blob/proyecto-final/docs/runbooks/slo-disponibilidad.md"
+      # Quema lenta: 5 % del presupuesto en 6 h (tasa 6).
+      - alert: PedidosDisponibilidadQuemaLenta
+        expr: |
+          sli:pedidos_errores:ratio_rate6h > (6 * 0.001)
+          and
+          sli:pedidos_errores:ratio_rate30m > (6 * 0.001)
+        for: 15m
+        labels: { severity: ticket, equipo: logiandes, slo: disponibilidad }
+        annotations:
+          summary: "API de pedidos - disponibilidad: quema lenta del presupuesto de error (x6)"
+          description: "Tasa 6 h = {{ $value | humanizePercentage }}. A este ritmo el presupuesto de 30 dias se agota en unos 5 dias."
+          runbook_url: "https://github.com/javiersaltosudla/logiandes-saltos/blob/proyecto-final/docs/runbooks/slo-disponibilidad.md"
+      # Quema rapida: 2 % del presupuesto mensual en 1 h (tasa 14,4) y la ventana corta lo confirma.
+      - alert: PedidosLatenciaQuemaRapida
+        expr: |
+          sli:pedidos_lentas:ratio_rate1h > (14.4 * 0.001)
+          and
+          sli:pedidos_lentas:ratio_rate5m > (14.4 * 0.001)
+        for: 2m
+        labels: { severity: page, equipo: logiandes, slo: latencia }
+        annotations:
+          summary: "API de pedidos - latencia (400 ms): quema rapida del presupuesto de error (x14,4)"
+          description: "Tasa 1 h = {{ $value | humanizePercentage }}. A este ritmo el presupuesto de 30 dias se agota en unas 50 h."
+          runbook_url: "https://github.com/javiersaltosudla/logiandes-saltos/blob/proyecto-final/docs/runbooks/slo-latencia.md"
+      # Quema lenta: 5 % del presupuesto en 6 h (tasa 6).
+      - alert: PedidosLatenciaQuemaLenta
+        expr: |
+          sli:pedidos_lentas:ratio_rate6h > (6 * 0.001)
+          and
+          sli:pedidos_lentas:ratio_rate30m > (6 * 0.001)
+        for: 15m
+        labels: { severity: ticket, equipo: logiandes, slo: latencia }
+        annotations:
+          summary: "API de pedidos - latencia (400 ms): quema lenta del presupuesto de error (x6)"
+          description: "Tasa 6 h = {{ $value | humanizePercentage }}. A este ritmo el presupuesto de 30 dias se agota en unos 5 dias."
+          runbook_url: "https://github.com/javiersaltosudla/logiandes-saltos/blob/proyecto-final/docs/runbooks/slo-latencia.md"
+    - name: logiandes.colas
+      rules:
+      - alert: MensajesEnDLQ
+        expr: sum by (queue) (rabbitmq_detailed_queue_messages{vhost="logiandes",queue=~".*\\.dlq"}) > 0
+        for: 1m
+        labels: { severity: ticket, equipo: logiandes }
+        annotations:
+          summary: "Hay mensajes en la DLQ {{ $labels.queue }}"
+          description: "{{ $value }} mensajes apartados: cada uno es una factura, una notificacion o un paso de la SAGA que no ocurrio."
+          runbook_url: "https://github.com/javiersaltosudla/logiandes-saltos/blob/proyecto-final/docs/runbooks/dlq.md"
+      - alert: ColaDeNegocioAcumulada
+        expr: sum by (queue) (rabbitmq_detailed_queue_messages_ready{vhost="logiandes",queue=~"q\\.(saga-pedidos|credito|despacho|rastreo|facturacion|notificaciones)"}) > 5000
+        for: 10m
+        labels: { severity: ticket, equipo: logiandes }
+        annotations:
+          summary: "La cola {{ $labels.queue }} no se vacia"
+          description: "{{ $value }} mensajes en espera durante 10 min: el consumidor no da abasto o esta detenido."
+          runbook_url: "https://github.com/javiersaltosudla/logiandes-saltos/blob/proyecto-final/docs/runbooks/cola-acumulada.md"

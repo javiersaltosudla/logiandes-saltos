@@ -6,10 +6,15 @@
 #   - El modo del WAF (DetectionOnly u On) vive en k8s/borde/modo-waf.env, versionado en Git; la
 #     ConfigMap borde-modo se genera desde ese archivo (k8s/scripts/modo-waf.sh lo cambia y
 #     reinicia el gateway). El nivel de paranoia de bloqueo es 1 (ADR-0013).
-#   - Tarea 7: el gateway queda fijo en k8s1 (nodeSelector). El Service usa externalTrafficPolicy Local
-#     (conserva la IP del cliente) y el tunel SSH y k6 llegan al NodePort de k8s1: si el pod corriera en
-#     k8s2, k8s1 no tendria a quien entregar esas conexiones. Una replica: el borde no escala en esta
-#     tarea (riesgo anotado en la revision Well-Architected).
+#   - Proyecto Final (ADR-0016): el borde deja de ser una replica fija en k8s1 (cuello de botella y
+#     punto unico de falla de la Tarea 7). Corre con 3 replicas repartidas en k8s1, k8s2 y k8s3 y se
+#     publica con un NLB interno de AWS (infra/modules/kubernetes/borde-nlb.tf) que reparte las
+#     conexiones entre los tres nodos. El Service sigue con externalTrafficPolicy Local: conserva la IP
+#     del cliente (limitacion de tasa por IP) y un nodo sin replica del gateway no acepta conexiones,
+#     asi que el NLB lo marca como no sano y deja de enviarle trafico.
+#   - PodDisruptionBudget: en un drenaje solo se retira una replica a la vez.
+#   - Histograma del proxy con un limite en 400 ms (sidecar.istio.io/statsHistogramBuckets): el SLI de
+#     latencia del SLO (p95 < 400 ms) se mide en el gateway, hacia pedidos-api.
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -25,7 +30,7 @@ metadata:
   labels:
     app: gateway
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: gateway
@@ -40,9 +45,15 @@ spec:
         sidecar.istio.io/proxyCPULimit: "1000m"
         sidecar.istio.io/proxyMemory: "64Mi"
         sidecar.istio.io/proxyMemoryLimit: "256Mi"
+        sidecar.istio.io/statsHistogramBuckets: '{"istiocustom":[5,10,25,50,100,200,300,400,500,750,1000,2500,5000,10000,30000]}'
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: k8s1
+      topologySpreadConstraints:   # una replica por nodo
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: gateway
       serviceAccountName: gateway
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -171,3 +182,15 @@ spec:
       port: 8443
       targetPort: 8443
       nodePort: 30443
+---
+# Proyecto Final: en un drenaje de nodo solo se retira una replica del borde a la vez.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gateway
+  namespace: borde
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: gateway

@@ -66,3 +66,11 @@ Arranque en frío de facturación (de 0 réplicas a factura emitida): 19 s (15 s
 - Manifiestos: `scaling/hpa-pedidos-api.yaml`, `scaling/keda/*.yaml`, `scaling/ajustes/A4-estabilizar-rastreo.yaml`, `scaling/valores/prometheus-adapter.yaml`, `k8s/base/recursos/*.yaml`, `k8s/base/11-servicios.yaml` (sondas y sin `replicas` en los despliegues que escalan).
 - Evidencias: `scaling/evidencias/dimensionamiento.csv`, `scaling/evidencias/arranque-en-frio-inicial.txt`, `load/resultados/*` (registro cada 15 s, resumen de k6, eventos y diagnósticos), tablero de Grafana «LogiAndes - Escalado» (`observability/grafana/`).
 - Cada prueba se repite con `load/ejecutar.sh <perfil> <etiqueta>`.
+
+## Actualización (Proyecto Final, 2026-12-19)
+- El borde deja de ser una réplica fija en k8s1: 3 réplicas detrás de un NLB interno (ADR-0016).
+- El orquestador de la SAGA, segundo cuello de botella de esta prueba, pasa a escalar con KEDA por la
+  longitud de `q.saga-pedidos`, de 2 a 4 réplicas (`scaling/keda/orquestador.yaml`). Es seguro: cada evento
+  bloquea la fila de su SAGA y los mensajes repetidos se descartan.
+- Se agrega un tercer nodo (k8s3) y `PodDisruptionBudget` para pedidos-api, facturacion-consulta,
+  orquestador y gateway.

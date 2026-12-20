@@ -12,6 +12,11 @@ Garantias que implementa (Paso 2 y Paso 3 de la Tarea 5):
   - errores inesperados: rechazo con reencolado; la cola de quorum cuenta las entregas y al superar
     el delivery-limit (5) envia el mensaje a la DLQ.
 
+Proyecto Final: el consumidor continua la traza que llega en la cabecera traceparent del mensaje
+(span CONSUMER "procesar <tipo>", con un span CLIENT para la transaccion en PostgreSQL). Antes de
+llamar a procesar() fija logiandes.traceparent en la transaccion: los comandos y eventos que la SAGA
+escribe en el outbox llevan la misma traza.
+
 Tarea 7: puerto de salud (salud.py) para las sondas de Kubernetes. "/listo" responde 200 solo
 mientras el consumidor esta suscrito a su cola. Con KEDA, facturacion y notificaciones pueden
 quedar en cero replicas; al apagarse una replica, los mensajes sin ack vuelven a la cola y los
@@ -26,7 +31,7 @@ import psycopg
 from pika.exceptions import AMQPError
 from psycopg.types.json import Jsonb
 
-from . import config, db, salud
+from . import config, db, salud, trazas
 from .bus import ErrorPermanente, ErrorTransitorio, conectar, log, validar
 
 COLAS = {"pedidos": "q.saga-pedidos", "credito": "q.credito", "despacho": "q.despacho",
@@ -53,7 +58,10 @@ class Consumidor:
     # -- Efecto de negocio + idempotencia en UNA transaccion ------------------------------------
     def aplicar(self, sobre, props, redelivered):
         mid, tipo = props.message_id, sobre["tipo"]
-        with self.db.transaction():
+        with trazas.span("SELECT procesar", "CLIENT", atributos={
+                "db.system": "postgresql", "db.operation": "procesar", "db.name": f"svc_{config.SERVICIO}"}), \
+                self.db.transaction():
+            trazas.fijar_en_transaccion(self.db)
             nuevo = self.db.execute(
                 "INSERT INTO mensajes_procesados (message_id, tipo, cola) VALUES (%s, %s, %s) "
                 "ON CONFLICT (message_id) DO NOTHING", (mid, tipo, COLA)).rowcount
@@ -87,6 +95,15 @@ class Consumidor:
                  ESPERAS[intentos], props.message_id, props.type, motivo)
 
     def al_recibir(self, canal, metodo, props, cuerpo):
+        entrada = {k: v for k, v in (props.headers or {}).items() if k in ("traceparent", "tracestate")}
+        with trazas.span(f"procesar {props.type}", "CONSUMER", padre=entrada or None, atributos={
+                "messaging.system": "rabbitmq", "messaging.destination.name": COLA,
+                "messaging.message.id": str(props.message_id),
+                "logiandes.pedido_id": str(props.correlation_id)}) as s:
+            self.s = s
+            self._al_recibir(canal, metodo, props, cuerpo)
+
+    def _al_recibir(self, canal, metodo, props, cuerpo):
         try:
             sobre = validar(cuerpo, props)
             if sobre["datos"].get("simular_error_inesperado"):
@@ -105,15 +122,18 @@ class Consumidor:
                                                                      "CUPO_RESERVADO->CONFIRMADO"):
                     log.info("SAGA pedido=%s %s por %s", sobre["datos"].get("pedido_id"), resultado, props.type)
         except ErrorPermanente as e:
+            trazas.error(self.s, f"DLQ: {e}")
             contadores["dlq"] += 1
             log.warning("VENENOSO -> DLQ message_id=%s tipo=%s: %s", props.message_id, props.type, e)
             canal.basic_reject(metodo.delivery_tag, requeue=False)
         except PERMANENTES_PG as e:
+            trazas.error(self.s, "DLQ: error de negocio")
             contadores["dlq"] += 1
             log.warning("ERROR DE NEGOCIO -> DLQ message_id=%s tipo=%s: %s", props.message_id, props.type,
                         str(e).splitlines()[0])
             canal.basic_reject(metodo.delivery_tag, requeue=False)
         except ErrorTransitorio as e:
+            trazas.error(self.s, f"reintento: {e}")
             self.reintentar(canal, metodo, props, cuerpo, str(e))
         except TRANSITORIOS_PG as e:
             if isinstance(e, psycopg.OperationalError) or self.db.closed:
@@ -159,6 +179,7 @@ if __name__ == "__main__":
     if not COLA:
         raise SystemExit(f"Servicio desconocido: {config.SERVICIO}")
     salud.iniciar()  # Tarea 7: primero las sondas, para que startupProbe vea el proceso vivo
+    trazas.iniciar("consumidor", config.SERVICIO)
     threading.Thread(target=estadisticas, daemon=True).start()
     if config.SERVICIO == "facturacion" and config.env("PUERTO_CONSULTA", ""):
         # Tarea 6 (compatibilidad): en la Tarea 7 la consulta corre en su propio despliegue

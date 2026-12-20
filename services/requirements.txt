@@ -2,3 +2,7 @@
 pika>=1.3.2,<2          # cliente AMQP 0-9-1 (RabbitMQ): confirmaciones de publicacion y ack manual
 psycopg[binary]>=3.2,<4 # cliente PostgreSQL 3
 psycopg-pool>=3.2,<4    # pool de conexiones para la API de pedidos
+# Proyecto Final: trazas distribuidas (OpenTelemetry, exportacion OTLP/HTTP al colector).
+opentelemetry-api>=1.30,<2
+opentelemetry-sdk>=1.30,<2
+opentelemetry-exporter-otlp-proto-http>=1.30,<2

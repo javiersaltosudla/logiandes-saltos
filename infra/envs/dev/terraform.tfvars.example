@@ -47,3 +47,10 @@ enable_k8s_worker = true
 # app-1 ejecuta k6 (generador de carga): c7i-flex.large (2 vCPU, 4 GiB). El bastion sigue en instance_type.
 app_instance_type = "c7i-flex.large"
 # Ruta nueva del repo1 de pgBackRest (el cluster de datos se vuelve a crear): pgbackrest_repo_path = "/logiandes/dev-t7"
+
+# --- Proyecto Final: todo el sistema a la vez (lo usa "make up") ---
+# enable_nat_gateway = true, enable_storage = true, enable_messaging = true, enable_kubernetes = true,
+# enable_k8s_worker = true y app_instance_type = "c7i-flex.large" (arriba), y ademas:
+enable_k8s3      = true   # tercer nodo de Kubernetes (k8s3, zona B)
+enable_borde_nlb = true   # NLB interno del borde (ADR-0016)
+# pgbackrest_repo_path lo fija "make up" en cada despliegue desde cero (TF_VAR_pgbackrest_repo_path).

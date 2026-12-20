@@ -1,0 +1,26 @@
+# Precios bajo demanda de AWS en us-east-1 (Norte de Virginia), Linux, en USD. Consultados el 2026-12-19.
+# Fuentes:
+#   EC2:   https://aws.amazon.com/ec2/pricing/on-demand/
+#   EBS:   https://aws.amazon.com/ebs/pricing/
+#   ELB:   https://aws.amazon.com/elasticloadbalancing/pricing/
+#   VPC (NAT Gateway e IPv4 publica): https://aws.amazon.com/vpc/pricing/
+# Si AWS cambia un precio, se corrige aqui y se vuelve a ejecutar finops/costos.py.
+fecha = "2026-12-19"
+region = "us-east-1"
+horas_mes = 730
+
+[instancia_hora]
+"t3.micro" = 0.0104
+"t3.small" = 0.0208
+"c7i-flex.large" = 0.08479
+"m7i-flex.large" = 0.09576
+
+[otros]
+ebs_gp3_gb_mes = 0.08
+nat_gateway_hora = 0.045
+nat_gateway_gb = 0.045
+ipv4_publica_hora = 0.005
+nlb_hora = 0.0225
+nlb_nlcu_hora = 0.006
+alb_hora = 0.0225
+alb_lcu_hora = 0.008

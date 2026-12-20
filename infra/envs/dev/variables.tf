@@ -157,3 +157,16 @@ variable "app_instance_type" {
   type        = string
   default     = null
 }
+
+# --- Proyecto Final ---
+variable "enable_k8s3" {
+  description = "Crea el tercer nodo de Kubernetes (k8s3, agente k3s) en la zona B (Proyecto Final)."
+  type        = bool
+  default     = false
+}
+
+variable "enable_borde_nlb" {
+  description = "Crea el NLB interno del borde (ADR-0016): 3 replicas del gateway detras de un balanceador."
+  type        = bool
+  default     = false
+}

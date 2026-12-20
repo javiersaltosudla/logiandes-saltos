@@ -11,6 +11,7 @@ resources:
   - base/10-configmap.yaml
   - base/11-servicios.yaml
   - base/12-services.yaml
+  - base/13-pdb.yaml
   - keycloak/keycloak.yaml
   - borde/gateway.yaml
   - istio/10-peer-authentication.yaml
@@ -31,6 +32,11 @@ patches:
   - path: base/recursos/facturacion.yaml
   - path: base/recursos/facturacion-consulta.yaml
   - path: base/recursos/notificaciones.yaml
+
+# Proyecto Final: imagen con trazas (OpenTelemetry). construir-imagen.sh la importa en los tres nodos.
+images:
+  - name: docker.io/logiandes/servicios
+    newTag: pf
 
 generatorOptions:
   disableNameSuffixHash: true

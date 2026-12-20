@@ -1,0 +1,76 @@
+# Proyecto Final: ajustes de kube-prometheus-stack 96.2.2 que se SUMAN a scaling/valores/kube-prometheus-stack.yaml
+# (helm aplica los dos archivos -f en orden; este gana en lo que repite).
+#   - Alertmanager activado: recibe las alertas de observability/reglas/ y las agrupa por severidad.
+#     En el laboratorio no se envian correos ni mensajes: se ven en su interfaz y en Grafana.
+#   - Prometheus, Grafana y Alertmanager fijados al nodo de observabilidad (k8s3), igual que Loki y Tempo:
+#     sus discos son local-path (viven en un nodo) y asi sobreviven al vaciado de k8s2 del experimento 1.
+#   - Grafana con dos fuentes mas: Loki (registros) y Tempo (trazas), enlazadas en los dos sentidos por
+#     trace_id.
+alertmanager:
+  enabled: true
+  alertmanagerSpec:
+    nodeSelector:
+      logiandes.io/rol: observabilidad
+    resources:
+      requests: { cpu: 20m, memory: 48Mi }
+      limits: { cpu: 200m, memory: 128Mi }
+  config:
+    global:
+      resolve_timeout: 5m
+    route:
+      receiver: nulo
+      group_by: [alertname, slo]
+      group_wait: 30s
+      group_interval: 5m
+      repeat_interval: 4h
+      routes:
+        - receiver: nulo                    # Watchdog: prueba de vida del propio sistema de alertas
+          matchers: ['alertname = "Watchdog"']
+        - receiver: guardia                 # quema rapida: se atiende de inmediato
+          matchers: ['severity = "page"']
+        - receiver: tickets                 # quema lenta, DLQ, colas: se atiende en horario laboral
+          matchers: ['severity = "ticket"']
+    receivers:
+      # Sin notificadores en el laboratorio. En produccion: guardia -> PagerDuty/Opsgenie; tickets -> correo o Jira.
+      - name: nulo
+      - name: guardia
+      - name: tickets
+
+prometheus:
+  prometheusSpec:
+    nodeSelector:
+      logiandes.io/rol: observabilidad
+
+grafana:
+  nodeSelector:
+    logiandes.io/rol: observabilidad
+  additionalDataSources:
+    - name: Loki
+      uid: loki
+      type: loki
+      access: proxy
+      url: http://loki.monitoreo.svc.cluster.local:3100
+      jsonData:
+        maxLines: 1000
+        derivedFields:
+          # Cada linea de los servicios lleva "trace_id=<32 hex>": Grafana muestra un enlace a la traza.
+          - name: trace_id
+            matcherRegex: "trace_id=(\\w+)"
+            datasourceUid: tempo
+            url: "$${__value.raw}"
+            urlDisplayLabel: Ver traza en Tempo
+    - name: Tempo
+      uid: tempo
+      type: tempo
+      access: proxy
+      url: http://tempo.monitoreo.svc.cluster.local:3200
+      jsonData:
+        nodeGraph:
+          enabled: true
+        tracesToLogsV2:
+          # Desde un span, abre en Loki las lineas que llevan el mismo trace_id.
+          datasourceUid: loki
+          spanStartTimeShift: "-5m"
+          spanEndTimeShift: "5m"
+          customQuery: true
+          query: '{namespace="logiandes"} |= "trace_id=$${__trace.traceId}"'

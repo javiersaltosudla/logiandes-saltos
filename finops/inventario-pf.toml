@@ -1,0 +1,69 @@
+# Inventario del entorno del Proyecto Final (infra/envs/dev con terraform.tfvars del PF). Cada fila:
+# nombre, tipo de instancia, cantidad, GB de disco EBS gp3 por unidad, capa y si es candidata a retirarse.
+# El cluster de Kubernetes tiene NODOS FIJOS (3): el escalado de pods no cambia la cantidad de instancias.
+
+[[instancia]]
+nombre = "bastion"
+tipo = "t3.micro"
+cantidad = 1
+disco_gb = 8
+capa = "acceso"
+
+[[instancia]]
+nombre = "app-1 (generador de carga k6)"
+tipo = "c7i-flex.large"
+cantidad = 1
+disco_gb = 8
+capa = "pruebas"
+
+[[instancia]]
+nombre = "app-2 (legado de la Tarea 2, sin uso desde la Tarea 6)"
+tipo = "c7i-flex.large"
+cantidad = 1
+disco_gb = 8
+capa = "legado"
+retirable = true
+
+[[instancia]]
+nombre = "pg1-pg3 (PostgreSQL 16 + Patroni + etcd)"
+tipo = "t3.small"
+cantidad = 3
+disco_gb = 20
+capa = "datos"
+
+[[instancia]]
+nombre = "pgproxy (HAProxy)"
+tipo = "t3.micro"
+cantidad = 1
+disco_gb = 8
+capa = "datos"
+
+[[instancia]]
+nombre = "storage (Silo S3, KES, OpenBao)"
+tipo = "c7i-flex.large"
+cantidad = 1
+disco_gb = 62          # 30 de sistema + 4 x 8 de datos
+capa = "almacenamiento"
+
+[[instancia]]
+nombre = "mq1-mq3 (RabbitMQ)"
+tipo = "t3.small"
+cantidad = 3
+disco_gb = 20
+capa = "mensajeria"
+
+[[instancia]]
+nombre = "k8s1-k8s3 (k3s)"
+tipo = "m7i-flex.large"
+cantidad = 3
+disco_gb = 30
+capa = "computo"
+
+[red]
+nat_gateways = 1
+ipv4_publicas = 4       # bastion, NAT y dos del ALB de la Tarea 2 (una por zona)
+nlb = 1                 # borde interno (ADR-0016)
+nlb_nlcu = 1            # estimacion: trafico del laboratorio < 1 NLCU
+alb = 1                 # ALB de la Tarea 2 (legado)
+alb_lcu = 0             # sin trafico desde la Tarea 6
+alb_retirable = true

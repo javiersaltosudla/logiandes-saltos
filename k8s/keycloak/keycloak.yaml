@@ -30,6 +30,11 @@ spec:
       labels:
         app: keycloak
     spec:
+      # Proyecto Final: Keycloak (una replica) queda en k8s1, el nodo servidor de k3s, que no se drena en
+      # los experimentos. Coincide con la NetworkPolicy de abajo (sondas desde 10.0.11.50 y 10.42.0.1).
+      # Riesgo residual aceptado: Keycloak sin alta disponibilidad (en produccion, 2 replicas en cluster).
+      nodeSelector:
+        kubernetes.io/hostname: k8s1
       serviceAccountName: keycloak
       automountServiceAccountToken: false
       enableServiceLinks: false

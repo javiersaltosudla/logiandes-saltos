@@ -10,6 +10,7 @@ resources:
   - keda/facturacion.yaml
   - keda/rastreo.yaml
   - keda/notificaciones.yaml
+  - keda/orquestador.yaml       # Proyecto Final: riesgo R-23 (cuello de botella del orquestador)
 
 # Paso 5: ajustes. scaling/aplicar-ajuste.sh <A1|A2|A3|A4> quita el "#" de la linea del ajuste elegido y
 # aplica de nuevo. El ajuste que quede activo es la configuracion final (ADR-0014).

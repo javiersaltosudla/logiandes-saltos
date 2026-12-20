@@ -1,0 +1,22 @@
+# Solo para la DEMOSTRACION de la alerta (chaos/alerta-demo.sh): la malla responde 503 al 5 % de las
+# solicitudes del borde a pedidos-api (inyeccion de fallas de Istio, sin tocar el servicio). El 5 % es
+# 50 veces el ritmo sostenible del presupuesto (0,1 %), por encima del umbral de quema rapida (14,4).
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: pedidos-api-demo-errores
+  namespace: logiandes
+spec:
+  hosts:
+    - pedidos-api.logiandes.svc.cluster.local
+  http:
+    - fault:
+        abort:
+          percentage:
+            value: 5
+          httpStatus: 503
+      route:
+        - destination:
+            host: pedidos-api.logiandes.svc.cluster.local
+            port:
+              number: 8000

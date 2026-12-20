@@ -1,13 +1,23 @@
-# Observabilidad como codigo (Tarea 7; se amplia en el Proyecto Final):  kubectl apply -k observability/
+# Observabilidad como codigo:  kubectl apply -k observability/   (lo hace observability/instalar-observabilidad.sh)
+#   Tarea 7:
 #   - PodMonitor de los sidecars de Istio;
-#   - tablero "LogiAndes - Escalado" de Grafana (ConfigMap con la etiqueta grafana_dashboard=1, que el
-#     sidecar de Grafana carga solo).
+#   - tablero "LogiAndes - Escalado".
+#   Proyecto Final:
+#   - ServiceMonitor de las metricas que el colector calcula a partir de las trazas (spanmetrics);
+#   - PrometheusRule slo-pedidos: reglas de registro del SLI y alertas por tasa de consumo del presupuesto
+#     de error (ventanas 1 h/5 min y 6 h/30 min) y de colas/DLQ, cada una con su runbook;
+#   - tablero "LogiAndes - Operacion" (SLO, presupuesto restante, colas, DLQ, replicas, WAF 403, 429,
+#     capa de datos y registros enlazados con las trazas).
+# Los tableros van en ConfigMap con la etiqueta grafana_dashboard=1: el sidecar de Grafana los carga solo.
+# La regla de demostracion (reglas/slo-pedidos-demo.yaml) NO esta aqui: la aplica y la retira chaos/alerta-demo.sh.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: monitoreo
 
 resources:
   - podmonitor-istio.yaml
+  - servicemonitor-otel.yaml
+  - reglas/slo-pedidos.yaml
 
 generatorOptions:
   disableNameSuffixHash: true
@@ -18,3 +28,6 @@ configMapGenerator:
   - name: tablero-logiandes-escalado
     files:
       - grafana/logiandes-escalado.json
+  - name: tablero-logiandes-operacion
+    files:
+      - grafana/logiandes-operacion.json

@@ -1,0 +1,59 @@
+# Grafana Alloy (chart grafana/alloy 1.17.0): lee los registros de los contenedores por la API de
+# Kubernetes y los envia a Loki con las etiquetas namespace, pod, container y app. Las lineas de los
+# servicios llevan trace_id=<32 hex>: Grafana las enlaza con la traza en Tempo (campo derivado).
+#   helm upgrade --install alloy grafana/alloy --version 1.17.0 -n monitoreo -f observability/valores/alloy.yaml
+controller:
+  type: deployment
+  replicas: 1
+  nodeSelector:
+    logiandes.io/rol: observabilidad
+alloy:
+  resources:
+    requests: { cpu: 50m, memory: 96Mi }
+    limits: { cpu: 500m, memory: 384Mi }
+  configMap:
+    create: true
+    content: |
+      discovery.kubernetes "pods" {
+        role = "pod"
+      }
+
+      discovery.relabel "pods" {
+        targets = discovery.kubernetes.pods.targets
+        rule {
+          source_labels = ["__meta_kubernetes_namespace"]
+          regex         = "logiandes|borde|identidad|monitoreo|keda"
+          action        = "keep"
+        }
+        rule {
+          source_labels = ["__meta_kubernetes_namespace"]
+          target_label  = "namespace"
+        }
+        rule {
+          source_labels = ["__meta_kubernetes_pod_name"]
+          target_label  = "pod"
+        }
+        rule {
+          source_labels = ["__meta_kubernetes_pod_container_name"]
+          target_label  = "container"
+        }
+        rule {
+          source_labels = ["__meta_kubernetes_pod_label_app"]
+          target_label  = "app"
+        }
+        rule {
+          source_labels = ["__meta_kubernetes_pod_node_name"]
+          target_label  = "nodo"
+        }
+      }
+
+      loki.source.kubernetes "pods" {
+        targets    = discovery.relabel.pods.output
+        forward_to = [loki.write.loki.receiver]
+      }
+
+      loki.write "loki" {
+        endpoint {
+          url = "http://loki.monitoreo.svc.cluster.local:3100/loki/api/v1/push"
+        }
+      }

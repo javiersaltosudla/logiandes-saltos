@@ -50,6 +50,12 @@ bootstrap:
         archive_timeout: 60s
         archive_command: pgbackrest --stanza=logiandes archive-push %p
         log_min_duration_statement: 1000
+        # Proyecto Final: estadisticas por consulta (calls, tiempo medio y maximo) para el analisis de
+        # la latencia de la capa de datos (data/scripts/latencia-consultas.sh). Requiere reinicio:
+        # va en la configuracion inicial del cluster.
+        shared_preload_libraries: pg_stat_statements
+        pg_stat_statements.track: top
+        track_io_timing: "on"
   initdb:
     - encoding: UTF8
     - locale: C.UTF-8

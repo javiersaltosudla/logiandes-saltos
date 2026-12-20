@@ -16,6 +16,9 @@ IP=$(ssh -G logiandes-app-1 | awk '/^hostname /{print $2}')
 marca "1. IP de app-1: $IP -> k8s/borde/generador-carga.vars y reinicio del gateway"
 sed -i "s/^GENERADOR_CARGA_IP=.*/GENERADOR_CARGA_IP=$IP/" "$K8S/borde/generador-carga.vars"
 "$K8S/scripts/aplicar-borde.sh" >/dev/null
+# Proyecto Final: el reinicio deja replicas apagandose (35 s) y nodos nuevos que el NLB aun no marca sanos
+# (2 comprobaciones de 10 s). Se espera a que el reparto del NLB se estabilice antes de la prueba de humo.
+sleep 45
 kubectl -n borde exec deploy/gateway -c nginx -- grep -A3 'geo \$generador_carga' /etc/nginx/conf.d/default.conf
 
 marca "2-4. k6 $K6_VERSION, /etc/hosts y archivos en app-1"

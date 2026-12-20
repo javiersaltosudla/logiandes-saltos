@@ -12,9 +12,10 @@ es() { [ "$1" = "$2" ] && echo OK || echo FALLA; }
 pf() { kubectl -n monitoreo port-forward "svc/$1" "$2" >/dev/null 2>&1 & echo $!; }
 {
 echo "Prueba de humo de LogiAndes - $(date -u '+%F %T') UTC"; echo
-fila "Comprobacion" "Medido" "Resultado"
+printf '%-58s %-28s %s\n' "Comprobacion" "Medido" "Resultado"
 N=$(kubectl get nodes --no-headers 2>/dev/null | grep -c ' Ready'); fila "Nodos de Kubernetes listos (k8s1, k8s2, k8s3)" "$N" "$(es 3 "$N")"
-NL=$(kubectl get pods -A --no-headers 2>/dev/null | grep -Ev 'Running|Completed' | wc -l); fila "Pods que no estan Running/Completed" "$NL" "$(es 0 "$NL")"
+# Los pods que terminan (Terminating) son normales justo despues de un reinicio: no cuentan como falla.
+NL=$(kubectl get pods -A --no-headers 2>/dev/null | grep -Ev 'Running|Completed|Terminating' | wc -l); fila "Pods con problemas (no Running/Completed/Terminating)" "$NL" "$(es 0 "$NL")"
 G=$(kubectl -n borde get deploy gateway -o jsonpath='{.status.readyReplicas}'); fila "Replicas listas del gateway del borde" "$G" "$(es 3 "$G")"
 GN=$(kubectl -n borde get pods -l app=gateway -o jsonpath='{range .items[*]}{.spec.nodeName}{"\n"}{end}' | sort -u | wc -l)
 fila "Nodos distintos con gateway" "$GN" "$( [ "$GN" -ge 2 ] && echo OK || echo FALLA)"

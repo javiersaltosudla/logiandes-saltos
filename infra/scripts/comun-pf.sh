@@ -28,7 +28,7 @@ config_ssh() {
     || { echo "Agregue 'Include logiandes.conf' al inicio de ~/.ssh/config"; return 1; }
 }
 
-hosts_ssh() { grep -E '^Host logiandes-' "$HOME/.ssh/logiandes.conf" | awk '{print $2}'; }
+hosts_ssh() { grep -E '^[[:space:]]*Host logiandes-' "$HOME/.ssh/logiandes.conf" | awk '{print $2}'; }
 
 tunel_arriba() {
   if [ -f "$TUNEL_PID" ] && kill -0 "$(cat "$TUNEL_PID")" 2>/dev/null; then return 0; fi

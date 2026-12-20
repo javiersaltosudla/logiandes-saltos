@@ -46,11 +46,24 @@ spec:
         sidecar.istio.io/proxyMemory: "64Mi"
         sidecar.istio.io/proxyMemoryLimit: "256Mi"
         sidecar.istio.io/statsHistogramBuckets: '{"istiocustom":[5,10,25,50,100,200,300,400,500,750,1000,2500,5000,10000,30000]}'
+        # Proyecto Final: al apagarse, el sidecar sigue reenviando 45 s (cubre la pausa preStop de Nginx).
+        proxy.istio.io/config: '{"terminationDrainDuration": "45s"}'
     spec:
+      # Proyecto Final: apagado sin cortes detras del NLB. Al recibir la orden de apagado, la replica deja
+      # de estar "lista": el /healthz del nodo (healthCheckNodePort) responde 503 y el NLB saca al nodo
+      # del reparto en 2 comprobaciones de 10 s. Mientras tanto Nginx sigue atendiendo (preStop de 35 s).
+      terminationGracePeriodSeconds: 60
       topologySpreadConstraints:   # una replica por nodo
+        # Proyecto Final: obligatorio (DoNotSchedule). Con ScheduleAnyway el planificador dejo dos replicas
+        # en k8s2 y ninguna en k8s1. nodeTaintsPolicy Honor: un nodo vaciado (cordon) no cuenta, asi la
+        # replica desalojada puede ir a otro nodo. matchLabelKeys: en una actualizacion solo se cuentan
+        # las replicas de la version nueva.
         - maxSkew: 1
           topologyKey: kubernetes.io/hostname
-          whenUnsatisfiable: ScheduleAnyway
+          whenUnsatisfiable: DoNotSchedule
+          nodeTaintsPolicy: Honor
+          matchLabelKeys:
+            - pod-template-hash
           labelSelector:
             matchLabels:
               app: gateway
@@ -63,6 +76,10 @@ spec:
           type: RuntimeDefault
       containers:
         - name: nginx
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "35"]
           image: owasp/modsecurity-crs:4.25.2-nginx-202612090212-lts
           envFrom:
             - configMapRef:
@@ -173,8 +190,15 @@ metadata:
   name: gateway
   namespace: borde
 spec:
-  type: NodePort
+  # Proyecto Final: tipo LoadBalancer para poder fijar healthCheckNodePort (Kubernetes solo lo permite en
+  # ese tipo). El balanceador real es el NLB de OpenTofu (infra/modules/kubernetes/borde-nlb.tf): la clase
+  # propia hace que ningun controlador del cluster (ni ServiceLB de k3s) intente crear otro. Se siguen
+  # usando el NodePort 30443 (trafico) y el 30444 (/healthz de kube-proxy: 200 si el nodo tiene una
+  # replica lista, 503 si no), que es lo que consulta la comprobacion de salud del NLB.
+  type: LoadBalancer
+  loadBalancerClass: logiandes.io/nlb-aws-opentofu
   externalTrafficPolicy: Local
+  healthCheckNodePort: 30444
   selector:
     app: gateway
   ports:

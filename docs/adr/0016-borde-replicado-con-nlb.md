@@ -21,13 +21,22 @@ NodePort de k8s1 por IP.
 ## Decisión
 Adoptaremos la alternativa 3: 3 réplicas del gateway repartidas por nodo (`topologySpreadConstraints`),
 `PodDisruptionBudget` con a lo sumo 1 réplica fuera a la vez, `externalTrafficPolicy: Local` (IP del
-cliente) y un NLB interno con una IP fija por zona (10.0.11.250 y 10.0.12.250), comprobación TCP cada 10 s
-y 30 s de drenaje de conexiones. El túnel y el generador de carga apuntan al NLB.
+cliente) y un NLB interno con una IP fija por zona (10.0.11.250 y 10.0.12.250). La comprobación de salud del
+NLB es HTTP al `/healthz` que kube-proxy publica para el Service (`healthCheckNodePort: 30444`): responde
+200 solo si el nodo tiene una réplica del gateway **lista**. Cada réplica, al recibir la orden de
+apagado, deja de estar lista pero sigue atendiendo 35 s (`preStop`), con un período de gracia de 60 s y
+el sidecar de Istio drenando 45 s; en ese tiempo el NLB saca al nodo del reparto (2 comprobaciones de
+10 s). El túnel y el generador de carga apuntan al NLB.
+
+*Ajuste durante la validación:* la primera versión usaba una comprobación TCP al NodePort. En la prueba
+de humo posterior a un reinicio del gateway, 6 de 301 pedidos (2 %) quedaron sin respuesta: el NLB seguía
+enviando conexiones hasta 20 s a nodos cuya réplica ya se había apagado. La comprobación HTTP con la pausa
+de apagado elimina ese lapso.
 
 ## Consecuencias
 (+) Elimina el punto único de falla del borde y reparte su CPU entre tres nodos.
 (+) El vaciado de un nodo (experimento 1) no corta la entrada de pedidos.
-(-) Mientras el NLB detecta un nodo sin gateway (2 comprobaciones de 10 s), algunas conexiones nuevas
-hacia ese nodo pueden fallar; se mide en el experimento 1.
+(-) Un apagado de réplica tarda hasta 60 s en completarse (pausa de 35 s más el cierre); un vaciado
+de nodo es más lento, a cambio de no cortar conexiones. Se mide en el experimento 1.
 (-) Keycloak sigue en una sola réplica fijada a k8s1 (su NetworkPolicy depende de la IP del nodo): riesgo
 residual aceptado y documentado.

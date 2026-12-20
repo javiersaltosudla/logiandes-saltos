@@ -126,3 +126,9 @@ variable "borde_nlb_clientes" {
   type    = list(string)
   default = []
 }
+
+variable "nodeport_salud_borde" {
+  description = "healthCheckNodePort del Service gateway (k8s/borde/gateway.yaml): /healthz de kube-proxy para el NLB."
+  type        = number
+  default     = 30444
+}

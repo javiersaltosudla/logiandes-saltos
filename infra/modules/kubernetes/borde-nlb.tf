@@ -7,8 +7,12 @@
 #   - destino de tipo instancia y NodePort 30443: el NLB conserva la IP del cliente (la limitacion de
 #     tasa por IP del borde sigue funcionando y app-1 sigue exenta);
 #   - balanceo entre zonas activado: una IP del NLB llega a los nodos de las dos zonas;
-#   - comprobacion de salud TCP al NodePort: con externalTrafficPolicy Local, un nodo sin replica del
-#     gateway no acepta la conexion y el NLB deja de enviarle trafico (2 fallas x 10 s).
+#   - comprobacion de salud HTTP al /healthz que kube-proxy publica en el healthCheckNodePort (30444):
+#     responde 200 solo si el nodo tiene una replica del gateway LISTA. Cuando una replica empieza a
+#     apagarse deja de estar lista, el nodo responde 503 y el NLB lo saca del reparto (2 fallas x 10 s)
+#     mientras la replica sigue atendiendo su pausa de 35 s (preStop). Asi un reinicio o un vaciado de
+#     nodo no deja conexiones colgadas. (Con una comprobacion TCP el NLB no distingue una replica que se
+#     esta apagando y sigue enviando conexiones hasta 20 s a un nodo que ya no las acepta.)
 # ---------------------------------------------------------------------------
 locals {
   borde_nodos = var.borde_nlb ? merge(
@@ -49,8 +53,10 @@ resource "aws_lb_target_group" "borde" {
   deregistration_delay = 30
 
   health_check {
-    protocol            = "TCP"
-    port                = "traffic-port"
+    protocol            = "HTTP"
+    port                = tostring(var.nodeport_salud_borde)
+    path                = "/healthz"
+    matcher             = "200"
     interval            = 10
     healthy_threshold   = 2
     unhealthy_threshold = 2
@@ -90,6 +96,18 @@ resource "aws_vpc_security_group_ingress_rule" "borde_desde_nlb" {
   ip_protocol       = "tcp"
   from_port         = var.nodeport_https
   to_port           = var.nodeport_https
+}
+
+# Comprobaciones de salud HTTP del NLB al /healthz de kube-proxy (healthCheckNodePort del gateway).
+resource "aws_vpc_security_group_ingress_rule" "borde_salud_desde_nlb" {
+  for_each = var.borde_nlb ? toset(local.borde_ips) : toset([])
+
+  security_group_id = aws_security_group.k8s.id
+  description       = "Salud HTTP del borde (healthCheckNodePort) desde el NLB (${each.value})"
+  cidr_ipv4         = each.value
+  ip_protocol       = "tcp"
+  from_port         = var.nodeport_salud_borde
+  to_port           = var.nodeport_salud_borde
 }
 
 # Clientes que llegan por el NLB (bastion por el tunel SSH y app-1 con k6 y la sonda de los experimentos).

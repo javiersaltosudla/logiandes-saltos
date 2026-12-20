@@ -29,4 +29,4 @@ echo "== Versiones instaladas"; helm list -A
 echo "== APIs de metricas registradas (deben decir True)"
 kubectl get apiservice v1beta1.metrics.k8s.io v1beta1.custom.metrics.k8s.io v1beta1.external.metrics.k8s.io
 echo "== Pods de la plataforma"; kubectl get pods -n monitoreo -o wide; kubectl get pods -n keda -o wide
-echo "== metrics-server (kubectl top)"; kubectl top nodes; kubectl top pods -n logiandes --containers | head -n 12
+echo "== metrics-server (kubectl top)"; kubectl top nodes; kubectl top pods -n logiandes --containers | sed -n "1,12p"

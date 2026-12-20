@@ -27,8 +27,9 @@ preflight:
 	  command -v $$h >/dev/null && echo "OK  $$h" || { echo "FALTA $$h"; exit 1; }; done
 	@test -f infra/envs/dev/terraform.tfvars || { echo "FALTA infra/envs/dev/terraform.tfvars"; exit 1; }
 	@test -f $$HOME/.logiandes-secretos.env || { echo "FALTA ~/.logiandes-secretos.env"; exit 1; }
+	@test -n "$${TF_VAR_state_passphrase:-}" || { echo "FALTA TF_VAR_state_passphrase (frase del cifrado del estado): read -rsp 'Frase: ' TF_VAR_state_passphrase; export TF_VAR_state_passphrase"; exit 1; }
 	@grep -Eq '^Include (~/.ssh/)?logiandes.conf' $$HOME/.ssh/config || { echo "FALTA 'Include logiandes.conf' en ~/.ssh/config"; exit 1; }
-	@! git ls-files | grep -E '(\.tfvars$$|\.env$$|openbao-init|/tls/|kubeconfig)' || { echo "Hay archivos sensibles versionados"; exit 1; }
+	@! git ls-files | grep -E '(\.tfvars$$|\.tfstate|openbao-init|/tls/.*\.(key|pem)$$|kubeconfig\.ya?ml$$|(secretos|servicios)[^/]*\.env$$|(^|/)\.env$$)' || { echo "Hay archivos sensibles versionados"; exit 1; }
 	@aws sts get-caller-identity --query Arn --output text >/dev/null && echo "OK  credenciales de AWS"
 	@echo "Preflight correcto."
 

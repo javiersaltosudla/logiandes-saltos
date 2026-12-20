@@ -12,7 +12,7 @@ read -rp "Se destruira TODO el entorno dev de LogiAndes. Escriba DESTRUIR para c
 [ "$r" = DESTRUIR ] || { echo "Cancelado."; exit 1; }
 REPO1=$(ruta_repo1); T0=$(date +%s)
 for n in pg1 pg2 pg3 pgrestore; do
-  grep -q "^Host logiandes-$n\$" "$HOME/.ssh/logiandes.conf" 2>/dev/null && \
+  grep -Eq "^[[:space:]]*Host logiandes-$n\$" "$HOME/.ssh/logiandes.conf" 2>/dev/null && \
     ssh -o ConnectTimeout=10 "logiandes-$n" 'sudo logiandes-configurar-repo2.sh quitar' </dev/null || true
 done
 tunel_abajo

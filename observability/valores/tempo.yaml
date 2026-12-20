@@ -10,9 +10,11 @@ tempo:
           endpoint: "0.0.0.0:4317"
         http:
           endpoint: "0.0.0.0:4318"
+  # Proyecto Final: 2 GiB de limite. Con 1 GiB, tras horas de carga Tempo se quedaba sin memoria al
+  # cerrar un bloque grande del WAL (OOMKilled en bucle) y dejaba de recibir trazas.
   resources:
-    requests: { cpu: 100m, memory: 256Mi }
-    limits: { cpu: "1", memory: 1Gi }
+    requests: { cpu: 100m, memory: 512Mi }
+    limits: { cpu: "1", memory: 2Gi }
 persistence:
   enabled: true
   size: 10Gi

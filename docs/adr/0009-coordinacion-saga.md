@@ -41,3 +41,13 @@ Se adopta la **orquestación** (alternativa 2), que en la taxonomía de Ford et 
 - La prueba de carga con fallas termina con 0 SAGA en estado no final y con tantos cupos liberados como SAGA compensadas (`services/scripts/verificar.sh`).
 - `scripts/demo-saga.sh` muestra las transiciones de un pedido feliz, uno sin cupo y uno compensado.
 - Revisar esta decisión si el flujo crece con plazos y reglas largas (por ejemplo, devoluciones): en ese caso convendría un motor de flujos como AWS Step Functions o Temporal.
+
+## Verificación (Proyecto Final, 2026-12-20)
+- Con el consumidor de facturación detenido 5 min y un pod eliminado a la fuerza en pleno vaciado, la
+  verificación final dio 0 SAGA en estado no final, 21 325 SAGA compensadas = 21 325 cupos liberados y
+  facturas emitidas = pedidos confirmados (189 558), sin duplicados (`chaos/evidencias/consumidor-*`).
+- Los conteos de pg_stat_statements de la carga media cuadran con la SAGA: de 36 001 pedidos, 30 448 se
+  confirmaron, 1882 fueron rechazados por crédito y 3671 no encontraron vehículo; crédito procesó
+  exactamente 3671 compensaciones (C2) para liberar su cupo.
+- El orquestador ya escala con KEDA (ADR-0014). En la rampa, su cola llegó a 1527 mensajes (Tarea 7:
+  44 262); el nuevo límite de la SAGA en el pico es crédito, con una réplica fija (riesgo R-26).

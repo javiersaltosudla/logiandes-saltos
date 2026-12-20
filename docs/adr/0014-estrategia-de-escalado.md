@@ -1,6 +1,6 @@
 # ADR-0014: Estrategia de escalado automático: HPA para la API y KEDA para los consumidores
 
-Estado: Aceptado
+Estado: Aceptado; modificado en el Proyecto Final (orquestador con KEDA; borde en ADR-0016)
 Fecha: 2026-12-18
 
 ## Contexto
@@ -74,3 +74,22 @@ Arranque en frío de facturación (de 0 réplicas a factura emitida): 19 s (15 s
   bloquea la fila de su SAGA y los mensajes repetidos se descartan.
 - Se agrega un tercer nodo (k8s3) y `PodDisruptionBudget` para pedidos-api, facturacion-consulta,
   orquestador y gateway.
+
+## Verificación (Proyecto Final, 2026-12-20)
+Rampa de 10 a 150 pedidos/s (20 min) con 7 min de observación (`load/resultados/rampa-pf-*`):
+
+| Medida | Tarea 7 | Proyecto Final |
+|---|---|---|
+| Pedidos procesados / error | — / 10,2 % | 101 999 / 0 % (0 respuestas 5xx) |
+| p95 de extremo a extremo (k6) | 2201 ms | 663 ms (p99 1282 ms) |
+| Cola máxima del orquestador | 44 262 | 1527 |
+| API: réplicas listas / reacción | 2 a 4 | 2 a 4 (el HPA pidió 6); 31 s, máximo a los 137 s, sin oscilar |
+
+- El SLO de 400 ms todavía no se cumple en el pico. Causas medidas: (1) tras el vaciado de un nodo, 2 de
+  las 3 réplicas del borde quedaron en k8s1, que llegó al 100 % de CPU (riesgo R-27); (2) 2 de las 6
+  réplicas pedidas de la API no superaron su sonda de arranque (sin `FailedScheduling` ni rechazos de
+  PostgreSQL; causa exacta sin determinar); (3) crédito, con una réplica fija, procesa unos 90 mensajes/s y
+  acumuló 49 873 mensajes (riesgo R-26).
+- Facturación, rastreo y notificaciones oscilaron (3 a 5 cambios de sentido): conviene revisar su
+  `cooldownPeriod` y la ventana de estabilización.
+- Mejoras: KEDA para crédito, reequilibrar el borde después de cada mantenimiento y escalar nodos.

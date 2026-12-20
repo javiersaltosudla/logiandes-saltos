@@ -1,6 +1,6 @@
 # ADR-0016: Borde replicado detrás de un balanceador de red interno
 
-Estado: Aceptado (modifica la ubicación del borde de ADR-0013 y ADR-0014)
+Estado: Aceptado (modifica la ubicación del borde de ADR-0013 y ADR-0014); verificado en el Proyecto Final
 Fecha: 2026-12-19
 
 ## Contexto
@@ -40,3 +40,16 @@ de apagado elimina ese lapso.
 de nodo es más lento, a cambio de no cortar conexiones. Se mide en el experimento 1.
 (-) Keycloak sigue en una sola réplica fijada a k8s1 (su NetworkPolicy depende de la IP del nodo): riesgo
 residual aceptado y documentado.
+
+## Cumplimiento
+- `kubectl -n borde get pods -o wide`: una réplica `gateway` por nodo (k8s1, k8s2 y k8s3).
+- `aws elbv2 describe-target-health`: los tres nodos `healthy` en el grupo del NLB.
+- `make test`: «Réplicas listas del gateway del borde» = 3 y «Nodos distintos con gateway» ≥ 2.
+
+## Verificación (Proyecto Final, 2026-12-20)
+- Vaciado de k8s2 con la carga media: terminó en 44 s y la sonda envió 2358 pedidos sin una sola falla
+  (p95 de 87 a 144 ms mientras los pods se reubicaban), 0 pedidos perdidos (`chaos/evidencias/nodo-*`).
+- Hallazgo: al volver k8s2, el borde no se reequilibró solo (2 réplicas en k8s1, 1 en k8s3); la regla de
+  reparto obligatoria solo actúa al programar pods nuevos. En la rampa, k8s1 llegó al 100 % de CPU con el
+  TLS y el WAF de dos réplicas. Mitigación: `kubectl -n borde rollout restart deploy/gateway` después de
+  cada mantenimiento, o un descheduler (riesgo R-27).

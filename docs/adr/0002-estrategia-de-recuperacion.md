@@ -33,3 +33,19 @@ Todas las estrategias se apoyan en respaldos con historia (restauración a un pu
 ## Cumplimiento
 - Alarma si el retraso de la réplica entre regiones supera 60 s (base transaccional) o 300 s (base de rastreo).
 - Simulacro trimestral de restauración y uno semestral de conmutación a us-east-2. Se miden el RTO y el RPO reales y se registran en el repositorio.
+
+## Verificación (Proyecto Final, 2026-12-20)
+Medido en la región primaria con la carga media (50 pedidos/s) y una sonda de 5 pedidos/s
+(`chaos/evidencias/`, `data/evidencias/`, `infra/evidencias/`):
+
+| Escenario | Interrupción para el cliente | Datos confirmados perdidos | Objetivo |
+|---|---|---|---|
+| Vaciado de un nodo de Kubernetes | 0 s (0 errores en 2358 pedidos) | 0 | API: RTO ≤ 15 min, RPO ≤ 1 min |
+| `kill -9` del primario de PostgreSQL | 28,8 s (nuevo líder en 27,1 s) | 0 de 1656 (RPO 0) | Base: RTO ≤ 15 min, RPO ≤ 1 min |
+| Consumidor de facturación detenido 5 min | 0 s para la API; cola vaciada en < 1 min | 0 (facturas = confirmados) | Facturación: RTO ≤ 4 h |
+| Restauración desde repo2 (Silo) | 16,1 s | 0 (huellas idénticas) | Base: RTO ≤ 15 min |
+| Reconstrucción total (`make up`) | 31 min | — (los datos se restauran aparte) | Pérdida del sitio |
+
+Los objetivos dentro de la región se cumplen. La región de recuperación (us-east-2) no se desplegó en el
+laboratorio: el RTO ante la pérdida de la región sigue dependiendo de reconstruir (31 min más la
+restauración), por encima de los 15 min de la API (riesgo R-03 pendiente).

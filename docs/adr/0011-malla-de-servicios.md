@@ -32,3 +32,13 @@ Se usa **Istio 1.32** con sidecar, perfil `minimal` (solo istiod; sin ingress ga
 - `kubectl -n logiandes get pods`: todos los pods con 2/2 contenedores listos (servicio e istio-proxy).
 - `kubectl get peerauthentication -A`: modo STRICT en `logiandes` y `borde`.
 - Pruebas P6 y P7 de la Tarea 6: un pod sin malla no logra conectar y una identidad no autorizada recibe 403.
+
+## Verificación (Proyecto Final, 2026-12-20)
+- La única llamada síncrona entre servicios (pedidos-api → facturación) tiene un `timeout` de 1 s en la
+  malla, sin reintentos, y expulsión de réplicas que fallan (`chaos/latencia/proteccion.yaml`).
+- Hallazgo del experimento de latencia: al inyectar con Istio una demora de 3 s en el 50 % de esas
+  llamadas, el `timeout` de 1 s **no** la cortó, porque la demora inyectada en una ruta ocurre antes de que
+  empiece a contar el `timeout` de esa misma ruta. Actuó el límite de 3 s de la API (32 % de las consultas
+  de facturas con 503, p95 3080 ms) y la creación de pedidos no se afectó (0 errores, p95 101 ms).
+- Consecuencia: para validar un `timeout` de la malla, la demora debe inyectarse en un salto posterior;
+  y conviene alinear el límite de la API con el de la malla (1 s).

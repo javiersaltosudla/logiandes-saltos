@@ -29,3 +29,10 @@ El borde de LogiAndes es el único punto expuesto a Internet. Debe bloquear inye
 ## Cumplimiento
 - `k8s/borde/modo-waf.env` con `MODSEC_RULE_ENGINE=On`.
 - Pruebas P1 y P2 con 403 y su ID de regla. La ejecución de `waf-ajuste.sh bloqueo` sin ninguna respuesta 403.
+
+## Actualización (Proyecto Final, 2026-12-20)
+El inicio de sesión real de cliente1 en el portal (flujo de código con PKCE) recibió 403: las reglas
+934110 (SSRF, PL1) y 931130 (PL2) se activan con el parámetro `redirect_uri=http://localhost:8765/callback`.
+Siguiendo esta misma decisión, se agregó una exclusión acotada (id 1002) que quita solo
+`ARGS:redirect_uri` de esas dos reglas y solo en `/realms/logiandes/protocol/openid-connect/(auth|token)`.
+El resto del CRS sigue activo en esas rutas, y la prueba de humo sigue bloqueando la inyección SQL (403).

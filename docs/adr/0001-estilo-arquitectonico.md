@@ -1,7 +1,7 @@
 # ADR-0001: Adoptar una arquitectura basada en servicios grandes
 
 Estado: Aceptado
-Fecha: 2026-11-2
+Fecha: 2026-11-27
 
 ## Contexto
 LogiAndes atiende aproximadamente 40000 envíos diarios en Ecuador, Perú y Colombia, con picos de 3× en Cyber Monday y Navidad. Hay tres perfiles de carga distintos (pedidos interactivos, ingesta continua con ráfagas y facturación dependiente del SRI). El equipo de TI es de 6 personas y el presupuesto de nube es de US$8.000/mes. Características prioritarias: disponibilidad, elasticidad y recuperabilidad.

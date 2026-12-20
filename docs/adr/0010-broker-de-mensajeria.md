@@ -34,3 +34,10 @@ Kafka queda como alternativa documentada para la telemetría GPS masiva si LogiA
 - `rabbitmqctl list_queues name type` solo muestra colas `quorum` con 3 miembros.
 - La alerta `MensajesEnDLQ` de Prometheus está activa.
 - `probar-permisos.py` pasa todas sus pruebas.
+
+## Verificación (Proyecto Final, 2026-12-20)
+- Las colas de quórum absorbieron sin pérdidas un consumidor detenido 5 min (~13 000 mensajes en
+  `q.facturacion`) y la rampa a 150 pedidos/s (hasta 49 873 mensajes en `q.credito`); las seis DLQ
+  terminaron en 0.
+- Al eliminar a la fuerza un consumidor en pleno vaciado, RabbitMQ reentregó los mensajes sin confirmar y
+  la idempotencia descartó los repetidos (10 en facturación).

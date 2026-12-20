@@ -38,3 +38,13 @@ Adoptaremos la replicación síncrona por quórum (alternativa 3) como modo por 
 ## Relación con requisitos y riesgos
 - Tarea 1: RTO ≤ 15 min y RPO ≤ 1 min de la base transaccional; riesgos R-01 (base en instancia única) y R-02 (respaldo nocturno sin restauración probada).
 - ADR-0002: la replicación entre zonas complementa la réplica entre regiones del warm standby (pendiente para el Proyecto Final).
+
+## Verificación (Proyecto Final, 2026-12-20)
+- `kill -9` de Patroni y PostgreSQL en el primario (pg2) con la carga media: pg1 asumió como líder en
+  27,1 s (Tarea 3: 25,9 a 27,5 s) y los clientes volvieron a crear pedidos a los 28,8 s. Los 1656 pedidos
+  confirmados durante el experimento estaban en el nuevo primario: **RPO 0**. Nunca hubo más de un nodo
+  aceptando escrituras y pg2 volvió solo como `Quorum Standby` en `streaming`, sin retraso
+  (`chaos/evidencias/primario-*`).
+- Casi todo el tiempo de conmutación es la espera a que caduque la llave del líder muerto (`ttl: 30` en
+  `data/patroni/patroni.yml.tftpl`). Bajarla a 20 s acortaría la interrupción, a cambio de más riesgo de
+  conmutaciones innecesarias ante una pausa de red.

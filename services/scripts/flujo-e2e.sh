@@ -51,9 +51,16 @@ q() { echo "$2" | ssh "logiandes-$L" "sudo -u postgres psql -XAtq -F ' | ' -d $1
   done
   echo "SAGA terminada en $(python3 -c "import time; print(round(time.time() - $T0, 2))") s: estado $S"
   echo "$E" | jq '{pedido_id, estado, saga, vehiculo, transiciones}'
-  sleep 2
+  # Facturacion y notificaciones pueden estar en 0 replicas (KEDA, escalado a cero): la factura llega
+  # cuando el consumidor arranca. Se espera hasta 120 s y se mide cuanto tardo desde el POST.
+  for i in $(seq 1 60); do
+    F=$(curl -s --cacert "$CA" -H "Authorization: Bearer $TK" "$API/pedidos/$P/factura")
+    [ "$(echo "$F" | jq '.facturas | length' 2>/dev/null)" -gt 0 ] 2>/dev/null && break
+    sleep 2
+  done
+  echo "Factura disponible $(python3 -c "import time; print(round(time.time() - $T0, 1))") s despues del POST"
   echo "GET /api/pedidos/$P/factura:"
-  curl -s --cacert "$CA" -H "Authorization: Bearer $TK" "$API/pedidos/$P/factura" | jq .
+  echo "$F" | jq .
   L=$(lider)
   echo "Factura en svc_facturacion (primario $L):"; q svc_facturacion "SELECT numero, pedido_id, total, emitida_en FROM facturas WHERE pedido_id = $P"
   echo "Notificaciones en svc_notificaciones:"; q svc_notificaciones "SELECT pedido_id, tipo, canal FROM notificaciones WHERE pedido_id = $P"

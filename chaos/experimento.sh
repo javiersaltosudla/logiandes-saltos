@@ -21,6 +21,9 @@ ID="$EXP-$(date -u +%Y%m%dT%H%M%SZ)"; EV="$RAIZ/chaos/evidencias/$ID"; mkdir -p 
 REMOTO="/opt/logiandes-carga/resultados/sonda-$ID.csv"
 LOG="$EV/linea-de-tiempo.txt"
 hito() { echo "$(date -u +%FT%T.%3NZ) $*" | tee -a "$LOG"; }
+# T0 se toma con el reloj de app-1 (sincronizado con Amazon Time Sync), el mismo que marca cada fila de la
+# sonda. El reloj de WSL puede desviarse varios segundos y falsearia la medicion.
+t0_app() { ssh logiandes-app-1 'date +%s.%N'; }
 lider() {
   for n in pg1 pg2 pg3; do
     ssh -o ConnectTimeout=5 "logiandes-$n" "sudo -u postgres patronictl -c /etc/patroni/patroni.yml list -f json" 2>/dev/null \
@@ -51,7 +54,11 @@ hito "Fin de la linea base"
 
 case "$EXP" in
 nodo)
-  T0=$(date +%s.%N); hito "T0: kubectl drain $NODO (respeta los PodDisruptionBudget)"
+  # DNS del cluster con 2 replicas: si su unica replica estuviera en el nodo vaciado, habria segundos sin DNS.
+  kubectl -n kube-system scale deploy coredns --replicas=2 >/dev/null
+  kubectl -n kube-system rollout status deploy/coredns --timeout=90s >/dev/null
+  kubectl get pdb -A > "$EV/pdb-antes.txt"
+  T0=$(t0_app); hito "T0: kubectl drain $NODO (respeta los PodDisruptionBudget)"
   kubectl drain "$NODO" --ignore-daemonsets --delete-emptydir-data --timeout=6m 2>&1 | tee "$EV/drain.txt"
   hito "Drain terminado"
   kubectl get pods -A -o wide > "$EV/pods-durante.txt"
@@ -79,20 +86,24 @@ primario)
   hito "Nodos que aceptan escrituras tras reincorporar: $(primarios_activos)"
   ;;
 consumidor)
-  T0=$(date +%s.%N); hito "T0: consumidor de facturacion detenido (KEDA en pausa con 0 replicas)"
+  T0=$(t0_app); hito "T0: consumidor de facturacion detenido (KEDA en pausa con 0 replicas)"
   kubectl -n logiandes annotate scaledobject facturacion autoscaling.keda.sh/paused-replicas="0" --overwrite
   sleep 300
   kubectl -n logiandes get scaledobject facturacion -o wide > "$EV/scaledobject-pausado.txt"
   hito "Reanudacion del consumidor (se retira la pausa)"
   kubectl -n logiandes annotate scaledobject facturacion autoscaling.keda.sh/paused-replicas-
-  kubectl -n logiandes wait --for=condition=Available deploy/facturacion --timeout=3m
+  for i in $(seq 1 36); do
+    [ "$(kubectl -n logiandes get deploy facturacion -o jsonpath='{.status.readyReplicas}')" -ge 1 ] 2>/dev/null && break
+    sleep 5
+  done
+  hito "Consumidor de nuevo en marcha: $(kubectl -n logiandes get deploy facturacion -o jsonpath='{.status.readyReplicas}') replicas listas"
   sleep 20
   P=$(kubectl -n logiandes get pods -l app=facturacion -o name | head -1)
   hito "Eliminacion forzada de $P en pleno drenaje (mensajes en vuelo: se reentregan)"
   kubectl -n logiandes delete "$P" --grace-period=0 --force
   ;;
 latencia)
-  T0=$(date +%s.%N); hito "T0: +3 s de demora en el 50 % de las llamadas a facturacion (timeout de la malla 1 s)"
+  T0=$(t0_app); hito "T0: +3 s de demora en el 50 % de las llamadas a facturacion (timeout de la malla 1 s)"
   kubectl apply -f "$RAIZ/chaos/latencia/falla.yaml"
   sleep 180
   hito "Fin de la falla (se restablece solo la proteccion)"

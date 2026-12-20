@@ -25,6 +25,9 @@ spec:
   values:
     pilot:
       autoscaleEnabled: false
+      # Proyecto Final: 2 replicas. Istio crea un PodDisruptionBudget (minAvailable 1) para istiod; con
+      # una sola replica, vaciar el nodo donde corre (experimento 1) quedaria bloqueado.
+      replicaCount: 2
     global:
       proxy:
         resources:

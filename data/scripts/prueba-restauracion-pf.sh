@@ -33,7 +33,9 @@ h() { echo "$3" | ssh "logiandes-$1" "sudo -u postgres psql -h /var/run/postgres
   ssh "logiandes-$L" "sudo -u postgres logiandes-respaldo.sh $TIPO 2" | tail -n 3
   T1=$(date +%s); echo "Respaldo $TIPO en repo2: $((T1 - T0)) s"
   ssh logiandes-pgrestore 'sudo -u postgres pgbackrest --stanza=logiandes --repo=2 info' | sed -n 1,20p
-  ssh logiandes-pgrestore 'sudo logiandes-restaurar-prueba-repo2.sh' | grep -E 'Copia|Recuperacion|Total'
+  # El script de la Tarea 4 termina con un control sobre la base "logiandes" de la Tarea 3, que en el
+  # Proyecto Final puede no existir: su codigo de salida no cuenta; la integridad se mide abajo.
+  ssh logiandes-pgrestore 'sudo logiandes-restaurar-prueba-repo2.sh' 2>&1 | grep -E 'Copia|Recuperacion|Total' || true
   T2=$(date +%s); echo "Restauracion completa (copia + recuperacion + promocion): $((T2 - T1)) s"
   P2=$(h pgrestore svc_pedidos "$HUELLA_P"); F2=$(h pgrestore svc_facturacion "$HUELLA_F")
   echo "Restaurado  svc_pedidos     $P2"

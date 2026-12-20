@@ -47,10 +47,16 @@ fase_almacenamiento() {
   ssh logiandes-storage 'cd /opt/logiandes-storage && scripts/generar-secretos.sh && \
     docker compose -f compose/docker-compose.yml pull -q && scripts/openbao-inicializar.sh'
   # Fragmentos y token raiz: a WSL (600) y fuera de la VM. Nunca pasan por la pantalla ni por Git.
-  ( umask 077; ssh logiandes-storage 'cat ~/openbao-init.json' > "$HOME/.logiandes-openbao-init.json" )
-  ssh logiandes-storage 'shred -u ~/openbao-init.json 2>/dev/null || rm -f ~/openbao-init.json'
-  jq -r .root_token "$HOME/.logiandes-openbao-init.json" \
-    | ssh logiandes-storage 'cd /opt/logiandes-storage && scripts/openbao-configurar.sh' >/dev/null
+  # Solo si OpenBao se acaba de inicializar (el archivo existe en la VM): al reanudar la fase no se toca
+  # la copia de WSL ni se vuelve a configurar OpenBao.
+  if ssh logiandes-storage 'test -s ~/openbao-init.json'; then
+    ( umask 077; ssh logiandes-storage 'cat ~/openbao-init.json' > "$HOME/.logiandes-openbao-init.json.tmp" )
+    jq -e '.root_token' "$HOME/.logiandes-openbao-init.json.tmp" >/dev/null
+    mv "$HOME/.logiandes-openbao-init.json.tmp" "$HOME/.logiandes-openbao-init.json"
+    ssh logiandes-storage 'shred -u ~/openbao-init.json 2>/dev/null || rm -f ~/openbao-init.json'
+    jq -r .root_token "$HOME/.logiandes-openbao-init.json" \
+      | ssh logiandes-storage 'cd /opt/logiandes-storage && scripts/openbao-configurar.sh' >/dev/null
+  fi
   ssh logiandes-storage 'cd /opt/logiandes-storage && docker compose -f compose/docker-compose.yml up -d && \
     sleep 20 && scripts/configurar-buckets.sh && scripts/crear-cuentas.sh'
   marca "repo2 de pgBackRest en pg1, pg2 y pg3 (secretos por la entrada estandar)"
@@ -64,7 +70,8 @@ fase_almacenamiento() {
   fi
   L=$(lider_pg)
   ssh "logiandes-$L" 'sudo -u postgres pgbackrest --stanza=logiandes stanza-create && \
-    sudo -u postgres pgbackrest --stanza=logiandes check && sudo -u postgres logiandes-respaldo.sh full 2 && sudo -u postgres logiandes-respaldo.sh full 1'
+    sudo -u postgres pgbackrest --stanza=logiandes check && sudo -u postgres logiandes-respaldo.sh full 2 && \
+    sudo -u postgres logiandes-respaldo.sh full 1'
 }
 
 fase_mensajeria() {

@@ -24,9 +24,9 @@ sleep 60
 T0=$(date +%s); hito "T0: 503 inyectado en el 5 % de las solicitudes a pedidos-api"
 kubectl apply -f "$RAIZ/chaos/latencia/errores-pedidos.yaml"
 until [ "$(activa)" = True ]; do sleep 10; [ $(( $(date +%s) - T0 )) -gt 900 ] && { hito "La alerta no llego en 15 min"; break; }; done
-hito "Alerta activa en Alertmanager: $(( $(date +%s) - T0 )) s despues de T0 (tome ahora las capturas)"
+hito "Alerta activa en Alertmanager: $(( $(date +%s) - T0 )) s despues de T0. TOME AHORA LAS CAPTURAS (3 minutos)"
 curl -s 'http://127.0.0.1:9093/api/v2/alerts?active=true' | python3 -m json.tool > "$EV/alertas-activas.json"
-sleep 90
+sleep 180
 T1=$(date +%s); hito "T1: se retira la falla"
 kubectl delete -f "$RAIZ/chaos/latencia/errores-pedidos.yaml"
 until [ "$(activa)" = False ]; do sleep 15; [ $(( $(date +%s) - T1 )) -gt 900 ] && break; done

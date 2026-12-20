@@ -37,8 +37,9 @@ policy:
     # Retiro de claves tras una rotacion: scripts/retirar-clave.sh agrega aqui
     # /v1/key/generate/<clave-antigua> (no genera claves de datos nuevas con ella, pero
     # sigue descifrando los objetos que ya la usan).
-    deny:
-      - /v1/key/generate/clave-documentos
+    # Tarea 4: aqui se agrego "deny: /v1/key/generate/clave-documentos" para demostrar el retiro de una
+    # clave. Se quita en el Proyecto Final: en un despliegue desde cero, el cifrado por defecto del bucket
+    # documentos necesita generar claves de datos con clave-documentos.
     identities:
       - ${MINIO_KES_IDENTITY}
 

@@ -58,13 +58,13 @@ fase_almacenamiento() {
     ssh logiandes-storage 'cd /opt/logiandes-storage && . secretos/servicios.env && printf "%s\n%s\n" "$SVC_PGBACKREST_SECRET" "$REPO2_CIPHER_PASS"' \
       | ssh "logiandes-$n" 'sudo logiandes-configurar-repo2.sh respaldo' >/dev/null
   done
-  if grep -q '^Host logiandes-pgrestore' "$HOME/.ssh/logiandes.conf"; then
+  if grep -Eq '^[[:space:]]*Host logiandes-pgrestore' "$HOME/.ssh/logiandes.conf"; then
     ssh logiandes-storage 'cd /opt/logiandes-storage && . secretos/servicios.env && printf "%s\n%s\n" "$SVC_PGRESTORE_SECRET" "$REPO2_CIPHER_PASS"' \
       | ssh logiandes-pgrestore 'sudo logiandes-configurar-repo2.sh restauracion' >/dev/null
   fi
   L=$(lider_pg)
   ssh "logiandes-$L" 'sudo -u postgres pgbackrest --stanza=logiandes stanza-create && \
-    sudo -u postgres pgbackrest --stanza=logiandes --repo=2 check && sudo -u postgres logiandes-respaldo.sh full 2'
+    sudo -u postgres pgbackrest --stanza=logiandes check && sudo -u postgres logiandes-respaldo.sh full 2 && sudo -u postgres logiandes-respaldo.sh full 1'
 }
 
 fase_mensajeria() {

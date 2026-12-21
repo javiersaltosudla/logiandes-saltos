@@ -93,7 +93,41 @@ Hito en AWS Well-Architected Tool: «T7 - Escalado automático».
 rendimiento», PERF 4). Los dos riesgos nuevos de la Tarea 7 pasan a ser **R-22** (borde) y **R-23**
 (orquestador).
 
-## Matriz final (Proyecto Final, 2026-12-19)
+## Actualización Proyecto Final (2026-12-20)
+Revisión completa de las 57 preguntas sobre el entorno del Proyecto Final: alta disponibilidad en 2 zonas,
+borde replicado, observabilidad por SLO, experimentos de resiliencia, rampa a 3× y costo por capacidad. Se
+mantuvo el criterio de la línea base: una práctica se marca solo si está implementada y verificada con
+evidencia del repositorio.
+
+- **Hito guardado:** «PF - Final».
+- **Informe PDF de la herramienta:** `docs/img/LogiAndes-PF_wellarchitected.pdf`
+
+| Pilar | Alto T1 | Alto PF | Medio T1 | Medio PF | Sin riesgo PF |
+|---|---|---|---|---|---|
+| Excelencia operativa | 9 | 7 | 1 | 1 | 3 |
+| Seguridad | 11 | 6 | 0 | 2 | 3 |
+| Fiabilidad | 13 | 5 | 0 | 3 | 5 |
+| Eficiencia del rendimiento | 4 | 2 | 1 | 3 | 0 |
+| Optimización de costos | 10 | 3 | 1 | 4 | 4 |
+| Sostenibilidad | 0 | 0 | 0 | 0 | 1 (5 no aplica) |
+| **Total** | **47** | **23** | **3** | **13** | **16** |
+
+Los riesgos altos bajaron de 47 a 23 y las preguntas sin riesgo subieron de 2 a 16. Los riesgos medios
+subieron de 3 a 13 porque varias preguntas pasaron de alto a medio: ya tienen aplicada la mayoría de sus
+prácticas, pero no todas.
+
+Siguen en riesgo alto, sin cambios desde la Tarea 1, OPS 2 y OPS 3 (organización y cultura de un equipo; el
+laboratorio tiene un solo responsable, se acepta), SEC 10 (respuesta a incidentes, ligada a R-19) y REL 1
+(Service Quotas, no tratada en las tareas, se registra con R-14). Los demás riesgos altos corresponden a
+preguntas cuyas prácticas el laboratorio cubre solo en parte; el detalle está en las notas de cada pregunta
+del informe PDF.
+
+*Cobertura:* se verificó que cada pregunta con riesgo en la línea base tenga un hallazgo en la matriz. Se
+completó la columna de preguntas: REL 8 y COST 11 se tratan con R-12, REL 6 con R-13, y PERF 1, PERF 5 y
+COST 9 con R-14. COST 5 y COST 10 (incluidas en R-16) se cubren con el inventario de costos del Proyecto
+Final y con la revisión por hitos de cada tarea.
+
+## Matriz final (Proyecto Final, 2026-12-20)
 Estado de cada riesgo alto o medio de la línea base y de los riesgos nuevos. **Mitigado**: implementado y
 verificado con evidencia. **Aceptado**: se decide convivir con él, con justificación. **Pendiente**: falta
 trabajo para cerrarlo. R-17 se retiró en la Tarea 1.
@@ -111,9 +145,9 @@ trabajo para cerrarlo. R-17 se retiró en la Tarea 1.
 | R-09 Credenciales compartidas, sin MFA | SEC 1, 2 y 3 | Mitigado (MFA pendiente) | Identidades nominales (Keycloak), una cuenta por servicio en PostgreSQL, RabbitMQ y Silo, SPIFFE en la malla, secretos fuera de Git y por stdin | ADR-0012, `make preflight` |
 | R-10 Datos personales y cifrado | SEC 1, 7, 8 y 9 | Mitigado | Clasificación (ADR-0007), SSE-KMS por dominio, TLS y mTLS en tránsito | ADR-0007, ADR-0011 |
 | R-11 Red y cómputo sin protección | SEC 5, 6 y 11 | Mitigado (escaneo de imágenes pendiente) | Nodos privados, bastión, WAF en bloqueo, limitación de tasa, pods sin root | ADR-0013, panel WAF 403/429 |
-| R-12 Operación manual | OPS 2, 3, 5, 6 y 7 | Mitigado (pipeline pendiente) | Todo el entorno con un comando (`make up/test/down`) desde un solo repositorio; tiempo medido | `Makefile`, `infra/scripts/` |
-| R-13 Sin observabilidad basada en SLO | OPS 4, 8, 9, 10 y 11 | Mitigado | Tablero como código con SLI, presupuesto restante, colas, réplicas, WAF y 429; alertas por consumo del presupuesto con runbook; Loki y Tempo con trace_id | ADR-0015, `observability/`, `chaos/evidencias/alerta-*` |
-| R-14 Capacidad no validada a 3× | REL 1 y 7 | [completar con el resultado de la rampa del PF: Mitigado si p95 ≤ 400 ms a 150/s; si no, Pendiente con la causa medida] | Escalado de la API y de los consumidores medido en la rampa del PF; nodos fijos (sin escalado de nodos) | `load/resultados/rampa-pf-*` |
+| R-12 Operación manual | OPS 2, 3, 5, 6 y 7; REL 8; COST 11 | Mitigado (pipeline pendiente) | Todo el entorno con un comando (`make up/test/down`) desde un solo repositorio; tiempo medido | `Makefile`, `infra/scripts/` |
+| R-13 Sin observabilidad basada en SLO | OPS 4, 8, 9, 10 y 11; REL 6 | Mitigado | Tablero como código con SLI, presupuesto restante, colas, réplicas, WAF y 429; alertas por consumo del presupuesto con runbook; Loki y Tempo con trace_id | ADR-0015, `observability/`, `chaos/evidencias/alerta-*` |
+| R-14 Capacidad no validada a 3× | REL 1 y 7; PERF 1, 2 y 5; COST 9 | Pendiente (mejora parcial) | Rampa de 10 a 150 pedidos/s: 101 999 pedidos, 0 % de error (Tarea 7: 10,2 %) y p95 de extremo a extremo de 663 ms (Tarea 7: 2201 ms), aún sobre el SLO de 400 ms. Causas medidas: borde concentrado en k8s1 tras el vaciado (R-27), crédito con una réplica fija (R-26) y réplicas nuevas de la API que no pasaron la sonda de arranque bajo carga. Sin escalado de nodos. REL 1 (Service Quotas) no se trató | `load/resultados/rampa-pf-*` |
 | R-15 Seguimiento sin caché | PERF 3 | Aceptado | La base no es el límite: p95 de las consultas principales y conexiones medidas dentro del presupuesto; una caché agregaría un componente sin beneficio medible | `data/scripts/latencia-consultas.sh`, panel de la capa de datos |
 | R-16 Sin gestión financiera | COST 1 a 7 y 10 | Mitigado | Costo por hora, por mes y por cada 1000 pedidos con precios con fuente; recomendaciones cuantificadas; etiquetas y presupuesto (T2) | `finops/` |
 | R-18 Base de rastreo en una zona | REL 11 | Mitigado | `svc_rastreo` vive en el clúster Patroni de 3 nodos en 2 zonas | ADR-0006 |
@@ -124,3 +158,13 @@ trabajo para cerrarlo. R-17 se retiró en la Tarea 1.
 | R-23 Orquestador de la SAGA con una réplica | PERF 2, REL 7 | Mitigado | KEDA por la cola `q.saga-pedidos` (2 a 4 réplicas), seguro por bloqueo de fila e idempotencia | `scaling/keda/orquestador.yaml` |
 | R-24 Plano de control de k3s y Keycloak en un solo nodo (k8s1) (nuevo) | REL 10 | Aceptado | Si cae k8s1 los pods ya en marcha siguen atendiendo, pero no hay reprogramación ni nuevos tokens. En producción: k3s con 3 servidores y Keycloak en HA | ADR-0016 |
 | R-25 Observabilidad concentrada en k8s3 (nuevo) | OPS 8 | Aceptado | Si cae k8s3 se pierde visibilidad, no servicio. En producción: almacenamiento de objetos para Loki/Tempo y Prometheus replicado | ADR-0015 |
+| R-26 Crédito con una réplica fija (nuevo) | PERF 2 | Pendiente | En la rampa su cola llegó a 49 873 mensajes: la confirmación se atrasa aunque el cliente no recibe errores. Mejora: escalarlo con KEDA por su cola, como los demás consumidores | `load/resultados/rampa-pf-*` |
+| R-27 Borde desequilibrado tras un mantenimiento (nuevo) | PERF 2, REL 10 | Pendiente | Tras el vaciado de k8s2, 2 de las 3 réplicas del borde quedaron en k8s1, que llegó al 100 % de CPU en la rampa. Mejora: reinicio escalonado del borde tras cada mantenimiento o un descheduler | `chaos/evidencias/nodo-*`, `load/resultados/rampa-pf-*` |
+| R-28 SLI de latencia sin TLS ni WAF (nuevo) | OPS 8 | Pendiente | En el pico el tablero marcó ~95 ms (gateway hacia la API) y el cliente vivió 663 ms. Mejora: medir también en el NLB o con una sonda externa | Tablero de escalado, resumen de la rampa |
+
+De los 20 hallazgos de la línea base, 13 quedan mitigados, 3 se aceptan con justificación y 4 siguen
+pendientes: la región de recuperación (R-03), la VPN al WMS (R-08) y la detección de eventos de seguridad
+(R-19), que dependen de componentes que el laboratorio no incluye, y la latencia en el pico (R-14), que mejoró
+mucho pero no alcanzó el SLO. De los riesgos nuevos, los dos de la Tarea 7 (R-22 y R-23) quedaron mitigados,
+dos se aceptan (R-24 y R-25) y tres, encontrados al medir (R-26 a R-28), quedan pendientes con su mejora
+definida.

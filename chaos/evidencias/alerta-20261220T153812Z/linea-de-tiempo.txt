@@ -1,0 +1,6 @@
+2026-12-20T15:38:18.007Z Regla de demostracion aplicada; 60 s para que Prometheus la cargue
+2026-12-20T15:39:20.236Z T0: 503 inyectado en el 5 % de las solicitudes a pedidos-api
+2026-12-20T15:41:24.215Z Alerta activa en Alertmanager: 124 s despues de T0. TOME AHORA LAS CAPTURAS (3 minutos)
+2026-12-20T15:44:29.969Z T1: se retira la falla
+2026-12-20T15:45:20.212Z Alerta resuelta: 51 s despues de T1
+2026-12-20T15:45:21.327Z Regla de demostracion borrada. Evidencia en /home/javier/logiandes-saltos/chaos/evidencias/alerta-20261220T153812Z

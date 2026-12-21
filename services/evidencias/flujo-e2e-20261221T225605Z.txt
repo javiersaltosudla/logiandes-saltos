@@ -1,0 +1,36 @@
+== Flujo de extremo a extremo - 2026-12-21 22:56:38 UTC
+usuario: cliente1  (cliente: portal-clientes, roles: cliente-corporativo)
+trace_id: 463b1e0848abfac03c78caf3b83fb696
+POST /api/pedidos -> HTTP 201 en 0.592425 s: {"pedido_id": 397248, "estado": "PENDIENTE"}
+SAGA terminada en 1.13 s: estado CONFIRMADO
+{
+  "pedido_id": 397248,
+  "estado": "CONFIRMADO",
+  "saga": "CONFIRMADO",
+  "vehiculo": "VH-AUS-03",
+  "transiciones": [
+    "- -> PENDIENTE (CrearPedido)",
+    "PENDIENTE -> CUPO_RESERVADO (CupoReservado)",
+    "CUPO_RESERVADO -> CONFIRMADO (VehiculoAsignado)"
+  ]
+}
+Factura disponible 16.8 s despues del POST
+GET /api/pedidos/397248/factura:
+{
+  "pedido_id": 397248,
+  "facturas": [
+    {
+      "numero": "001-001-000339079",
+      "total": "120.50",
+      "emitida_en": "2026-12-21 22:56:56.320537+00:00"
+    }
+  ]
+}
+Factura en svc_facturacion (primario pg1):
+001-001-000339079 | 397248 | 120.50 | 2026-12-21 22:56:56.320537+00
+Notificaciones en svc_notificaciones:
+397248 | PedidoConfirmado | correo
+
+Grafana (kubectl -n monitoreo port-forward svc/kps-grafana 3000:80):
+  Explore -> Tempo -> TraceQL:  {trace:id="463b1e0848abfac03c78caf3b83fb696"}   (o pegue el trace_id en la busqueda)
+  Explore -> Loki:              {namespace="logiandes"} |= "trace_id=463b1e0848abfac03c78caf3b83fb696"

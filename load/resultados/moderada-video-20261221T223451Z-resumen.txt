@@ -1,0 +1,16 @@
+== Resumen: moderada (video)  2026-12-21T22:35:20Z -> 2026-12-21T22:47:24Z
+k6 (extremo a extremo): 36001 pedidos, 50/s, p95 97.6 ms, p99 177.1 ms, error 0.028 %, 5xx 0, sin respuesta 10, sin token 0, descartadas por k6 0, VUs max 50
+pedidos-api: replicas listas 2 a 3; disparo 2026-12-21T22:36:13Z; reaccion 30.0 s; hasta el maximo 30.0 s; oscilacion: No
+pod pedidos-api: p95 maximo (1 min) 98 ms; error 5xx maximo 0.00 %; CPU maxima de un nodo 79 %; pods en Pending (maximo) 1
+facturacion: replicas listas 0 a 5; oscilacion: no (0 -> 1 -> 5 -> 2 -> 1 -> 0)
+rastreo: replicas listas 1 a 3; oscilacion: SI, 3 cambios de sentido (1 -> 3 -> 2 -> 1 -> 3 -> 2 -> 1)
+notificaciones: replicas listas 0 a 4; oscilacion: no (0 -> 1 -> 4 -> 2 -> 1 -> 0)
+cola q.saga-pedidos: maximo 18 mensajes; vaciada 7 s despues del fin de la carga
+cola q.credito: maximo 200 mensajes; vaciada 7 s despues del fin de la carga
+cola q.despacho: maximo 10 mensajes; vaciada 7 s despues del fin de la carga
+cola q.rastreo: maximo 2101 mensajes; vaciada 7 s despues del fin de la carga
+cola q.facturacion: maximo 803 mensajes; vaciada 7 s despues del fin de la carga
+cola q.notificaciones: maximo 651 mensajes; vaciada 7 s despues del fin de la carga
+
+Fila para la Tabla 1 (Perfil | Replicas min./max. | Reaccion | p95 | Error | Oscilacion | Ajuste):
+| moderada | 2 / 3 | 30 s (máx. en 30 s) | 98 ms | 0.03 % | No | [ajuste] |

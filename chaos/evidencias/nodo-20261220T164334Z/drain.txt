@@ -1,0 +1,35 @@
+node/k8s2 cordoned
+Warning: ignoring DaemonSet-managed Pods: monitoreo/kps-prometheus-node-exporter-6nfhh
+evicting pod monitoreo/kps-operator-576556c86c-kqcbj
+evicting pod borde/gateway-ffd9b6594-55fmv
+evicting pod logiandes/notificaciones-6b56749bbc-nx546
+evicting pod logiandes/despacho-relevo-558487cf75-sp6kk
+evicting pod logiandes/credito-relevo-7c647686f7-7l8sn
+evicting pod istio-system/istiod-759ddc4798-j49rn
+evicting pod logiandes/facturacion-7897694496-s2frm
+evicting pod logiandes/facturacion-7897694496-mr8xl
+evicting pod logiandes/notificaciones-6b56749bbc-pqj4m
+evicting pod logiandes/orquestador-76ccc649d5-z7h2n
+evicting pod kube-system/coredns-5688c889c9-4wvw5
+evicting pod logiandes/pedidos-relevo-7c8d9587ff-9mcb7
+evicting pod logiandes/pedidos-api-6d56c996d7-4gt7m
+evicting pod logiandes/rastreo-64dc6fff5f-qt7fz
+I1220 11:44:55.915416   28778 request.go:752] "Waited before sending request" delay="1.096005284s" reason="client-side throttling, not priority and fairness" verb="GET" URL="https://127.0.0.1:6443/api/v1/namespaces/borde/pods/gateway-ffd9b6594-55fmv"
+pod/kps-operator-576556c86c-kqcbj evicted
+pod/coredns-5688c889c9-4wvw5 evicted
+pod/istiod-759ddc4798-j49rn evicted
+I1220 11:45:06.115400   28778 request.go:752] "Waited before sending request" delay="2.199908982s" reason="client-side throttling, not priority and fairness" verb="GET" URL="https://127.0.0.1:6443/api/v1/namespaces/logiandes/pods/despacho-relevo-558487cf75-sp6kk"
+I1220 11:45:16.314603   28778 request.go:752] "Waited before sending request" delay="1.94785594s" reason="client-side throttling, not priority and fairness" verb="GET" URL="https://127.0.0.1:6443/api/v1/namespaces/logiandes/pods/credito-relevo-7c647686f7-7l8sn"
+pod/notificaciones-6b56749bbc-pqj4m evicted
+pod/credito-relevo-7c647686f7-7l8sn evicted
+pod/notificaciones-6b56749bbc-nx546 evicted
+pod/pedidos-api-6d56c996d7-4gt7m evicted
+pod/facturacion-7897694496-s2frm evicted
+pod/facturacion-7897694496-mr8xl evicted
+I1220 11:45:27.339010   28778 request.go:752] "Waited before sending request" delay="2.013243153s" reason="client-side throttling, not priority and fairness" verb="GET" URL="https://127.0.0.1:6443/api/v1/namespaces/logiandes/pods/orquestador-76ccc649d5-z7h2n"
+pod/orquestador-76ccc649d5-z7h2n evicted
+pod/rastreo-64dc6fff5f-qt7fz evicted
+pod/pedidos-relevo-7c8d9587ff-9mcb7 evicted
+pod/despacho-relevo-558487cf75-sp6kk evicted
+pod/gateway-ffd9b6594-55fmv evicted
+node/k8s2 drained

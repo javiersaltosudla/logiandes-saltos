@@ -1,0 +1,7 @@
+2026-12-20T16:43:40.886Z Inicio de la sonda en app-1 (540 s, 5 pedidos/s)
+2026-12-20T16:44:42.029Z Fin de la linea base
+2026-12-20T16:44:51.743Z T0: kubectl drain k8s2 (respeta los PodDisruptionBudget)
+2026-12-20T16:45:35.958Z Drain terminado
+2026-12-20T16:48:44.094Z kubectl uncordon k8s2
+2026-12-20T16:48:45.290Z Esperando el fin de la sonda...
+2026-12-20T16:53:07.310Z Evidencia en /home/javier/logiandes-saltos/chaos/evidencias/nodo-20261220T164334Z. Ventana para Grafana: desde 2 min antes de T0 hasta ahora.

@@ -1,0 +1,4 @@
+hora_utc,t_s,rps_api,p95_api_ms,error_5xx_pct,hpa_api_deseadas,listas_pedidos-api,listas_facturacion,listas_rastreo,listas_notificaciones,listas_orquestador,deseadas_facturacion,deseadas_rastreo,deseadas_notificaciones,pending,cola_saga-pedidos,cola_credito,cola_despacho,cola_rastreo,cola_facturacion,cola_notificaciones,cpu_api_max_pct,cpu_api_prom_pct,cpu_nodo_max_pct
+2026-12-21T22:31:35Z,0,0.0,,0.0,2.0,2.0,0.0,1.0,0.0,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.65,0.54,12.24
+2026-12-21T22:31:52Z,17,0.0,,0.0,2.0,2.0,0.0,1.0,0.0,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.64,0.62,12.39
+2026-12-21T22:32:08Z,32,0.0,,0.0,2.0,2.0,0.0,1.0,0.0,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.65,0.55,12.59

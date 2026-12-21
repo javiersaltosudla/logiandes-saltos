@@ -1,0 +1,13 @@
+Despliegue completo de LogiAndes - inicio 2026-12-20 14:25:06 UTC - repo1 /logiandes/pf-202612201425
+Fase               Segundos
+infra                   394
+datos                    12
+almacenamiento          229
+mensajeria              303
+kubernetes              306
+plataforma              207
+observabilidad          308
+generador               108
+TOTAL (8 fases)        1867   (31 min 7 s)
+prueba: la verificacion final encontro Prometheus en Pending (disco local creado en k8s1 antes de fijarlo en k8s3).
+        Se recreo su disco en k8s3 y se repitio make test: Fallas 0 (2026-12-20 15:10:50 UTC).

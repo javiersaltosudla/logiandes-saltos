@@ -1,0 +1,9 @@
+2026-12-20T17:13:26.474Z Inicio de la sonda en app-1 (600 s, 5 pedidos/s)
+2026-12-20T17:14:28.743Z Fin de la linea base
+2026-12-20T17:14:31.534Z T0: consumidor de facturacion detenido (KEDA en pausa con 0 replicas)
+2026-12-20T17:19:44.083Z Reanudacion del consumidor (se retira la pausa)
+2026-12-20T17:19:52.984Z Consumidor de nuevo en marcha: 1 replicas listas
+2026-12-20T17:20:15.231Z Eliminacion forzada de pod/facturacion-7897694496-b5pk8 en pleno drenaje (mensajes en vuelo: se reentregan)
+2026-12-20T17:20:16.403Z Esperando el fin de la sonda...
+2026-12-20T17:23:53.248Z Esperando que las colas de negocio queden vacias para verificar facturas = pedidos confirmados...
+2026-12-20T17:27:13.253Z Evidencia en /home/javier/logiandes-saltos/chaos/evidencias/consumidor-20261220T171320Z. Ventana para Grafana: desde 2 min antes de T0 hasta ahora.

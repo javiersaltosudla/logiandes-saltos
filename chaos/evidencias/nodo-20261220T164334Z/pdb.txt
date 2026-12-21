@@ -1,0 +1,6 @@
+NAMESPACE      NAME                   MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+borde          gateway                N/A             1                 1                     122m
+istio-system   istiod                 1               N/A               1                     123m
+logiandes      facturacion-consulta   1               N/A               1                     122m
+logiandes      orquestador            1               N/A               1                     122m
+logiandes      pedidos-api            1               N/A               1                     122m

@@ -1,0 +1,33 @@
+== Prueba de restauracion desde repo2 - 2026-12-20 16:16:05 UTC (primario: pg2, respaldo: incr)
+Primario    svc_pedidos     pedidos=71535 suma=18242895.52 md5=e63b1772dfdd839daa4408683a781931
+Primario    svc_facturacion facturas=60916 suma=15542185.69 md5=a6ed1f4f4981bdb66b4c2d932c11d13f
+2026-12-20 16:17:24.231 P00   INFO: new backup label = 20261220-143459F_20261220-161614I
+2026-12-20 16:17:24.400 P00   INFO: incr backup size = 496.9MB, file total = 3725
+2026-12-20 16:17:24.400 P00   INFO: backup command end: completed successfully (69591ms)
+Respaldo incr en repo2: 73 s
+stanza: logiandes
+    status: ok
+    cipher: aes-256-cbc
+
+    db (current)
+        wal archive min/max (16): 000000010000000000000001/0000000100000000000000A5
+
+        full backup: 20261220-143459F
+            timestamp start/stop: 2026-12-20 14:34:59+00 / 2026-12-20 14:35:24+00
+            wal start/stop: 000000010000000000000008 / 000000010000000000000009
+            database size: 22.4MB, database backup size: 22.4MB
+            repo2: backup set size: 3MB, backup size: 3MB
+
+        incr backup: 20261220-143459F_20261220-161614I
+            timestamp start/stop: 2026-12-20 16:16:14+00 / 2026-12-20 16:17:23+00
+            wal start/stop: 0000000100000000000000A4 / 0000000100000000000000A5
+            database size: 519.2MB, database backup size: 496.9MB
+            repo2: backup set size: 131.3MB, backup size: 128.3MB
+            backup reference total: 1 full
+Copia desde repo2 ........ 14.1 s
+Recuperacion y promocion .. 2.0 s
+Total ..................... 16.1 s
+Restauracion completa (copia + recuperacion + promocion): 22 s
+Restaurado  svc_pedidos     pedidos=71535 suma=18242895.52 md5=e63b1772dfdd839daa4408683a781931
+Restaurado  svc_facturacion facturas=60916 suma=15542185.69 md5=a6ed1f4f4981bdb66b4c2d932c11d13f
+RESULTADO: huellas IDENTICAS (integridad OK)

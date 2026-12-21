@@ -1,0 +1,4 @@
+NAME   STATUS   ROLES           AGE    VERSION         INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION   CONTAINER-RUNTIME
+k8s1   Ready    control-plane   3h1m   v1.34.13+k3s1   10.0.11.50    <none>        Ubuntu 24.04.5 LTS   7.0.0-1021-aws   containerd://2.2.10-k3s1
+k8s2   Ready    <none>          3h1m   v1.34.13+k3s1   10.0.12.50    <none>        Ubuntu 24.04.5 LTS   7.0.0-1021-aws   containerd://2.2.10-k3s1
+k8s3   Ready    <none>          3h1m   v1.34.13+k3s1   10.0.12.51    <none>        Ubuntu 24.04.5 LTS   7.0.0-1021-aws   containerd://2.2.10-k3s1

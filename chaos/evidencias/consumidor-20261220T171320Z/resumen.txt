@@ -1,0 +1,15 @@
+archivo                      /home/javier/logiandes-saltos/chaos/evidencias/consumidor-20261220T171320Z/sonda.csv
+intentos                     3000  (antes de T0: 311, desde T0: 2689)
+exitos_201                   3000
+fallas_desde_t0              0  por codigo: -  (0 = sin respuesta, -1 = sin token)
+primera_falla_s_desde_t0     -
+interrupcion_cliente_s       0.0
+rto_objetivo_s               900   cumple: SI
+p50/p95/max_ms_antes         44 / 90 / 274
+p50/p95/max_ms_desde_t0      56 / 111 / 515
+confirmados (pedido_id)      /home/javier/logiandes-saltos/chaos/evidencias/consumidor-20261220T171320Z/sonda.csv.confirmados
+primario_actual              pg1
+pedidos_confirmados_201      3000
+presentes_en_svc_pedidos     3000
+pedidos_confirmados_perdidos 0   OK
+T0 (epoch) = 1797786872.008364652

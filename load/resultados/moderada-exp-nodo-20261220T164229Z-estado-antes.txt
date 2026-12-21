@@ -1,0 +1,12 @@
+NAME                                                          REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-facturacion      Deployment/facturacion      <unknown>/20 (avg)   1         6         0          113m
+horizontalpodautoscaler.autoscaling/keda-hpa-notificaciones   Deployment/notificaciones   <unknown>/50 (avg)   1         4         0          113m
+horizontalpodautoscaler.autoscaling/keda-hpa-orquestador      Deployment/orquestador      0/200 (avg)          2         4         2          113m
+horizontalpodautoscaler.autoscaling/keda-hpa-rastreo          Deployment/rastreo          0/100 (avg)          1         4         1          113m
+horizontalpodautoscaler.autoscaling/pedidos-api               Deployment/pedidos-api      cpu: 1%/60%, 0/30    2         6         2          113m
+
+NAME                                  SCALETARGETKIND      SCALETARGETNAME   MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS   AGE
+scaledobject.keda.sh/facturacion      apps/v1.Deployment   facturacion       0     6     True    False    False      False    rabbitmq   rabbitmq-keda     113m
+scaledobject.keda.sh/notificaciones   apps/v1.Deployment   notificaciones    0     4     True    False    False      False    rabbitmq   rabbitmq-keda     113m
+scaledobject.keda.sh/orquestador      apps/v1.Deployment   orquestador       2     4     True    False    False      False    rabbitmq   rabbitmq-keda     113m
+scaledobject.keda.sh/rastreo          apps/v1.Deployment   rastreo           1     4     True    False    False      False    rabbitmq   rabbitmq-keda     113m

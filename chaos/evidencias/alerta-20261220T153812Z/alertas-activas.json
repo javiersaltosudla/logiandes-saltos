@@ -1,0 +1,60 @@
+[
+    {
+        "annotations": {
+            "description": "This is an alert meant to ensure that the entire alerting pipeline is functional.\nThis alert is always firing, therefore it should always be firing in Alertmanager\nand always fire against a receiver. There are integrations with various notification\nmechanisms that send a notification when this alert is not firing. For example the\n\"DeadMansSnitch\" integration in PagerDuty.\n",
+            "runbook_url": "https://runbooks.prometheus-operator.dev/runbooks/general/watchdog",
+            "summary": "An alert that should always be firing to certify that Alertmanager is working properly."
+        },
+        "endsAt": "2026-12-20T15:44:50.568Z",
+        "fingerprint": "257fb0d4309b071c",
+        "receivers": [
+            {
+                "name": "nulo"
+            }
+        ],
+        "startsAt": "2026-12-20T15:04:35.568Z",
+        "status": {
+            "inhibitedBy": [],
+            "mutedBy": [],
+            "silencedBy": [],
+            "state": "active"
+        },
+        "updatedAt": "2026-12-20T15:40:50.571Z",
+        "generatorURL": "http://kps-prometheus.monitoreo:9090/graph?g0.expr=vector%281%29&g0.tab=1",
+        "labels": {
+            "alertname": "Watchdog",
+            "prometheus": "monitoreo/kps-prometheus",
+            "severity": "none"
+        }
+    },
+    {
+        "annotations": {
+            "runbook_url": "https://github.com/javiersaltosudla/logiandes-saltos/blob/proyecto-final/docs/runbooks/slo-disponibilidad.md",
+            "summary": "DEMO - API de pedidos: quema rapida del presupuesto de error (ventanas 5 min / 1 min)"
+        },
+        "endsAt": "2026-12-20T15:45:17.462Z",
+        "fingerprint": "8aa4c73ff5377b7d",
+        "receivers": [
+            {
+                "name": "guardia"
+            }
+        ],
+        "startsAt": "2026-12-20T15:41:17.462Z",
+        "status": {
+            "inhibitedBy": [],
+            "mutedBy": [],
+            "silencedBy": [],
+            "state": "active"
+        },
+        "updatedAt": "2026-12-20T15:41:17.464Z",
+        "generatorURL": "http://kps-prometheus.monitoreo:9090/graph?g0.expr=%28sum%28rate%28istio_requests_total%7Bdestination_service_name%3D%22pedidos-api%22%2Creporter%3D%22source%22%2Cresponse_code%3D~%225..%22%2Csource_workload%3D%22gateway%22%2Csource_workload_namespace%3D%22borde%22%7D%5B5m%5D%29%29+%2F+clamp_min%28sum%28rate%28istio_requests_total%7Bdestination_service_name%3D%22pedidos-api%22%2Creporter%3D%22source%22%2Csource_workload%3D%22gateway%22%2Csource_workload_namespace%3D%22borde%22%7D%5B5m%5D%29%29%2C+0.000000001%29%29+%3E+%2814.4+%2A+0.001%29+and+%28sum%28rate%28istio_requests_total%7Bdestination_service_name%3D%22pedidos-api%22%2Creporter%3D%22source%22%2Cresponse_code%3D~%225..%22%2Csource_workload%3D%22gateway%22%2Csource_workload_namespace%3D%22borde%22%7D%5B1m%5D%29%29+%2F+clamp_min%28sum%28rate%28istio_requests_total%7Bdestination_service_name%3D%22pedidos-api%22%2Creporter%3D%22source%22%2Csource_workload%3D%22gateway%22%2Csource_workload_namespace%3D%22borde%22%7D%5B1m%5D%29%29%2C+0.000000001%29%29+%3E+%2814.4+%2A+0.001%29&g0.tab=1",
+        "labels": {
+            "alertname": "PedidosDisponibilidadQuemaRapidaDemo",
+            "demo": "si",
+            "equipo": "logiandes",
+            "prometheus": "monitoreo/kps-prometheus",
+            "severity": "page",
+            "slo": "disponibilidad"
+        }
+    }
+]

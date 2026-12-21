@@ -1,0 +1,6 @@
+2026-12-20T17:30:58.800Z Inicio de la sonda en app-1 (360 s, 5 pedidos/s)
+2026-12-20T17:32:01.218Z Fin de la linea base
+2026-12-20T17:32:04.289Z T0: +3 s de demora en el 50 % de las llamadas a facturacion (timeout de la malla 1 s)
+2026-12-20T17:35:12.492Z Fin de la falla (se restablece solo la proteccion)
+2026-12-20T17:35:14.434Z Esperando el fin de la sonda...
+2026-12-20T17:37:25.446Z Evidencia en /home/javier/logiandes-saltos/chaos/evidencias/latencia-20261220T173051Z. Ventana para Grafana: desde 2 min antes de T0 hasta ahora.

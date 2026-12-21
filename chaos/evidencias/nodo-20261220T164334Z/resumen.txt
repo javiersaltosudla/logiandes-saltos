@@ -1,0 +1,15 @@
+archivo                      /home/javier/logiandes-saltos/chaos/evidencias/nodo-20261220T164334Z/sonda.csv
+intentos                     2700  (antes de T0: 342, desde T0: 2358)
+exitos_201                   2700
+fallas_desde_t0              0  por codigo: -  (0 = sin respuesta, -1 = sin token)
+primera_falla_s_desde_t0     -
+interrupcion_cliente_s       0.0
+rto_objetivo_s               900   cumple: SI
+p50/p95/max_ms_antes         38 / 87 / 138
+p50/p95/max_ms_desde_t0      68 / 144 / 1121
+confirmados (pedido_id)      /home/javier/logiandes-saltos/chaos/evidencias/nodo-20261220T164334Z/sonda.csv.confirmados
+primario_actual              pg2
+pedidos_confirmados_201      2700
+presentes_en_svc_pedidos     2700
+pedidos_confirmados_perdidos 0   OK
+T0 (epoch) = 1797785091.696402029

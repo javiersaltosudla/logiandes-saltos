@@ -1,0 +1,24 @@
+Prueba de humo de LogiAndes - 2026-12-20 20:29:22 UTC
+
+Comprobacion                                               Medido                       Resultado
+Nodos de Kubernetes listos (k8s1, k8s2, k8s3)              3                            OK
+Pods con problemas (no Running/Completed/Terminating)      0                            OK
+Replicas listas del gateway del borde                      3                            OK
+Nodos distintos con gateway                                2                            OK
+PostgreSQL: lider de Patroni                               pg1                          OK
+PostgreSQL: nodos escribibles (sin cerebro dividido)       1                            OK
+pgBackRest repo2 (almacenamiento S3 de la Tarea 4)         ok                           OK
+RabbitMQ: nodos en ejecucion                               3                            OK
+Keycloak: token de integracion-farmasur                    1017 caracteres              OK
+POST /api/pedidos por el NLB, WAF y JWT                    HTTP 201                     OK
+SAGA del pedido 259256                                     CONFIRMADO                   OK
+GET /api/pedidos/259256/factura (pedidos -> facturacion)   HTTP 200                     OK
+WAF: inyeccion SQL bloqueada                               HTTP 403                     OK
+Pedido sin token rechazado                                 HTTP 401                     OK
+Prometheus: grupos de reglas del SLO cargados              2                            OK
+Prometheus: serie del SLI de pedidos                       1                            OK
+Prometheus: objetivos de RabbitMQ arriba                   6                            OK
+Loki: lineas de LogiAndes en 5 min                         397                          OK
+Tempo: spans de la traza del pedido de prueba              22                           OK
+
+Fallas: 0

@@ -1,0 +1,17 @@
+archivo                      /home/javier/logiandes-saltos/chaos/evidencias/latencia-20261220T173051Z/sonda.csv
+intentos                     1800  (antes de T0: 314, desde T0: 1486)
+exitos_201                   1800
+fallas_desde_t0              0  por codigo: -  (0 = sin respuesta, -1 = sin token)
+primera_falla_s_desde_t0     -
+interrupcion_cliente_s       0.0
+rto_objetivo_s               900   cumple: SI
+p50/p95/max_ms_antes         52 / 114 / 374
+p50/p95/max_ms_desde_t0      50 / 101 / 580
+confirmados (pedido_id)      /home/javier/logiandes-saltos/chaos/evidencias/latencia-20261220T173051Z/sonda.csv.confirmados
+factura_antes     codigos {200: 52}  p50/p95/max_ms 130 / 296 / 638
+factura_desde_t0  codigos {200: 203, 503: 95}  p50/p95/max_ms 166 / 3080 / 3308
+primario_actual              pg1
+pedidos_confirmados_201      1800
+presentes_en_svc_pedidos     1800
+pedidos_confirmados_perdidos 0   OK
+T0 (epoch) = 1797787924.810788571

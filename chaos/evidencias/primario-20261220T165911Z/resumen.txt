@@ -1,0 +1,15 @@
+archivo                      /home/javier/logiandes-saltos/chaos/evidencias/primario-20261220T165911Z/sonda.csv
+intentos                     1800  (antes de T0: 350, desde T0: 1450)
+exitos_201                   1656
+fallas_desde_t0              144  por codigo: {0: 103, 503: 41}  (0 = sin respuesta, -1 = sin token)
+primera_falla_s_desde_t0     0.1
+interrupcion_cliente_s       28.8
+rto_objetivo_s               900   cumple: SI
+p50/p95/max_ms_antes         70 / 121 / 411
+p50/p95/max_ms_desde_t0      61 / 124 / 5424
+confirmados (pedido_id)      /home/javier/logiandes-saltos/chaos/evidencias/primario-20261220T165911Z/sonda.csv.confirmados
+primario_actual              pg1
+pedidos_confirmados_201      1656
+presentes_en_svc_pedidos     1656
+pedidos_confirmados_perdidos 0   OK
+T0 (epoch) = 1797786030.235987373

@@ -1,0 +1,2 @@
+NAME          SCALETARGETKIND      SCALETARGETNAME   MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS   AGE
+facturacion   apps/v1.Deployment   facturacion       0     6     True    False    False      True     rabbitmq   rabbitmq-keda     150m
